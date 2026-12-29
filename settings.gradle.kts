@@ -5,6 +5,10 @@ rootProject.name = "jellyfin-androidtv"
 // Application
 include(":app")
 
+// Crackflix
+include(":crackflix:ui")
+include(":crackflix:seerr")
+
 // Modules
 include(":design")
 include(":playback:core")

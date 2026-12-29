@@ -116,6 +116,10 @@ tasks.register("versionTxt") {
 }
 
 dependencies {
+	// Crackflix
+	implementation(projects.crackflix.ui)
+	implementation(projects.crackflix.seerr)
+
 	// Jellyfin
 	implementation(projects.design)
 	implementation(projects.playback.core)
