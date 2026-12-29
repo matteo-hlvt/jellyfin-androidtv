@@ -68,10 +68,7 @@ object TelemetryService {
 			// Create connection
 			val connection = URL(url).openConnection() as HttpURLConnection
 			// Add authorization
-			val clientName = buildString {
-				append("Jellyfin for Android TV")
-				if (BuildConfig.DEBUG) append(" (debug)")
-			}
+			val clientName = context.getString(R.string.app_name)
 			val authorization = AuthorizationHeaderBuilder.buildHeader(
 				clientName = clientName,
 				clientVersion = BuildConfig.VERSION_NAME,
@@ -84,7 +81,7 @@ object TelemetryService {
 			connection.requestMethod = "POST"
 			connection.doOutput = true
 			connection.outputStream.apply {
-				write(errorContent.toReport().toByteArray())
+				write(errorContent.toReport(clientName).toByteArray())
 				flush()
 				close()
 			}
@@ -94,12 +91,12 @@ object TelemetryService {
 			throw ReportSenderException("Unable to send crash report to server", e)
 		}
 
-		private fun CrashReportData.toReport(): String = buildMarkdown {
+		private fun CrashReportData.toReport(clientName: String): String = buildMarkdown {
 			// Header
 			appendLine("---")
-			appendLine("client: Jellyfin for Android TV")
+			appendLine("client: $clientName")
 			appendLine("client_version: ${BuildConfig.VERSION_NAME}")
-			appendLine("client_repository: https://github.com/jellyfin/jellyfin-androidtv")
+			appendLine("client_repository: https://github.com/matteo-hlvt/jellyfin-androidtv/tree/crackflix")
 			appendLine("type: crash_report")
 			appendLine("format: markdown")
 			appendLine("---")

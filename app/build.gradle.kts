@@ -1,3 +1,5 @@
+import com.android.build.api.variant.ResValue
+
 plugins {
 	alias(libs.plugins.aboutlibraries)
 	alias(libs.plugins.android.application)
@@ -14,7 +16,7 @@ android {
 		targetSdk = libs.versions.android.targetSdk.get().toInt()
 
 		// Release version
-		applicationId = namespace
+		applicationId = "app.crackflix.tv"
 		versionName = project.getVersionName()
 		versionCode = getVersionCode(versionName!!)
 	}
@@ -57,11 +59,6 @@ android {
 			isShrinkResources = true
 			proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
 
-			// Set package names used in various XML files
-			resValue("string", "app_id", namespace!!)
-			resValue("string", "app_search_suggest_authority", "${namespace}.content")
-			resValue("string", "app_search_suggest_intent_data", "content://${namespace}.content/intent")
-
 			// Set flavored application name
 			resValue("string", "app_name", "@string/app_name_release")
 
@@ -73,11 +70,6 @@ android {
 		debug {
 			// Use different application id to run release and debug at the same time
 			applicationIdSuffix = ".debug"
-
-			// Set package names used in various XML files
-			resValue("string", "app_id", namespace + applicationIdSuffix)
-			resValue("string", "app_search_suggest_authority", "${namespace + applicationIdSuffix}.content")
-			resValue("string", "app_search_suggest_intent_data", "content://${namespace + applicationIdSuffix}.content/intent")
 
 			// Set flavored application name
 			resValue("string", "app_name", "@string/app_name_debug")
@@ -97,7 +89,21 @@ android {
 	}
 }
 
-base.archivesName.set("jellyfin-androidtv-v${project.getVersionName()}")
+// Keep searchable.xml in sync with the manifest providers, including variant suffixes.
+androidComponents.onVariants { variant ->
+	fun stringResource(name: String, value: (String) -> String) {
+		variant.resValues.put(
+			variant.makeResValueKey("string", name),
+			variant.applicationId.map { ResValue(value(it)) },
+		)
+	}
+
+	stringResource("app_id") { it }
+	stringResource("app_search_suggest_authority") { "$it.content" }
+	stringResource("app_search_suggest_intent_data") { "content://$it.content/intent" }
+}
+
+base.archivesName.set("crackflix-tv-v${project.getVersionName()}")
 
 tasks.register("versionTxt") {
 	val path = layout.buildDirectory.asFile.get().resolve("version.txt")
