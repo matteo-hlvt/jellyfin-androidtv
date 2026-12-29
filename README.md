@@ -1,3 +1,9 @@
+# Crackflix TV
+
+See the [fork build and update guide](crackflix/README.md) for the `crackflix` branch. The original Jellyfin README follows.
+
+---
+
 <h1 align="center">Jellyfin for Android TV</h1>
 <h3 align="center">Part of the <a href="https://jellyfin.org">Jellyfin Project</a></h3>
 
