@@ -295,9 +295,11 @@ class SignInViewModel(
 
 	private suspend fun refreshServer() {
 		val server = currentServer() ?: return
-		if (!servers.updateServer(server)) return
+		// Also when it was asked a moment ago: this page shows what its owner changes, such as the picture.
+		if (!servers.updateServer(server, force = true)) return
 		servers.loadStoredServers()
-		val updated = currentServer() ?: return
+		// Not from the stored servers: a server equals its earlier self, so that flow keeps the old one.
+		val updated = servers.getServer(server.id) ?: return
 		_state.update { it.copy(server = describe(updated), problem = problemOf(updated)) }
 	}
 

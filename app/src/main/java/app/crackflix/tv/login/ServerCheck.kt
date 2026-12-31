@@ -2,11 +2,13 @@ package app.crackflix.tv.login
 
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import okhttp3.HttpUrl.Companion.toHttpUrl
 import org.jellyfin.sdk.Jellyfin
 import org.jellyfin.sdk.api.client.exception.ApiClientException
 import org.jellyfin.sdk.api.client.extensions.imageApi
 import org.jellyfin.sdk.api.client.extensions.systemApi
 import timber.log.Timber
+import java.time.LocalDate
 import kotlin.time.Duration
 import kotlin.time.measureTime
 
@@ -30,5 +32,12 @@ class JellyfinServerCheck(private val jellyfin: Jellyfin) : ServerCheck {
 		}
 	}
 
-	override fun splashUrl(address: String): String = jellyfin.createApi(address).imageApi.getSplashscreenUrl()
+	/**
+	 * The server draws this picture again as its library changes, while the address stays the same and pictures are kept by address. So
+	 * the address has the date in it, which the server ignores. It answers "not modified" to anything in its own `tag` parameter.
+	 */
+	override fun splashUrl(address: String): String = jellyfin.createApi(address).imageApi.getSplashscreenUrl().toHttpUrl().newBuilder()
+		.setQueryParameter("day", LocalDate.now().toString())
+		.build()
+		.toString()
 }

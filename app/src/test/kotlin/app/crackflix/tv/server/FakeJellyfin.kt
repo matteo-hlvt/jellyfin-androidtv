@@ -90,6 +90,9 @@ class FakeJellyfin : AutoCloseable {
 	/** Whether those settings can be changed. */
 	@Volatile
 	var acceptsSettings = true
+	/** Whether the sign-in page gets a picture. */
+	@Volatile
+	var hasSplashscreen = false
 	var resume: List<UUID> = emptyList()
 	var nextUp: List<UUID> = emptyList()
 
@@ -166,7 +169,11 @@ class FakeJellyfin : AutoCloseable {
 			?.takeIf { it.id !in signedOut }
 		return when (path.first()) {
 			"System" -> ok(publicInfo())
-			"Branding" -> ok(BrandingOptionsDto(splashscreenEnabled = false))
+			"Branding" -> when {
+				path.last() != "Splashscreen" -> ok(BrandingOptionsDto(splashscreenEnabled = hasSplashscreen))
+				hasSplashscreen -> image("splashscreen")
+				else -> status(NotFound)
+			}
 			"QuickConnect" -> quickConnect(path[1], request.url, user)
 			"Users" -> when {
 				path[1] == "AuthenticateWithQuickConnect" -> signIn(request.body?.utf8().orEmpty())

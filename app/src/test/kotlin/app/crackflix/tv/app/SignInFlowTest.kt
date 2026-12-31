@@ -43,6 +43,23 @@ class SignInFlowTest : AppTest() {
 	}
 
 	@Test
+	fun thePictureOfTheServerIsBehindTheCodeAsSoonAsItHasOne() {
+		// This TV heard a moment ago that there is none
+		store(jellyfin.userA)
+		koin<AuthenticationStore>().run {
+			val server = getServer(jellyfin.serverId)!!
+			putServer(jellyfin.serverId, server.copy(splashscreenEnabled = false, lastRefreshed = System.currentTimeMillis()))
+			removeUser(jellyfin.serverId, jellyfin.userA.id)
+		}
+		jellyfin.hasSplashscreen = true
+		launch<StartupActivity>()
+		waitForFocus("code:code")
+		waitFor("the picture") { jellyfin.requests.any { "/Branding/Splashscreen" in it } }
+		settle()
+		capture("app-sign-in-splashscreen")
+	}
+
+	@Test
 	fun aKnownTvOffersItsProfiles() {
 		store(jellyfin.userA)
 		store(jellyfin.userB)
