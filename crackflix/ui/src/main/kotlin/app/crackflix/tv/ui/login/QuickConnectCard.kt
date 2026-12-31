@@ -196,15 +196,19 @@ private fun QrPanel(modules: ByteMatrix?, url: String?, modifier: Modifier = Mod
 			color = colors.ink(.5f),
 		)
 		val address = remember(url) { readableAddress(url)?.takeIf { it.length <= AddressLength } }
-		if (address != null) Text(address, mono(400, 14, 1), Modifier.padding(top = 10.px), color = colors.ink(.72f))
+		if (address != null) {
+			val size = if (address.length <= ShortAddressLength) 14 else 12
+			Text(address, mono(400, size, 1), Modifier.padding(top = 10.px), color = colors.ink(.72f), maxLines = 1)
+		}
 	}
 }
 
 /** The square at the end of the card, including its hairline. */
 private const val PanelSize = 238
 
-/** Characters of the address that fit below the QR code. */
-private const val AddressLength = 28
+/** Characters of the address that fit below the QR code, in the size of the design and in a smaller one. */
+private const val ShortAddressLength = 28
+private const val AddressLength = 32
 
 /** What the card says when there is no code to show. */
 private class Outcome(val title: String, val body: String, val icon: CrackflixIcon, val tone: ChipTone)

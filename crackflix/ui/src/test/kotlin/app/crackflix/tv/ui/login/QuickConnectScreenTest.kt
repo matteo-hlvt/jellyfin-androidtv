@@ -100,6 +100,15 @@ class QuickConnectScreenTest : ScreenTest() {
 	}
 
 	@Test
+	fun qrCodeCanLeadToAPageOfASite() {
+		// The longest address that fits below the QR code
+		state = state.copy(qrUrl = "https://cinema.example.com/quick-connect#code={code}")
+		show()
+		assertEquals("https://cinema.example.com/quick-connect#code=482917", scan("01-login-qr-page"))
+		assert("cinema.example.com/quick-connect" in description)
+	}
+
+	@Test
 	fun movesThroughOneColumn() {
 		show()
 		left()
