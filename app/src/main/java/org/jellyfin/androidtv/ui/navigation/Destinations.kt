@@ -1,5 +1,8 @@
 package org.jellyfin.androidtv.ui.navigation
 
+import app.crackflix.tv.navigation.CrackflixFragment
+import app.crackflix.tv.navigation.Route
+import app.crackflix.tv.player.PlayerFragment
 import kotlinx.serialization.json.Json
 import org.jellyfin.androidtv.constant.Extras
 import org.jellyfin.androidtv.ui.browsing.BrowseGridFragment
@@ -11,18 +14,15 @@ import org.jellyfin.androidtv.ui.browsing.ByLetterFragment
 import org.jellyfin.androidtv.ui.browsing.CollectionFragment
 import org.jellyfin.androidtv.ui.browsing.GenericFolderFragment
 import org.jellyfin.androidtv.ui.browsing.SuggestedMoviesFragment
-import org.jellyfin.androidtv.ui.home.HomeFragment
 import org.jellyfin.androidtv.ui.itemdetail.FullDetailsFragment
 import org.jellyfin.androidtv.ui.itemdetail.ItemListFragment
 import org.jellyfin.androidtv.ui.itemdetail.MusicFavoritesListFragment
 import org.jellyfin.androidtv.ui.livetv.LiveTvGuideFragment
 import org.jellyfin.androidtv.ui.playback.AudioNowPlayingFragment
-import org.jellyfin.androidtv.ui.playback.CustomPlaybackOverlayFragment
 import org.jellyfin.androidtv.ui.playback.nextup.NextUpFragment
 import org.jellyfin.androidtv.ui.playback.stillwatching.StillWatchingFragment
 import org.jellyfin.androidtv.ui.player.photo.PhotoPlayerFragment
 import org.jellyfin.androidtv.ui.player.video.VideoPlayerFragment
-import org.jellyfin.androidtv.ui.search.SearchFragment
 import org.jellyfin.sdk.model.api.BaseItemDto
 import org.jellyfin.sdk.model.api.ItemSortBy
 import org.jellyfin.sdk.model.api.SeriesTimerInfoDto
@@ -32,10 +32,8 @@ import java.util.UUID
 @Suppress("TooManyFunctions")
 object Destinations {
 	// General
-	val home = fragmentDestination<HomeFragment>()
-	fun search(query: String? = null) = fragmentDestination<SearchFragment> {
-		putString(SearchFragment.EXTRA_QUERY, query)
-	}
+	val home = CrackflixFragment.destination(Route.Home)
+	fun search(query: String? = null) = CrackflixFragment.destination(Route.Search(query.orEmpty()))
 
 	// Browsing
 	// TODO only pass item id instead of complete JSON to browsing destinations
@@ -81,7 +79,10 @@ object Destinations {
 		}
 
 	// Item details
-	fun itemDetails(item: UUID) = fragmentDestination<FullDetailsFragment> {
+	fun itemDetails(item: UUID) = CrackflixFragment.destination(Route.Item(item))
+
+	/** The details screen of the original client, for items [itemDetails] has no page for. */
+	fun originalItemDetails(item: UUID) = fragmentDestination<FullDetailsFragment> {
 		putString("ItemId", item.toString())
 	}
 
@@ -131,7 +132,7 @@ object Destinations {
 		putBoolean(PhotoPlayerFragment.ARGUMENT_AUTO_PLAY, autoPlay)
 	}
 
-	fun videoPlayer(position: Int?) = fragmentDestination<CustomPlaybackOverlayFragment> {
+	fun videoPlayer(position: Int?) = fragmentDestination<PlayerFragment> {
 		putInt("Position", position ?: 0)
 	}
 

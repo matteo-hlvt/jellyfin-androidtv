@@ -1,0 +1,19 @@
+{
+	"uniqueId": "lucide",
+	"artifactVersion": "1.96.0",
+	"name": "Lucide",
+	"description": "Icons, some of them derived from Feather by Cole Bemis (MIT License)",
+	"website": "https://lucide.dev",
+	"developers": [
+		{
+			"name": "Lucide Icons and Contributors"
+		},
+		{
+			"name": "Cole Bemis"
+		}
+	],
+	"licenses": [
+		"ISC",
+		"MIT"
+	]
+}

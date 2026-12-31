@@ -1,5 +1,7 @@
 package org.jellyfin.androidtv.auth.model
 
+import java.time.Instant
+
 sealed class QuickConnectState
 
 /**
@@ -13,9 +15,14 @@ data object UnknownQuickConnectState : QuickConnectState()
 data object UnavailableQuickConnectState : QuickConnectState()
 
 /**
+ * Server does not answer. It will be asked again.
+ */
+data object UnreachableQuickConnectState : QuickConnectState()
+
+/**
  * Connection is pending.
  */
-data class PendingQuickConnectState(val code: String) : QuickConnectState()
+data class PendingQuickConnectState(val code: String, val expiresAt: Instant) : QuickConnectState()
 
 /**
  * User connected.

@@ -2,6 +2,7 @@ package org.jellyfin.androidtv.di
 
 import android.content.Context
 import androidx.startup.Initializer
+import app.crackflix.tv.di.crackflixModule
 import org.jellyfin.androidtv.LogInitializer
 import org.koin.android.ext.koin.androidContext
 import org.koin.core.KoinApplication
@@ -18,6 +19,7 @@ class KoinInitializer : Initializer<KoinApplication> {
 			playbackModule,
 			preferenceModule,
 			utilsModule,
+			crackflixModule,
 		)
 	}
 

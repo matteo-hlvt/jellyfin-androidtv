@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+	<!-- Text the app puts together from library data. Fixed labels of the screens live in the crackflix:ui module. -->
+
+	<!-- Times and numbers -->
+	<string name="crackflix_hours_minutes">%1$dh %2$02dm</string>
+	<string name="crackflix_hours">%1$dh</string>
+	<string name="crackflix_minutes">%1$dm</string>
+	<string name="crackflix_time_left">%1$s left</string>
+	<string name="crackflix_ends_at">Ends at %1$s</string>
+	<string name="crackflix_season_episode">S%1$s E%2$s</string>
+	<string name="crackflix_season_episodes">S%1$s E%2$s–E%3$s</string>
+	<string name="crackflix_episode">E%1$s</string>
+	<plurals name="crackflix_seasons">
+		<item quantity="one">%1$d season</item>
+		<item quantity="other">%1$d seasons</item>
+	</plurals>
+	<plurals name="crackflix_episodes">
+		<item quantity="one">%1$d episode</item>
+		<item quantity="other">%1$d episodes</item>
+	</plurals>
+	<plurals name="crackflix_items">
+		<item quantity="one">%1$d item</item>
+		<item quantity="other">%1$d items</item>
+	</plurals>
+
+	<plurals name="crackflix_movies">
+		<item quantity="one">%1$d movie</item>
+		<item quantity="other">%1$d movies</item>
+	</plurals>
+	<plurals name="crackflix_series">
+		<item quantity="one">%1$d series</item>
+		<item quantity="other">%1$d series</item>
+	</plurals>
+	<plurals name="crackflix_titles">
+		<item quantity="one">%1$d title</item>
+		<item quantity="other">%1$d titles</item>
+	</plurals>
+	<plurals name="crackflix_genres">
+		<item quantity="one">%1$d genre</item>
+		<item quantity="other">%1$d genres</item>
+	</plurals>
+	<string name="crackflix_count_unwatched">%1$d unwatched</string>
+	<string name="crackflix_born">Born %1$d</string>
+
+	<!-- States -->
+	<string name="crackflix_watched">Watched</string>
+	<string name="crackflix_resume">Resume</string>
+	<string name="crackflix_new_season">New season</string>
+	<string name="crackflix_new_episode">New episode</string>
+
+	<!-- Home -->
+	<string name="crackflix_home_resume">Continue watching</string>
+	<string name="crackflix_home_resume_audio">Continue listening</string>
+	<string name="crackflix_home_next_up">Next up</string>
+	<string name="crackflix_home_latest">Recently added %1$s</string>
+	<string name="crackflix_home_recordings">Recordings</string>
+	<string name="crackflix_home_on_now">On now</string>
+	<string name="crackflix_home_libraries">Libraries</string>
+	<string name="crackflix_home_now_playing">Now playing</string>
+	<string name="crackflix_home_empty_title">Nothing here yet</string>
+	<string name="crackflix_home_empty_message">Movies and shows appear here as soon as the server has some you may watch.</string>
+
+	<!-- Libraries -->
+	<string name="crackflix_movies_title">Movies</string>
+	<string name="crackflix_shows_title">TV Shows</string>
+	<string name="crackflix_genre_movies">%1$s movies</string>
+	<string name="crackflix_genre_series">%1$s series</string>
+	<string name="crackflix_row_top_unwatched">Top rated unwatched</string>
+	<string name="crackflix_row_top_series">Top rated series</string>
+	<string name="crackflix_row_added_movies">Recently added movies</string>
+	<string name="crackflix_row_added_series">Recently added series</string>
+	<string name="crackflix_row_because_watched">Because you watched %1$s</string>
+	<string name="crackflix_row_because_liked">Because you like %1$s</string>
+	<string name="crackflix_row_director">Directed by %1$s</string>
+	<string name="crackflix_row_actor">Starring %1$s</string>
+
+	<!-- The bottom line of a list. The order is "name (A–Z)" or "date added (newest first)". -->
+	<string name="crackflix_list_sorted">%1$s · sorted by %2$s</string>
+	<string name="crackflix_list_genres">%1$s · sorted by %2$s · artwork sampled from each genre</string>
+	<string name="crackflix_list_studios">Grouped by network / studio · sorted by %1$s</string>
+	<string name="crackflix_list_movies">All movies</string>
+	<string name="crackflix_list_series">All series</string>
+	<string name="crackflix_list_collections">All collections</string>
+	<string name="crackflix_list_genre">Genre: %1$s</string>
+	<string name="crackflix_list_studio">Studio: %1$s</string>
+	<string name="crackflix_list_favorite_movies">Favorite movies</string>
+	<string name="crackflix_list_favorite_series">Favorite series</string>
+	<string name="crackflix_list_favorite_episodes">Favorite episodes</string>
+	<string name="crackflix_list_favorite_people">Favorite people</string>
+
+	<!-- Orders and what their two directions mean -->
+	<string name="crackflix_order_description">%1$s (%2$s)</string>
+	<string name="crackflix_order_name">Name</string>
+	<string name="crackflix_order_added">Date added</string>
+	<string name="crackflix_order_episode_added">Last episode added</string>
+	<string name="crackflix_order_released">Release date</string>
+	<string name="crackflix_order_rating">Rating</string>
+	<string name="crackflix_order_critics">Critics rating</string>
+	<string name="crackflix_order_length">Length</string>
+	<string name="crackflix_order_age_rating">Age rating</string>
+	<string name="crackflix_order_played">Last watched</string>
+	<string name="crackflix_order_series">Series</string>
+	<string name="crackflix_order_a_z">A–Z</string>
+	<string name="crackflix_order_z_a">Z–A</string>
+	<string name="crackflix_order_oldest">Oldest first</string>
+	<string name="crackflix_order_newest">Newest first</string>
+	<string name="crackflix_order_lowest">Lowest first</string>
+	<string name="crackflix_order_highest">Highest first</string>
+	<string name="crackflix_order_shortest">Shortest first</string>
+	<string name="crackflix_order_longest">Longest first</string>
+
+	<!-- Filters -->
+	<string name="crackflix_filter_unwatched">Unwatched only</string>
+	<string name="crackflix_filter_in_progress">Started only</string>
+	<string name="crackflix_filter_favorites">Favorites only</string>
+	<string name="crackflix_filter_genre">Genre</string>
+	<string name="crackflix_filter_year">Year</string>
+	<string name="crackflix_filter_decade">%1$ds</string>
+	<string name="crackflix_filter_age_rating">Age rating</string>
+	<string name="crackflix_filter_resolution">Resolution</string>
+	<string name="crackflix_filter_4k">4K</string>
+	<string name="crackflix_filter_hd">HD</string>
+	<string name="crackflix_filter_hd_detail">720p and 1080p</string>
+	<string name="crackflix_filter_sd">SD</string>
+	<string name="crackflix_filter_status">Status</string>
+	<string name="crackflix_filter_continuing">Continuing</string>
+	<string name="crackflix_filter_ended">Ended</string>
+	<string name="crackflix_view_posters">Posters per row</string>
+
+	<!-- What can be done with a title -->
+	<string name="crackflix_play">Play</string>
+	<string name="crackflix_start_over">Play from the beginning</string>
+	<string name="crackflix_details">Details</string>
+	<string name="crackflix_mark_watched">Mark as watched</string>
+	<string name="crackflix_mark_unwatched">Mark as unwatched</string>
+	<string name="crackflix_add_favorite">Add to favorites</string>
+	<string name="crackflix_remove_favorite">Remove from favorites</string>
+	<string name="crackflix_marked_watched">Marked as watched</string>
+	<string name="crackflix_marked_unwatched">Marked as unwatched</string>
+	<string name="crackflix_favorite_added">Added to favorites</string>
+	<string name="crackflix_favorite_removed">Removed from favorites</string>
+	<string name="crackflix_change_failed">That didn’t work. Try again.</string>
+
+	<!-- Failures -->
+	<string name="crackflix_retry">Try again</string>
+	<string name="crackflix_offline_title">Can’t reach the server</string>
+	<string name="crackflix_offline_message">Check the network connection of this TV, or whether the server is running.</string>
+	<string name="crackflix_signed_out_title">Signed out</string>
+	<string name="crackflix_signed_out_message">The server no longer accepts this sign-in. Sign in again to continue.</string>
+	<string name="crackflix_sign_in">Sign in</string>
+	<string name="crackflix_gone_title">No longer in the library</string>
+	<string name="crackflix_gone_message">It was removed from the server, or this profile may not see it.</string>
+	<string name="crackflix_back">Go back</string>
+	<string name="crackflix_error_title">Something went wrong</string>
+	<string name="crackflix_error_message">The server could not answer this request.</string>
+	<string name="crackflix_play_failed">Couldn’t start playback</string>
+	<string name="crackflix_play_nothing">There is nothing to play here</string>
+
+	<!-- Signing in -->
+	<string name="crackflix_sign_in_expired">%1$s has to sign in again. Approve the code with that account.</string>
+	<string name="crackflix_sign_in_unreachable">%1$s doesn’t answer. Check the network and whether the server is on.</string>
+	<string name="crackflix_sign_in_failed">Signing in to %1$s didn’t work. Try again.</string>
+	<string name="crackflix_sign_in_wrong_password">The user name or password is wrong.</string>
+	<string name="crackflix_sign_in_outdated">%1$s runs Jellyfin %2$s. Crackflix needs %3$s or later.</string>
+	<string name="crackflix_sign_in_setup">%1$s isn’t set up yet. Finish that in a browser first.</string>
+	<string name="crackflix_server_unreachable">Couldn’t reach %1$s. Check the address and whether the server is on.</string>
+	<string name="crackflix_server_not_jellyfin">There is no Jellyfin server at %1$s.</string>
+	<string name="crackflix_server_insecure">The secure connection to %1$s failed. Its certificate may be wrong or expired.</string>
+</resources>

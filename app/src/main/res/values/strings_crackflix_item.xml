@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+	<!-- Detail pages: movie, series, episode, person and collection -->
+
+	<!-- Breadcrumb and rows -->
+	<string name="crackflix_item_movies">Movies</string>
+	<string name="crackflix_item_shows">TV shows</string>
+	<string name="crackflix_item_people">People</string>
+	<string name="crackflix_item_collections">Collections</string>
+	<string name="crackflix_item_episodes">Episodes</string>
+	<string name="crackflix_item_other_titles">Other titles</string>
+	<string name="crackflix_item_season">Season %1$d</string>
+	<string name="crackflix_item_specials">Specials</string>
+	<string name="crackflix_item_episode">Episode %1$d</string>
+	<string name="crackflix_item_cast">Cast &amp; crew</string>
+	<string name="crackflix_item_cast_regulars">Series regulars</string>
+	<string name="crackflix_item_guests">Guest stars</string>
+	<string name="crackflix_item_guests_detail">This episode only</string>
+	<string name="crackflix_item_extras">Extras</string>
+	<string name="crackflix_item_similar">More like this</string>
+	<string name="crackflix_item_similar_detail">From your library</string>
+	<string name="crackflix_item_more_from">More from %1$s</string>
+	<string name="crackflix_item_in_library">%1$d in library</string>
+	<plurals name="crackflix_item_people_count">
+		<item quantity="one">%1$d person</item>
+		<item quantity="other">%1$d people</item>
+	</plurals>
+	<plurals name="crackflix_item_movie_count">
+		<item quantity="one">%1$d movie</item>
+		<item quantity="other">%1$d movies</item>
+	</plurals>
+	<plurals name="crackflix_item_show_count">
+		<item quantity="one">%1$d show</item>
+		<item quantity="other">%1$d shows</item>
+	</plurals>
+
+	<!-- Actions -->
+	<string name="crackflix_item_play">Play</string>
+	<string name="crackflix_item_play_episode">Play episode</string>
+	<string name="crackflix_item_play_all">Play all</string>
+	<string name="crackflix_item_play_number">Play %1$s</string>
+	<string name="crackflix_item_resume">Resume · %1$s</string>
+	<string name="crackflix_item_resume_number">Resume %1$s · %2$s</string>
+	<string name="crackflix_item_number">S%1$d E%2$d</string>
+	<string name="crackflix_item_restart">Play from the beginning</string>
+	<string name="crackflix_item_trailer">Trailer</string>
+	<string name="crackflix_item_shuffle">Shuffle</string>
+	<string name="crackflix_item_mark_watched">Mark as watched</string>
+	<string name="crackflix_item_mark_unwatched">Mark as not watched</string>
+	<string name="crackflix_item_mark_watched_short">Mark watched</string>
+	<string name="crackflix_item_favorite">Favorite</string>
+	<string name="crackflix_item_favorite_add">Add to favorites</string>
+	<string name="crackflix_item_favorite_remove">Remove from favorites</string>
+	<string name="crackflix_item_playlist">Add to playlist</string>
+	<string name="crackflix_item_more">More</string>
+	<string name="crackflix_item_next">Next episode</string>
+	<string name="crackflix_item_previous">Previous episode</string>
+	<string name="crackflix_item_go_to_series">Go to series</string>
+	<string name="crackflix_item_go_to_season">Go to %1$s</string>
+	<string name="crackflix_item_choose_version">Choose a version</string>
+	<string name="crackflix_item_delete">Delete from server</string>
+	<string name="crackflix_item_tmdb">Show all titles on TMDB</string>
+
+	<!-- Deleting -->
+	<string name="crackflix_item_delete_title">Delete %1$s?</string>
+	<string name="crackflix_item_delete_message">This removes the files from the server for everyone. It can’t be undone.</string>
+	<string name="crackflix_item_delete_versions_message">This removes the files from the server for everyone, usually with all other versions of the movie. It can’t be undone.</string>
+	<string name="crackflix_item_delete_collection_message">This removes the collection for everyone. The titles in it stay, unless their files are in the folder of the collection itself.</string>
+	<string name="crackflix_item_delete_confirm">Delete</string>
+	<string name="crackflix_item_deleted">%1$s was deleted</string>
+
+	<!-- Series and episodes -->
+	<string name="crackflix_item_created_by">Created by</string>
+	<string name="crackflix_item_directed_by">Directed by</string>
+	<string name="crackflix_item_starring">Starring</string>
+	<string name="crackflix_item_studio">Studio</string>
+	<string name="crackflix_item_your_progress">Your progress</string>
+	<string name="crackflix_item_watched_of">%1$d of %2$d watched</string>
+	<string name="crackflix_item_seasons">Seasons</string>
+	<string name="crackflix_item_airs">Airs %1$s</string>
+	<string name="crackflix_item_missing">Missing</string>
+
+	<!-- The file that plays -->
+	<string name="crackflix_item_direct_play">Direct play</string>
+	<string name="crackflix_item_direct_stream">Direct stream</string>
+	<string name="crackflix_item_transcode">Transcoding</string>
+	<string name="crackflix_item_audio">Audio</string>
+	<string name="crackflix_item_subtitles">Subtitles</string>
+	<string name="crackflix_item_bitrate">Bitrate</string>
+	<string name="crackflix_item_library">Library</string>
+	<string name="crackflix_item_added">Added</string>
+	<string name="crackflix_item_bits">%1$s %2$d-bit</string>
+	<string name="crackflix_item_and_more">%1$s +%2$d</string>
+	<string name="crackflix_item_gigabytes">%1$s GB</string>
+	<string name="crackflix_item_megabytes">%1$s MB</string>
+	<string name="crackflix_item_megabits">%1$s Mbps</string>
+	<string name="crackflix_item_kilobits">%1$s kbps</string>
+	<string name="crackflix_item_today">Today</string>
+	<string name="crackflix_item_yesterday">Yesterday</string>
+	<plurals name="crackflix_item_days_ago">
+		<item quantity="one">%1$d day ago</item>
+		<item quantity="other">%1$d days ago</item>
+	</plurals>
+	<plurals name="crackflix_item_other_versions">
+		<item quantity="one">%1$d other version</item>
+		<item quantity="other">%1$d other versions</item>
+	</plurals>
+
+	<!-- People -->
+	<string name="crackflix_item_born">Born</string>
+	<string name="crackflix_item_died">Died</string>
+	<string name="crackflix_item_birthplace">Birthplace</string>
+	<string name="crackflix_item_department">Department</string>
+	<string name="crackflix_item_known_for">Known for</string>
+	<plurals name="crackflix_item_credits">
+		<item quantity="one">%1$d credit in this library</item>
+		<item quantity="other">%1$d credits in this library</item>
+	</plurals>
+	<string name="crackflix_item_role_actor">Actor</string>
+	<string name="crackflix_item_role_guest">Guest star</string>
+	<string name="crackflix_item_role_director">Director</string>
+	<string name="crackflix_item_role_writer">Writer</string>
+	<string name="crackflix_item_role_producer">Producer</string>
+	<string name="crackflix_item_role_composer">Composer</string>
+	<string name="crackflix_item_role_creator">Creator</string>
+	<string name="crackflix_item_role_editor">Editor</string>
+	<string name="crackflix_item_department_acting">Acting</string>
+	<string name="crackflix_item_department_directing">Directing</string>
+	<string name="crackflix_item_department_writing">Writing</string>
+	<string name="crackflix_item_department_production">Production</string>
+	<string name="crackflix_item_department_music">Music</string>
+	<string name="crackflix_item_department_editing">Editing</string>
+
+	<!-- Collections -->
+	<string name="crackflix_item_in_collection">In this collection</string>
+	<string name="crackflix_item_total_length">Total length</string>
+
+	<!-- How changes went -->
+	<string name="crackflix_item_watched_failed">Couldn’t change the watched state</string>
+	<string name="crackflix_item_favorite_failed">Couldn’t change your favorites</string>
+	<string name="crackflix_item_version_failed">Couldn’t open that version</string>
+	<string name="crackflix_item_trailer_failed">Couldn’t play the trailer</string>
+	<string name="crackflix_item_playlist_added">Added to %1$s</string>
+	<string name="crackflix_item_playlist_failed">Couldn’t add this to the playlist</string>
+	<string name="crackflix_item_delete_failed">Couldn’t delete this from the server</string>
+</resources>

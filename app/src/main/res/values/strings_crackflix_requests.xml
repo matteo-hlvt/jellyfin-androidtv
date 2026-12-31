@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+	<!-- Why a profile could not be connected -->
+	<string name="crackflix_requests_not_approved">The server didn’t approve the connection. Quick Connect may be turned off there. Ask whoever runs it, then try again.</string>
+	<string name="crackflix_requests_timed_out">It took too long, so nothing was connected. Try again in a moment.</string>
+	<string name="crackflix_requests_no_account">%1$s has no account for requests, and new ones aren’t made by themselves. Whoever runs the server has to import the profile first.</string>
+	<string name="crackflix_requests_connection_lost">The connection was lost along the way, so nothing was connected. Check the network, then try again.</string>
+
+	<!-- Beside the title -->
+	<string name="crackflix_requests_online">Online</string>
+	<string name="crackflix_requests_online_after">Online · %1$d ms</string>
+	<string name="crackflix_requests_offline">Offline</string>
+	<string name="crackflix_requests_demo">Demo</string>
+
+	<!-- Discover -->
+	<string name="crackflix_requests_trending">Trending this week</string>
+	<string name="crackflix_requests_popular_movies">Popular movies</string>
+	<string name="crackflix_requests_popular_series">Popular TV shows</string>
+	<string name="crackflix_requests_upcoming_movies">Upcoming movies</string>
+	<string name="crackflix_requests_upcoming_series">Upcoming TV shows</string>
+
+	<!-- Movies and TV shows -->
+	<string name="crackflix_requests_order_popularity">Popularity</string>
+	<string name="crackflix_requests_order_title">Title</string>
+	<string name="crackflix_requests_score">TMDB score</string>
+	<string name="crackflix_requests_score_or_higher">%1$d%% or higher</string>
+	<string name="crackflix_requests_language">Original language</string>
+	<string name="crackflix_requests_rated_movies">Movies with at least %1$d ratings</string>
+	<string name="crackflix_requests_rated_series">TV shows with at least %1$d ratings</string>
+
+	<!-- My requests -->
+	<string name="crackflix_requests_unknown_title">Unknown title</string>
+	<string name="crackflix_requests_downloaded">%1$s downloaded</string>
+
+	<!-- Person -->
+	<string name="crackflix_requests_discover">Discover</string>
+	<string name="crackflix_requests_people">People</string>
+	<string name="crackflix_requests_on_tmdb">%1$d on TMDB</string>
+	<string name="crackflix_requests_as">as %1$s</string>
+	<string name="crackflix_requests_in_library_only">In library only</string>
+	<string name="crackflix_requests_type">Type</string>
+	<string name="crackflix_requests_role">Role</string>
+	<string name="crackflix_requests_cast">Cast</string>
+	<string name="crackflix_requests_crew">Crew</string>
+	<string name="crackflix_requests_person_failed">There may be nothing about this person any more, or the source of these details isn’t answering. Try again in a moment.</string>
+
+	<!-- Settings -->
+	<string name="crackflix_requests_status">Status</string>
+	<string name="crackflix_requests_status_connected">Connected</string>
+	<string name="crackflix_requests_status_not_connected">Not connected</string>
+	<string name="crackflix_requests_status_locked">This TV isn’t let in yet</string>
+	<string name="crackflix_requests_status_unreachable">Can’t be reached from here</string>
+	<string name="crackflix_requests_status_unusable">Not ready for this TV</string>
+	<string name="crackflix_requests_status_other_server">Only for profiles of another server</string>
+	<string name="crackflix_requests_demo_detail">Nothing is requested anywhere</string>
+	<string name="crackflix_requests_account">Requests go out as</string>
+	<string name="crackflix_requests_movies_left">Movies left to request</string>
+	<string name="crackflix_requests_seasons_left">Seasons left to request</string>
+	<string name="crackflix_requests_no_limit">No limit</string>
+	<string name="crackflix_requests_left">%1$d of %2$d</string>
+	<string name="crackflix_requests_left_in_days">%1$d of %2$d in %3$d days</string>
+	<string name="crackflix_requests_approval">Approval</string>
+	<string name="crackflix_requests_approval_automatic">Automatic</string>
+	<string name="crackflix_requests_approval_movies">Automatic for movies</string>
+	<string name="crackflix_requests_approval_series">Automatic for TV shows</string>
+	<string name="crackflix_requests_approval_manual">By whoever runs the server</string>
+	<string name="crackflix_requests_connect">Connect this profile</string>
+	<string name="crackflix_requests_connect_detail">Asks before anything happens</string>
+	<string name="crackflix_requests_disconnect">Disconnect from requests</string>
+	<string name="crackflix_requests_disconnect_detail">Requests made so far stay as they are</string>
+	<string name="crackflix_requests_disconnect_title">Disconnect this profile?</string>
+	<string name="crackflix_requests_disconnect_message">Nothing can be requested for it on this TV until it is connected again. Requests made so far stay as they are.</string>
+	<string name="crackflix_requests_disconnect_confirm">Disconnect</string>
+</resources>

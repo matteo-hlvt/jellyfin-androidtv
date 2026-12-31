@@ -23,6 +23,7 @@ import org.jellyfin.androidtv.auth.model.ServerUnavailableState
 import org.jellyfin.androidtv.auth.model.ServerVersionNotSupported
 import org.jellyfin.androidtv.auth.model.UnavailableQuickConnectState
 import org.jellyfin.androidtv.auth.model.UnknownQuickConnectState
+import org.jellyfin.androidtv.auth.model.UnreachableQuickConnectState
 import org.jellyfin.androidtv.auth.repository.ServerRepository
 import org.jellyfin.androidtv.databinding.FragmentUserLoginQuickConnectBinding
 import org.jellyfin.androidtv.ui.startup.UserLoginViewModel
@@ -60,6 +61,7 @@ class UserLoginQuickConnectFragment : Fragment() {
 						}
 
 						UnavailableQuickConnectState,
+						UnreachableQuickConnectState,
 						UnknownQuickConnectState,
 						ConnectedQuickConnectState -> binding.loading.isVisible = true
 					}

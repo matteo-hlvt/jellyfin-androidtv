@@ -19,6 +19,20 @@ android {
 		applicationId = "app.crackflix.tv"
 		versionName = project.getVersionName()
 		versionCode = getVersionCode(versionName!!)
+
+		// Crackflix: values of one installation, kept out of the repository. See crackflix/README.md.
+		fun deploymentField(name: String, property: String) {
+			val value = getProperty(property).orEmpty().trim()
+			require(value.none { it == '"' || it == '\\' || it == '\n' }) { "$property contains characters that are not allowed" }
+			buildConfigField("String", name, "\"$value\"")
+		}
+		deploymentField("CRACKFLIX_SERVER_URL", "crackflix.server.url")
+		deploymentField("CRACKFLIX_SIGN_IN_URL", "crackflix.signin.url")
+		deploymentField("CRACKFLIX_UPDATE_URL", "crackflix.update.url")
+		deploymentField("CRACKFLIX_SEERR_URL", "crackflix.seerr.url")
+		deploymentField("CRACKFLIX_SEERR_SERVER_ID", "crackflix.seerr.server.id")
+		deploymentField("CRACKFLIX_SEERR_DEMO", "crackflix.seerr.demo")
+		deploymentField("CRACKFLIX_BYLINE", "crackflix.byline")
 	}
 
 	buildFeatures {
@@ -84,8 +98,14 @@ android {
 		checkDependencies = true
 	}
 
-	testOptions.unitTests.all {
-		it.useJUnitPlatform()
+	testOptions.unitTests {
+		// Crackflix: tests that start the app need its resources, and memory for the screens they draw.
+		isIncludeAndroidResources = true
+		all {
+			it.useJUnitPlatform()
+			it.maxHeapSize = "2g"
+			it.maxParallelForks = (Runtime.getRuntime().availableProcessors() / 4).coerceIn(1, 3)
+		}
 	}
 }
 
@@ -115,10 +135,14 @@ tasks.register("versionTxt") {
 	}
 }
 
+// Crackflix: adds fonts and icons, which have no Maven coordinates, to the list of licences
+aboutLibraries.collect.configPath = file("$rootDir/crackflix/licenses")
+
 dependencies {
 	// Crackflix
 	implementation(projects.crackflix.ui)
 	implementation(projects.crackflix.seerr)
+	debugImplementation(testFixtures(projects.crackflix.seerr))
 
 	// Jellyfin
 	implementation(projects.design)
@@ -196,5 +220,13 @@ dependencies {
 	// Testing
 	testImplementation(libs.kotest.runner.junit5)
 	testImplementation(libs.kotest.assertions)
+	testImplementation(libs.kotlinx.coroutines.test)
 	testImplementation(libs.mockk)
+
+	// Crackflix: starts the whole app on the JVM, against a fake server
+	testImplementation(libs.androidx.compose.ui.test.junit4)
+	testImplementation(libs.junit4)
+	testImplementation(libs.okhttp.mockwebserver)
+	testImplementation(libs.robolectric)
+	testRuntimeOnly(libs.junit.vintage.engine)
 }

@@ -106,6 +106,9 @@ public class PlaybackController implements PlaybackControllerNotifiable {
     }
     private float mRequestedPlaybackSpeed = -1.0f;
 
+    // changes when playback stops or another stream is asked for, late answers to earlier requests are ignored
+    int streamRequest = 0;
+
     private Runnable mReportLoop;
     private Handler mHandler;
 
@@ -530,7 +533,9 @@ public class PlaybackController implements PlaybackControllerNotifiable {
             internalOptions.setSubtitleStreamIndex(forcedSubtitleIndex);
         }
         MediaSourceInfo currentMediaSource = getCurrentMediaSource();
-        if (forcedAudioLanguage != null && currentMediaSource != null && currentMediaSource.getMediaStreams() != null) {
+        // the same item goes on with its own track, which may not be the first one in that language
+        boolean keepAudioStream = internalOptions.getAudioStreamIndex() != null && item.getId().equals(mCurrentOptions.getItemId());
+        if (!keepAudioStream && forcedAudioLanguage != null && currentMediaSource != null && currentMediaSource.getMediaStreams() != null) {
             // find the first audio stream with the requested language
             for (MediaStream stream : currentMediaSource.getMediaStreams()) {
                 if (stream.getType() == MediaStreamType.AUDIO && forcedAudioLanguage.equals(stream.getLanguage())) {
@@ -552,6 +557,7 @@ public class PlaybackController implements PlaybackControllerNotifiable {
     }
 
     private void playInternal(final BaseItemDto item, final Long position, final VideoOptions internalOptions) {
+        final int request = ++streamRequest;
         if (isLiveTv) {
             updateTvProgramInfo();
             TvManager.setLastLiveTvChannel(item.getId());
@@ -560,7 +566,7 @@ public class PlaybackController implements PlaybackControllerNotifiable {
             playbackManager.getValue().getVideoStreamInfo(mFragment, internalOptions, position * 10000, new Response<StreamInfo>(mFragment.getLifecycle()) {
                 @Override
                 public void onResponse(StreamInfo response) {
-                    if (!isActive()) return;
+                    if (!isActive() || request != streamRequest) return;
                     if (mVideoManager == null)
                         return;
                     mCurrentOptions = internalOptions;
@@ -569,7 +575,7 @@ public class PlaybackController implements PlaybackControllerNotifiable {
 
                 @Override
                 public void onError(Exception exception) {
-                    if (!isActive()) return;
+                    if (!isActive() || request != streamRequest) return;
                     handlePlaybackInfoError(exception);
                 }
             });
@@ -577,7 +583,7 @@ public class PlaybackController implements PlaybackControllerNotifiable {
             playbackManager.getValue().getVideoStreamInfo(mFragment, internalOptions, position * 10000, new Response<StreamInfo>(mFragment.getLifecycle()) {
                 @Override
                 public void onResponse(StreamInfo internalResponse) {
-                    if (!isActive()) return;
+                    if (!isActive() || request != streamRequest) return;
                     Timber.i("Internal player would %s", internalResponse.getPlayMethod().equals(PlayMethod.TRANSCODE) ? "transcode" : "direct stream");
                     if (mVideoManager == null)
                         return;
@@ -588,10 +594,11 @@ public class PlaybackController implements PlaybackControllerNotifiable {
 
                 @Override
                 public void onError(Exception exception) {
-                    if (!isActive()) return;
+                    if (!isActive() || request != streamRequest) return;
                     Timber.e(exception, "Unable to get stream info for internal player");
                     if (mVideoManager == null)
                         return;
+                    handlePlaybackInfoError(exception);
                 }
             });
         }
@@ -692,6 +699,7 @@ public class PlaybackController implements PlaybackControllerNotifiable {
             mVideoManager.setMediaStreamInfo(api.getValue(), response);
         }
 
+        final int request = streamRequest;
         PlaybackControllerHelperKt.applyMediaSegments(this, item, () -> {
             // Set video start delay
             long videoStartDelay = userPreferences.getValue().get(UserPreferences.Companion.getVideoStartDelay());
@@ -699,7 +707,7 @@ public class PlaybackController implements PlaybackControllerNotifiable {
                 mHandler.postDelayed(new Runnable() {
                     @Override
                     public void run() {
-                        if (mVideoManager != null) {
+                        if (mVideoManager != null && request == streamRequest) {
                             mVideoManager.start();
                         }
                     }
@@ -795,7 +803,7 @@ public class PlaybackController implements PlaybackControllerNotifiable {
     }
 
     public void switchAudioStream(int index) {
-        if (!(isPlaying() || isPaused()) || index < 0)
+        if (!(mPlaybackState == PlaybackState.PLAYING || isPaused()) || index < 0)
             return;
 
         MediaSourceInfo currentMediaSource = getCurrentMediaSource();
@@ -926,6 +934,9 @@ public class PlaybackController implements PlaybackControllerNotifiable {
         wasSeeking = false;
         burningSubs = false;
         mCurrentStreamInfo = null;
+        currentSkipPos = 0;
+        mHandler.removeCallbacks(skipRunnable);
+        streamRequest++;
     }
 
     public void next() {
@@ -1015,10 +1026,11 @@ public class PlaybackController implements PlaybackControllerNotifiable {
             mVideoManager.stopPlayback();
             mPlaybackState = PlaybackState.BUFFERING;
 
+            final int request = streamRequest;
             playbackManager.getValue().changeVideoStream(mFragment, mCurrentStreamInfo, mCurrentOptions, pos * 10000, new Response<StreamInfo>(mFragment.getLifecycle()) {
                 @Override
                 public void onResponse(StreamInfo response) {
-                    if (!isActive()) return;
+                    if (!isActive() || request != streamRequest) return;
                     mCurrentStreamInfo = response;
 
                     updateBurningSubs(response);
@@ -1031,12 +1043,13 @@ public class PlaybackController implements PlaybackControllerNotifiable {
 
                 @Override
                 public void onError(Exception exception) {
-                    if (!isActive()) return;
+                    if (!isActive() || request != streamRequest) return;
                     if (mFragment != null)
                         Utils.showToast(mFragment.getContext(), R.string.msg_video_playback_error);
                     Timber.e(exception, "Error trying to seek transcoded stream");
                     // call stop so playback can be retried by the user
                     stop();
+                    if (mFragment != null) mFragment.closePlayer();
                 }
             });
         } else {

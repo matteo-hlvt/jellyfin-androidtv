@@ -10,6 +10,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import app.crackflix.tv.login.withoutCredentials
 import org.jellyfin.androidtv.R
 import org.jellyfin.androidtv.auth.repository.ServerRepository
 import org.jellyfin.androidtv.auth.repository.ServerUserRepository
@@ -95,7 +96,7 @@ fun SettingsAuthenticationScreen(launchedFromLogin: Boolean = false) {
 				ListButton(
 					leadingContent = { Icon(painterResource(R.drawable.ic_house), contentDescription = null) },
 					headingContent = { Text(server.name) },
-					captionContent = { Text(server.address) },
+					captionContent = { Text(withoutCredentials(server.address)) },
 					onClick = {
 						router.push(
 							route = Routes.AUTHENTICATION_SERVER,

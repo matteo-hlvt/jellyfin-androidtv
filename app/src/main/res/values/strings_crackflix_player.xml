@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+	<!-- What the player says about the video. Fixed labels of the overlay live in the crackflix:ui module. -->
+	<!-- Tracks -->
+	<string name="crackflix_playback_off">Off</string>
+	<string name="crackflix_playback_track">Track %1$d</string>
+	<string name="crackflix_playback_forced">Forced</string>
+	<string name="crackflix_playback_sdh">SDH</string>
+	<string name="crackflix_playback_external">External</string>
+
+	<!-- Quality and speed -->
+	<string name="crackflix_playback_original">Original</string>
+	<string name="crackflix_playback_normal">Normal</string>
+	<string name="crackflix_playback_times">%1$s×</string>
+	<string name="crackflix_playback_chapter">Chapter %1$d</string>
+
+	<!-- Subtitles from the internet -->
+	<plurals name="crackflix_playback_downloads">
+		<item quantity="one">%1$d download</item>
+		<item quantity="other">%1$d downloads</item>
+	</plurals>
+	<string name="crackflix_playback_exact_match">Made for this file</string>
+	<string name="crackflix_playback_machine_translated">Machine translated</string>
+	<string name="crackflix_playback_nothing_found">No subtitles found</string>
+	<string name="crackflix_playback_nothing_found_message">None were found in your preferred subtitle language.</string>
+	<string name="crackflix_playback_search_failed">Search failed</string>
+	<string name="crackflix_playback_search_failed_message">The server could not search for subtitles. It may need a subtitle plugin or an account for one.</string>
+	<string name="crackflix_playback_add_failed">Not added</string>
+	<string name="crackflix_playback_add_failed_message">The server could not get these subtitles. Try again or pick others.</string>
+	<string name="crackflix_playback_added">Subtitles added</string>
+	<string name="crackflix_playback_added_message">The server is still working on them. They are in the list of subtitles the next time you play this.</string>
+
+	<!-- Statistics -->
+	<string name="crackflix_playback_backend">Backend</string>
+	<string name="crackflix_playback_method">Play method</string>
+	<string name="crackflix_playback_video_decoder">Video decoder</string>
+	<string name="crackflix_playback_audio_decoder">Audio decoder</string>
+	<string name="crackflix_playback_display_mode">Display mode</string>
+	<string name="crackflix_playback_bitrate">Bitrate</string>
+	<string name="crackflix_playback_bandwidth">Network (est)</string>
+	<string name="crackflix_playback_dropped">Dropped frames</string>
+	<string name="crackflix_playback_memory">Memory</string>
+	<string name="crackflix_playback_memory_of">%1$s / %2$s</string>
+	<string name="crackflix_playback_buffer">Buffer</string>
+	<string name="crackflix_playback_buffer_ahead">%1$s s ahead</string>
+
+	<!-- Problems -->
+	<string name="crackflix_playback_failed">Playback failed</string>
+	<string name="crackflix_playback_failed_message">The video could not be loaded. Check the connection to the server, or try another version.</string>
+	<string name="crackflix_playback_slow">This is taking a while</string>
+	<string name="crackflix_playback_slow_message">The server has not sent the video yet. It starts by itself once it does.</string>
+</resources>

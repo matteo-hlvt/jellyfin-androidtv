@@ -4,38 +4,22 @@
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <path android:pathData="M47.45,59.31C46.59,57.58 52.24,47.33 54,47.33C55.76,47.33 61.4,57.6 60.55,59.31C59.7,61.02 48.31,61.04 47.45,59.31Z">
+    <path android:pathData="M53.41,31.04A23,23 0 1 0 75.98,63.63A20.12,20.12 0 0 1 53.41,31.04Z">
         <aapt:attr name="android:fillColor">
             <gradient
-                android:endX="74"
-                android:endY="67"
-                android:startX="40.67"
-                android:startY="48.67"
+                android:endX="78.1"
+                android:endY="76.98"
+                android:startX="32.1"
+                android:startY="30.98"
                 android:type="linear">
                 <item
-                    android:color="#FFAA5CC3"
+                    android:color="#FF5CC8F2"
                     android:offset="0" />
                 <item
-                    android:color="#FF00A4DC"
-                    android:offset="1" />
-            </gradient>
-        </aapt:attr>
-    </path>
-    <path
-        android:fillType="evenOdd"
-        android:pathData="M34.27,68.11C31.67,62.89 48.71,32 54,32C59.3,32 76.31,62.95 73.74,68.11C71.17,73.27 36.87,73.33 34.27,68.11ZM41.08,63.58C42.78,67 65.25,66.96 66.94,63.58C68.62,60.2 57.47,39.92 54.01,39.92C50.54,39.92 39.37,60.16 41.08,63.58Z">
-        <aapt:attr name="android:fillColor">
-            <gradient
-                android:endX="74"
-                android:endY="67"
-                android:startX="40.67"
-                android:startY="48.67"
-                android:type="linear">
+                    android:color="#FF8E7BF0"
+                    android:offset="0.52" />
                 <item
-                    android:color="#FFAA5CC3"
-                    android:offset="0" />
-                <item
-                    android:color="#FF00A4DC"
+                    android:color="#FFE86BC8"
                     android:offset="1" />
             </gradient>
         </aapt:attr>

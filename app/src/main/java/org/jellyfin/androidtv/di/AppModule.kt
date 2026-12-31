@@ -79,7 +79,10 @@ val defaultDeviceInfo = named("defaultDeviceInfo")
 
 val appModule = module {
 	// SDK
-	single(defaultDeviceInfo) { androidDevice(get()) }
+	single(defaultDeviceInfo) {
+		// Before Android 8 all apps share one device id, and servers end the sign-in of one app when its user signs in to another
+		androidDevice(get()).let { if (AndroidVersion.isAtLeastO) it else it.copy(id = "${it.id}+${BuildConfig.APPLICATION_ID}") }
+	}
 	single { OkHttpFactory() }
 	single { HttpClientOptions() }
 	single {

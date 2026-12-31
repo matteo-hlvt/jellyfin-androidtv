@@ -177,6 +177,7 @@ fun PlaybackController.applyMediaSegments(
 	callback: () -> Unit,
 ) {
 	val mediaSegmentRepository by fragment.inject<MediaSegmentRepository>()
+	val request = streamRequest
 
 	fragment?.viewLifecycleOwnerLiveData?.value?.lifecycleScope?.launch {
 		fragment?.clearSkipOverlay()
@@ -185,8 +186,8 @@ fun PlaybackController.applyMediaSegments(
 		}.getOrNull().orEmpty()
 
 		ensureActive()
-		// Playback may have ended while the media segments were loading
-		if (!hasFragment()) return@launch
+		// Playback may have ended or moved on while the media segments were loading
+		if (!hasFragment() || request != streamRequest) return@launch
 
 		for (mediaSegment in mediaSegments) {
 			val action = mediaSegmentRepository.getMediaSegmentAction(mediaSegment)

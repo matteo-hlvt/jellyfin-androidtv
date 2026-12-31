@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+	<string name="crackflix_search_matches">Matches</string>
+	<string name="crackflix_search_music">Music</string>
+	<string name="crackflix_search_live_tv">Live TV</string>
+	<string name="crackflix_search_suggestions">Suggestions</string>
+	<string name="crackflix_search_from_library">From library</string>
+	<string name="crackflix_search_in_library">In library</string>
+	<string name="crackflix_search_movie">Movie</string>
+	<string name="crackflix_search_series">TV show</string>
+	<string name="crackflix_search_episode">Episode</string>
+	<string name="crackflix_search_person">Person</string>
+	<string name="crackflix_search_collection">Collection</string>
+</resources>

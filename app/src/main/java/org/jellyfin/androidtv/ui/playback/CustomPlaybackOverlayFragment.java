@@ -657,13 +657,18 @@ public class CustomPlaybackOverlayFragment extends Fragment implements LiveTvGui
         WindowCompat.getInsetsController(requireActivity().getWindow(), requireActivity().getWindow().getDecorView()).hide(WindowInsetsCompat.Type.systemBars());
     }
 
+    /** Whether this page has something to show after the controller has ended playback. */
+    protected boolean staysOpen() {
+        return false;
+    }
+
     @Override
     public void onResume() {
         super.onResume();
 
         // Close player when resuming without a valid playback controller
         if (playbackControllerContainer.getValue().getPlaybackController() == null || !playbackControllerContainer.getValue().getPlaybackController().hasFragment()) {
-            closePlayer();
+            if (!staysOpen()) closePlayer();
 
             return;
         }

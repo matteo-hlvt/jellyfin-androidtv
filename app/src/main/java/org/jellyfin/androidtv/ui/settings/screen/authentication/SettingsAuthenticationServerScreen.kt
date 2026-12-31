@@ -16,6 +16,7 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.lifecycleScope
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
+import app.crackflix.tv.login.withoutCredentials
 import org.jellyfin.androidtv.R
 import org.jellyfin.androidtv.auth.repository.AuthenticationRepository
 import org.jellyfin.androidtv.auth.repository.ServerRepository
@@ -59,7 +60,7 @@ fun SettingsAuthenticationServerScreen(serverId: UUID) {
 			ListSection(
 				overlineContent = { Text(stringResource(R.string.pref_login).uppercase()) },
 				headingContent = { Text(server?.name.orEmpty()) },
-				captionContent = { Text(server?.address.orEmpty()) },
+				captionContent = { Text(server?.address?.let(::withoutCredentials).orEmpty()) },
 			)
 		}
 

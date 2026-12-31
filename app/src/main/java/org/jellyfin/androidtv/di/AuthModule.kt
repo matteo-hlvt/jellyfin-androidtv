@@ -1,5 +1,6 @@
 package org.jellyfin.androidtv.di
 
+import app.crackflix.tv.login.OneSignInAtATime
 import org.jellyfin.androidtv.auth.repository.AuthenticationRepository
 import org.jellyfin.androidtv.auth.repository.AuthenticationRepositoryImpl
 import org.jellyfin.androidtv.auth.repository.ServerRepository
@@ -17,7 +18,7 @@ val authModule = module {
 	single { AuthenticationPreferences(get()) }
 
 	single<AuthenticationRepository> {
-		AuthenticationRepositoryImpl(get(), get(), get(), get(), get(), get(defaultDeviceInfo))
+		OneSignInAtATime(AuthenticationRepositoryImpl(get(), get(), get(), get(), get(), get(defaultDeviceInfo)), get())
 	}
 	single<ServerRepository> { ServerRepositoryImpl(get(), get()) }
 	single<ServerUserRepository> { ServerUserRepositoryImpl(get(), get()) }

@@ -3,8 +3,16 @@
 This branch builds an independent Android TV client on top of
 [Jellyfin Android TV v0.20.3](https://github.com/jellyfin/jellyfin-androidtv/releases/tag/v0.20.3)
 (`e5581a4647b6799eba86c294312b0de831eb0e01`). Upstream history, licensing
-and notices are retained. The UI, artwork, sign-in flow and playback are
-still Jellyfin's. The project icon in `assets/` is a placeholder.
+and notices are retained.
+
+The pages, artwork, sign-in screens and player controls are Crackflix's own.
+Accounts, playback, preferences, Live TV, music, photos and books are still
+the original client's. Requests for titles the library does not have go to
+[Seerr](https://github.com/seerr-team/seerr), always in the name of the
+profile that is signed in.
+
+- [How the app differs from the drawings](DESIGN.md)
+- [Requests: what they need and what is still open](REQUESTS.md)
 
 ## Build and test
 
@@ -34,15 +42,83 @@ resources with `./gradlew :app:processDebugResources :app:processReleaseResource
 The search provider and suggestion authority must both use the variant's
 application ID followed by `.content`.
 
+### Values of your installation
+
+All of them are optional and end up in the APK, so treat a configured APK as
+private too. Put them in `~/.gradle/gradle.properties`, pass them with `-P`,
+or set environment variables (`CRACKFLIX_SERVER_URL` for the first one).
+
+| Property | Meaning | Without it |
+| --- | --- | --- |
+| `crackflix.server.url` | Address of the Jellyfin server | The app asks for a server first |
+| `crackflix.signin.url` | HTTPS page the QR code opens. `{code}` in it becomes the code of the TV | Only the numeric code is shown |
+| `crackflix.update.url` | HTTPS address of the newest APK. The app expects its description at the same address with `.json` behind it | Updates are installed by hand |
+| `crackflix.seerr.url` | HTTPS address of Seerr, without a path | No requests |
+| `crackflix.seerr.server.id` | Id of the Jellyfin server Seerr is connected to: `Id` in the answer of `/System/Info/Public` | No requests |
+| `crackflix.byline` | Short line under the logo on the sign-in screens | Nothing |
+| `crackflix.seerr.demo` | `true` replaces Seerr by invented titles. Debug builds only; nothing is requested anywhere | Real server |
+
+To look at the request pages without a server:
+
+```sh
+./gradlew :app:assembleDebug -Pcrackflix.seerr.demo=true
+```
+
+### Tests
+
+`testDebugUnitTest :crackflix:seerr:test` runs everything on the JVM, without
+a device or a server:
+
+- `:crackflix:ui` draws every page at 1920 × 1080 and drives it with the keys
+  of a remote. Pictures are saved in `crackflix/ui/build/screenshots`; the
+  names start with the number of the drawing.
+- `:crackflix:seerr` tests the client against a made-up Seerr that also plays
+  the sign-in gate in front of it.
+- `:app` tests the view models, and starts the whole app against a made-up
+  Jellyfin server (`app/src/test/kotlin/app/crackflix/tv/app`). Pictures are
+  saved in `app/build/screenshots`.
+
+Filter while you work: `./gradlew :app:testDebugUnitTest --tests 'app.crackflix.tv.browse.*'`.
+
 ## Where to make changes
 
-- `:app` connects the fork modules to Jellyfin navigation and session state.
-  Keep upstream account management and playback here and in the original modules.
-- `:crackflix:ui` is an Android library for future Compose TV screens and resources.
-- `:crackflix:seerr` is a Kotlin/JVM library for future Seerr integration.
-  Keep it independent of Android UI and scope requests to the active user.
+- `:crackflix:ui` holds the design system, the pages, artwork and focus
+  behaviour. Pages are stateless: they get a state and report what the user
+  does. Sizes are written as in the drawings (`196.px`, `16.textPx`).
+- `:crackflix:seerr` is the Seerr client, a Kotlin/JVM library that knows
+  nothing of Android or Jellyfin's SDK.
+- `:app` connects both to Jellyfin, in `app/src/main/java/app/crackflix/tv`: one
+  folder per area with its view model, mapping and route. Navigation, storage
+  and everything that needs the Jellyfin session stays here.
 
-The two libraries have no feature implementations or tests yet.
+Keep changes to the original client small. These files differ today; look at
+them first when a merge conflicts:
+
+| File in `app/src/main/java/org/jellyfin/androidtv` | Why |
+| --- | --- |
+| `di/KoinInitializer.kt` | Loads `crackflixModule` |
+| `LogInitializer.kt` | Removes codes, tokens and other secrets from the log |
+| `di/AuthModule.kt` | One sign-in at a time |
+| `auth/repository/SessionRepository.kt` | Switching and restoring a session never overlap |
+| `di/AppModule.kt` | A device id apart from the official client's before Android 8 |
+| `telemetry/TelemetryService.kt` | Crash reports leave out the private values of this installation |
+| `integration/LeanbackChannelWorker.kt` | The rows on the home screen can be cleared on signing out |
+| `ui/settings/screen/authentication/SettingsAuthenticationScreen.kt`, `ui/settings/screen/authentication/SettingsAuthenticationServerScreen.kt` | Addresses are shown without a user name and password |
+| `ui/navigation/Destinations.kt` | Home, search, details and the video player open Crackflix pages |
+| `ui/startup/StartupActivity.kt` | Crackflix sign-in screens |
+| `ui/startup/UserLoginViewModel.kt`, `ui/startup/fragment/UserLoginQuickConnectFragment.kt`, `auth/model/QuickConnectState.kt` | A Quick Connect code is renewed when it expires, and stopping really stops it |
+| `ui/playback/PlaybackController.java`, `ui/playback/PlaybackControllerHelper.kt` | A failure to open a stream is reported instead of only logged, late answers for another item are ignored, skipped credits do not stop the clock of the next episode, and the audio track stays when the stream is opened again |
+| `ui/playback/CustomPlaybackOverlayFragment.java` | The end screen stays open after a short interruption |
+| `ui/playback/ControllerPlayback.kt` (added) | Lets the new player controls use the original playback controller |
+| `util/profile/deviceProfileReport.kt` | Names this app and its repository in the report |
+
+Also changed:
+
+- Build: `app/build.gradle.kts`, `gradle/libs.versions.toml` and `settings.gradle.kts`.
+- Resources in `app/src/main/res`: the launcher artwork and the logo, the app's names in
+  `values/strings.xml`, the colour of the start screen in `values/theme_jellyfin.xml`, and
+  the names of the preference files in `xml/backup_content.xml` and `xml/backup_rules.xml`.
+- The main `README.md` and `assets/icon.svg`.
 
 ## Update from upstream
 

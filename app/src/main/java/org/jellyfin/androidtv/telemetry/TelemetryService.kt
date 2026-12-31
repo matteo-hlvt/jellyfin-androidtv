@@ -3,6 +3,7 @@ package org.jellyfin.androidtv.telemetry
 import android.app.Application
 import android.content.Context
 import org.acra.ACRA
+import org.acra.ACRAConstants
 import org.acra.ReportField
 import org.acra.config.CoreConfiguration
 import org.acra.config.toast
@@ -38,6 +39,8 @@ object TelemetryService {
 			sharedPreferencesName = TelemetryPreferences.SHARED_PREFERENCES_NAME
 			pluginLoader = AcraPluginLoader(AcraReportSenderFactory::class.java)
 			applicationLogFileLines = 250
+			// The build config contains the private addresses of this installation
+			reportContent = ACRAConstants.DEFAULT_REPORT_FIELDS - ReportField.BUILD_CONFIG
 
 			toast {
 				text = context.getString(R.string.crash_report_toast)
@@ -120,7 +123,6 @@ object TelemetryService {
 				}
 				appendItem("Package name") { appendValue(getString(ReportField.PACKAGE_NAME)) }
 				appendItem("Build") { appendCodeBlock("json", getString(ReportField.BUILD)) }
-				appendItem("Build config") { appendCodeBlock("json", getString(ReportField.BUILD_CONFIG)) }
 			}
 
 			appendSection("Device information") {

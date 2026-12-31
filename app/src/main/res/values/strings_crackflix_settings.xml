@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+	<!-- Rows of the settings page. Titles and details have to fit on one line. -->
+
+	<string name="crackflix_settings_default">Default</string>
+	<string name="crackflix_settings_off">Off</string>
+	<string name="crackflix_settings_seconds">%1$s s</string>
+	<string name="crackflix_settings_milliseconds">%1$d ms</string>
+	<string name="crackflix_settings_percent">%1$d %%</string>
+	<!-- Used and available: "1.2 GB / 2 GB" -->
+	<string name="crackflix_settings_of">%1$s / %2$s</string>
+	<string name="crackflix_settings_unavailable_message">Some of these settings are kept on the server. They can be changed when it answers again.</string>
+	<string name="crackflix_settings_not_saved">The server didn’t save that. The old setting is back.</string>
+
+	<!-- Appearance -->
+	<string name="crackflix_settings_theme">Theme</string>
+	<string name="crackflix_settings_accent">Accent</string>
+	<string name="crackflix_settings_ambient_light">Ambient backdrop light</string>
+	<string name="crackflix_settings_ambient_light_detail">Tints the page with colour sampled from the artwork</string>
+	<string name="crackflix_settings_unwatched">Watched indicators</string>
+	<string name="crackflix_settings_unwatched_detail">Check mark on watched titles, count badge on series</string>
+	<string name="crackflix_settings_reduce_motion">Reduce motion</string>
+	<string name="crackflix_settings_reduce_motion_detail">Cross-fades instead of scale and parallax</string>
+	<string name="crackflix_settings_poster_size">Poster size</string>
+	<string name="crackflix_settings_poster_size_detail">%1$d per row on this screen</string>
+
+	<!-- Home screen -->
+	<string name="crackflix_settings_home_rows">Rows, on all your devices</string>
+	<string name="crackflix_settings_home_row">Row %1$d</string>
+	<string name="crackflix_settings_home_libraries">Always at the end in this app</string>
+	<string name="crackflix_settings_home_books">Not shown in this app</string>
+	<string name="crackflix_settings_next_up_days">Drop a series after</string>
+	<string name="crackflix_settings_next_up_days_detail">When you haven’t watched it for this long</string>
+	<string name="crackflix_settings_television">This television</string>
+	<string name="crackflix_settings_channels">Show on the TV’s home screen</string>
+	<string name="crackflix_settings_channels_detail">A row with what to watch next, outside of this app</string>
+
+	<!-- Playback -->
+	<string name="crackflix_settings_next_episode">Next episode</string>
+	<string name="crackflix_settings_queue_detail">Goes on with the season after an episode ends</string>
+	<string name="crackflix_settings_next_up">Announce what is next</string>
+	<string name="crackflix_settings_next_up_detail">Between two episodes</string>
+	<string name="crackflix_settings_countdown">Countdown to the next episode</string>
+	<string name="crackflix_settings_countdown_detail">Without one it waits for you</string>
+	<string name="crackflix_settings_still_watching">Ask if you’re still watching</string>
+	<string name="crackflix_settings_still_watching_detail">After this long without pressing a button</string>
+	<string name="crackflix_settings_skipping">Skipping</string>
+	<string name="crackflix_settings_skip_back">Skip back</string>
+	<string name="crackflix_settings_skip_forward">Skip forward</string>
+	<string name="crackflix_settings_resume_rewind">Rewind when resuming</string>
+	<string name="crackflix_settings_resume_rewind_detail">Repeats a bit of what came before</string>
+	<string name="crackflix_settings_segments">Intros, credits and more</string>
+	<string name="crackflix_settings_segment_credits">Credits</string>
+	<string name="crackflix_settings_picture">Picture and player</string>
+	<string name="crackflix_settings_prerolls">Cinema mode</string>
+	<string name="crackflix_settings_prerolls_detail">Plays the server’s own intros before a movie</string>
+	<string name="crackflix_settings_zoom">Picture size</string>
+	<string name="crackflix_settings_refresh_rate">Match the frame rate</string>
+	<string name="crackflix_settings_refresh_rate_detail">Switches the screen to the rate of the video</string>
+	<string name="crackflix_settings_start_delay">Wait before starting</string>
+	<string name="crackflix_settings_start_delay_detail">For screens that need time to switch</string>
+	<string name="crackflix_settings_player">Play videos with</string>
+	<string name="crackflix_settings_player_detail">Another app may not report how far you watched</string>
+
+	<!-- Subtitles -->
+	<string name="crackflix_settings_text">Text</string>
+	<string name="crackflix_settings_subtitle_color">Text colour</string>
+	<string name="crackflix_settings_subtitle_behind">Outline and position</string>
+	<string name="crackflix_settings_subtitle_outline">Outline</string>
+	<string name="crackflix_settings_subtitle_background">Background</string>
+	<string name="crackflix_settings_subtitle_position">Distance from the bottom</string>
+	<string name="crackflix_settings_subtitle_formats">Formats</string>
+	<string name="crackflix_settings_pgs">Show PGS subtitles directly</string>
+	<string name="crackflix_settings_pgs_detail">Otherwise the server converts the video</string>
+	<string name="crackflix_settings_ass">Show ASS subtitles directly</string>
+	<string name="crackflix_settings_burn_in">Burn in when converting</string>
+	<string name="crackflix_settings_burn_in_detail">Fixes timing, but ignores the style above</string>
+	<string name="crackflix_color_white">White</string>
+	<string name="crackflix_color_grey">Grey</string>
+	<string name="crackflix_color_black">Black</string>
+	<string name="crackflix_color_half_black">Half black</string>
+	<string name="crackflix_color_yellow">Yellow</string>
+	<string name="crackflix_color_green">Green</string>
+	<string name="crackflix_color_light_blue">Light blue</string>
+	<string name="crackflix_color_blue">Blue</string>
+	<string name="crackflix_color_pink">Pink</string>
+	<string name="crackflix_color_red">Red</string>
+
+	<!-- Requests -->
+	<string name="crackflix_settings_requests_title">Requests aren’t available</string>
+	<string name="crackflix_settings_requests_missing">This app was installed without a request server, so it can’t ask for titles that aren’t in your library. Whoever set it up can add one.</string>
+
+	<!-- Server -->
+	<string name="crackflix_settings_connection">Connection</string>
+	<string name="crackflix_settings_server_name">Name</string>
+	<string name="crackflix_settings_server_address">Address</string>
+	<string name="crackflix_settings_server_version">Jellyfin</string>
+	<string name="crackflix_settings_server_answer">Answers in</string>
+	<string name="crackflix_settings_checking">Checking…</string>
+	<string name="crackflix_settings_no_answer">No answer</string>
+	<string name="crackflix_settings_check">Check the connection</string>
+	<string name="crackflix_settings_check_button">Check now</string>
+	<string name="crackflix_settings_profile">Profile</string>
+	<string name="crackflix_settings_switch">Switch profile or server</string>
+	<string name="crackflix_settings_switch_detail">%1$s stays signed in on this TV</string>
+	<string name="crackflix_settings_sign_out">Sign out</string>
+	<string name="crackflix_settings_sign_out_detail">This TV needs your approval to get back in</string>
+	<string name="crackflix_settings_sign_out_title">Sign out on this TV?</string>
+	<string name="crackflix_settings_sign_out_message">To come back you approve a new code. Your library, progress and favorites stay on the server.</string>
+	<string name="crackflix_settings_start">When the app starts</string>
+	<string name="crackflix_settings_automatic">Sign in as</string>
+	<string name="crackflix_settings_automatic_last">Last used</string>
+	<string name="crackflix_settings_automatic_ask">Ask who’s watching</string>
+	<string name="crackflix_settings_always_sign_in">Always ask to sign in again</string>
+	<string name="crackflix_settings_always_sign_in_detail">Nobody opens a profile without approval</string>
+	<string name="crackflix_settings_profile_order">Order of the profiles</string>
+
+	<!-- Advanced -->
+	<string name="crackflix_settings_engine">Playback engine</string>
+	<string name="crackflix_settings_bitrate_detail">The server converts anything above this</string>
+	<string name="crackflix_settings_software">Software decoding</string>
+	<string name="crackflix_settings_software_detail">Plays what the hardware can’t, which may stutter</string>
+	<string name="crackflix_settings_avc">H.264 level</string>
+	<string name="crackflix_settings_hevc">HEVC level</string>
+	<string name="crackflix_settings_level_detail">Auto trusts what the device reports</string>
+	<string name="crackflix_settings_live_direct">Direct play of live TV</string>
+	<string name="crackflix_settings_live_direct_detail">Otherwise the server converts every channel</string>
+	<string name="crackflix_settings_network">Network and cache</string>
+	<string name="crackflix_settings_buffer">Buffer size</string>
+	<string name="crackflix_settings_buffer_detail">Larger survives a slow network, but uses memory</string>
+	<string name="crackflix_settings_cache">Artwork cache</string>
+	<string name="crackflix_settings_cache_clear">Clear</string>
+	<string name="crackflix_settings_audio">Audio</string>
+	<string name="crackflix_settings_audio_output">Audio output</string>
+	<string name="crackflix_settings_audio_output_detail">Direct leaves the sound to the receiver</string>
+	<string name="crackflix_settings_passthrough_ac3">AC-3 passthrough</string>
+	<string name="crackflix_settings_passthrough_eac3">E-AC-3 passthrough</string>
+	<string name="crackflix_settings_passthrough_dts">DTS passthrough</string>
+	<string name="crackflix_settings_passthrough_truehd">TrueHD passthrough</string>
+	<string name="crackflix_settings_passthrough_detail">Sent untouched to the receiver</string>
+	<string name="crackflix_settings_night_mode">Night mode</string>
+	<string name="crackflix_settings_night_mode_detail">Experimental · evens out loud and quiet parts</string>
+	<string name="crackflix_settings_ffmpeg">Decode audio with FFmpeg</string>
+	<string name="crackflix_settings_ffmpeg_detail">Even when the device has its own decoder</string>
+	<string name="crackflix_settings_hdr">HDR formats</string>
+	<string name="crackflix_settings_device">This device</string>
+	<string name="crackflix_settings_device_name">Device</string>
+	<string name="crackflix_settings_device_system">System</string>
+	<string name="crackflix_settings_device_android">Android %1$s</string>
+	<string name="crackflix_settings_device_display">Display</string>
+	<string name="crackflix_settings_device_resolution">%1$d × %2$d · %3$d Hz</string>
+	<string name="crackflix_settings_device_hdr">HDR</string>
+	<string name="crackflix_settings_device_memory">Memory</string>
+	<string name="crackflix_settings_device_app">App</string>
+	<string name="crackflix_settings_version_code">%1$s (%2$d)</string>
+	<string name="crackflix_settings_diagnostics">Diagnostics</string>
+	<string name="crackflix_settings_debug">Debug logging</string>
+	<string name="crackflix_settings_crashes">Send crash reports</string>
+	<string name="crackflix_settings_crash_logs">Include logs in reports</string>
+	<string name="crackflix_settings_more">More settings</string>
+	<string name="crackflix_settings_more_detail">Libraries, live TV, screensaver</string>
+	<string name="crackflix_settings_erase">Reset app data</string>
+	<string name="crackflix_settings_erase_title">Reset app data?</string>
+	<string name="crackflix_settings_erase_message">This signs out every profile on this TV, puts all settings back to their defaults and closes the app. Nothing on the server changes.</string>
+
+	<!-- Update and About -->
+	<string name="crackflix_settings_installed_on">Installed %1$s</string>
+	<string name="crackflix_settings_whats_new">What’s new in %1$s</string>
+	<string name="crackflix_settings_update_installed">Installed %1$s</string>
+	<string name="crackflix_settings_update_preferences">Update preferences</string>
+	<string name="crackflix_settings_update_automatic">Download automatically</string>
+	<string name="crackflix_settings_update_automatic_detail">You decide when to install</string>
+	<string name="crackflix_settings_update_look">Check for updates</string>
+	<string name="crackflix_settings_update_checked">Last checked %1$s</string>
+	<string name="crackflix_settings_update_unreachable">The update server doesn’t answer. Check the network of your TV and try again.</string>
+	<string name="crackflix_settings_update_interrupted">The download stopped. Check the network and the free space of your TV and try again.</string>
+	<string name="crackflix_settings_update_damaged">The download arrived damaged and was thrown away. Try again.</string>
+	<string name="crackflix_settings_update_refused">This version can’t replace the installed one. Get the app from the place where you first found it.</string>
+	<string name="crackflix_update_ready">CRACKFLIX %1$s is ready. Install it under Settings › Update.</string>
+	<string name="crackflix_settings_components">Components</string>
+	<string name="crackflix_settings_component_server">Jellyfin server</string>
+	<string name="crackflix_settings_component_made_for">Made for Jellyfin</string>
+	<string name="crackflix_settings_component_player">Player core</string>
+	<string name="crackflix_settings_app">App</string>
+	<string name="crackflix_settings_app_version">Version</string>
+	<string name="crackflix_settings_app_build">Build</string>
+	<string name="crackflix_settings_app_id">Package</string>
+	<string name="crackflix_settings_app_servers">Oldest Jellyfin server</string>
+	<string name="crackflix_settings_origin">Built on</string>
+	<string name="crackflix_settings_origin_project">Based on</string>
+	<string name="crackflix_settings_origin_licence">Licence</string>
+	<string name="crackflix_settings_origin_fonts">Fonts</string>
+	<string name="crackflix_settings_origin_icons">Icons</string>
+	<string name="crackflix_settings_licences">Open-source licences</string>
+	<string name="crackflix_settings_licences_detail">Opens the original settings, where they are under About</string>
+</resources>

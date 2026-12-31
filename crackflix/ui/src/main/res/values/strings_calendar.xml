@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+	<string name="crackflix_calendar_title">Calendar</string>
+	<string name="crackflix_calendar_week">Week</string>
+	<string name="crackflix_calendar_month">Month</string>
+
+	<string name="crackflix_calendar_previous_week">Previous week</string>
+	<string name="crackflix_calendar_next_week">Next week</string>
+	<string name="crackflix_calendar_previous_month">Previous month</string>
+	<string name="crackflix_calendar_next_month">Next month</string>
+	<!-- Week number and its first and last day: "Week 33 · 10 – 16 Aug" -->
+	<string name="crackflix_calendar_week_label">Week %1$d · %2$s</string>
+	<string name="crackflix_calendar_jump_to_today">Jump to today</string>
+
+	<string name="crackflix_calendar_tonight">Tonight</string>
+	<string name="crackflix_calendar_today">Today</string>
+	<string name="crackflix_calendar_nothing_scheduled">Nothing scheduled</string>
+	<string name="crackflix_calendar_past_week">This week is over. Its releases can be opened from the month.</string>
+	<string name="crackflix_calendar_more">+%1$d more</string>
+	<string name="crackflix_calendar_more_hint">+%1$d more · Hold OK</string>
+
+	<string name="crackflix_calendar_status_scheduled">Scheduled</string>
+	<string name="crackflix_calendar_status_requested">Requested</string>
+	<string name="crackflix_calendar_status_downloading">Downloading</string>
+	<string name="crackflix_calendar_status_downloaded">Downloaded</string>
+	<string name="crackflix_calendar_status_available">Available</string>
+	<string name="crackflix_calendar_status_missing">Missing</string>
+	<!-- State and percentage: "Downloading · 64%" -->
+	<string name="crackflix_calendar_status_progress">%1$s · %2$d%%</string>
+	<string name="crackflix_calendar_source_unavailable">%1$s unavailable</string>
+
+	<plurals name="crackflix_calendar_releases">
+		<item quantity="one">%1$d release</item>
+		<item quantity="other">%1$d releases</item>
+	</plurals>
+	<!-- Name of a source and its number of releases: "Sonarr 6" -->
+	<string name="crackflix_calendar_source_count">%1$s %2$d</string>
+	<!-- Month and its number of releases: "August · 51 releases" -->
+	<string name="crackflix_calendar_month_count">%1$s · %2$s</string>
+
+	<string name="crackflix_calendar_filters">Filters</string>
+	<string name="crackflix_calendar_show_all">Show all</string>
+	<string name="crackflix_calendar_done">Done</string>
+	<plurals name="crackflix_calendar_hidden">
+		<item quantity="one">%1$d hidden</item>
+		<item quantity="other">%1$d hidden</item>
+	</plurals>
+
+	<string name="crackflix_calendar_empty_week_message">There are no releases in this week.</string>
+	<string name="crackflix_calendar_empty_month_message">There are no releases in this month.</string>
+	<!-- Date of the next release: "Go to Fri 28 Aug" -->
+	<string name="crackflix_calendar_go_to_next">Go to %1$s</string>
+	<string name="crackflix_calendar_filtered_title">Nothing matches your filters</string>
+	<string name="crackflix_calendar_filtered_message">There are releases here, but all of them are hidden.</string>
+	<string name="crackflix_calendar_offline_title">You\'re offline</string>
+	<string name="crackflix_calendar_offline_message">The calendar appears again once the connection is back.</string>
+	<string name="crackflix_calendar_error_title">Couldn\'t load the calendar</string>
+	<string name="crackflix_calendar_error_message">Something went wrong. Try again in a moment.</string>
+	<string name="crackflix_calendar_retry">Try again</string>
+</resources>

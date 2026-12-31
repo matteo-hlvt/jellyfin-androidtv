@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+	<string name="crackflix_browse_tab_recommended">Recommended</string>
+	<string name="crackflix_browse_tab_library">Library</string>
+	<string name="crackflix_browse_tab_genres">Genres</string>
+	<string name="crackflix_browse_tab_collections">Collections</string>
+	<string name="crackflix_browse_tab_studios">Studios</string>
+	<string name="crackflix_browse_tab_movies">Movies</string>
+	<string name="crackflix_browse_tab_shows">TV Shows</string>
+	<string name="crackflix_browse_tab_episodes">Episodes</string>
+	<string name="crackflix_browse_tab_people">People</string>
+
+	<plurals name="crackflix_browse_items">
+		<item quantity="one">%1$d item</item>
+		<item quantity="other">%1$d items</item>
+	</plurals>
+	<plurals name="crackflix_browse_movies">
+		<item quantity="one">%1$d movie</item>
+		<item quantity="other">%1$d movies</item>
+	</plurals>
+	<plurals name="crackflix_browse_series">
+		<item quantity="one">%1$d series</item>
+		<item quantity="other">%1$d series</item>
+	</plurals>
+	<plurals name="crackflix_browse_episodes">
+		<item quantity="one">%1$d episode</item>
+		<item quantity="other">%1$d episodes</item>
+	</plurals>
+	<plurals name="crackflix_browse_people">
+		<item quantity="one">%1$d person</item>
+		<item quantity="other">%1$d people</item>
+	</plurals>
+	<plurals name="crackflix_browse_genres">
+		<item quantity="one">%1$d genre</item>
+		<item quantity="other">%1$d genres</item>
+	</plurals>
+	<plurals name="crackflix_browse_studios">
+		<item quantity="one">%1$d studio</item>
+		<item quantity="other">%1$d studios</item>
+	</plurals>
+	<plurals name="crackflix_browse_collections">
+		<item quantity="one">%1$d collection</item>
+		<item quantity="other">%1$d collections</item>
+	</plurals>
+
+	<string name="crackflix_browse_sort_by">Sort by</string>
+	<string name="crackflix_browse_sorted_by">Sorted by %1$s</string>
+	<string name="crackflix_browse_order">Order</string>
+	<string name="crackflix_browse_ascending">Ascending</string>
+	<string name="crackflix_browse_descending">Descending</string>
+	<string name="crackflix_browse_view">View</string>
+	<string name="crackflix_browse_filters">Filters</string>
+	<string name="crackflix_browse_any">Any</string>
+	<string name="crackflix_browse_clear">Clear</string>
+	<string name="crackflix_browse_done">Done</string>
+	<string name="crackflix_browse_selected">%1$d selected</string>
+	<string name="crackflix_browse_show_results">Show results</string>
+	<plurals name="crackflix_browse_show_count">
+		<item quantity="one">Show %1$d result</item>
+		<item quantity="other">Show %1$d results</item>
+	</plurals>
+	<plurals name="crackflix_browse_active_filters">
+		<item quantity="one">%1$d filter active</item>
+		<item quantity="other">%1$d filters active</item>
+	</plurals>
+
+	<string name="crackflix_browse_retry">Try again</string>
+	<string name="crackflix_browse_refresh">Refresh</string>
+	<string name="crackflix_browse_offline_title">Can\'t reach your server</string>
+	<string name="crackflix_browse_offline_message">Check that the server is running and this TV is connected to the network.</string>
+	<string name="crackflix_browse_error_title">Couldn\'t load this page</string>
+	<string name="crackflix_browse_error_message">Something went wrong while loading. Trying again usually helps.</string>
+	<string name="crackflix_browse_no_results_title">No matches</string>
+	<string name="crackflix_browse_no_results_message">Nothing here fits all the filters you set.</string>
+	<string name="crackflix_browse_clear_filters">Clear filters</string>
+
+	<string name="crackflix_browse_no_recommendations_title">Nothing to recommend yet</string>
+	<string name="crackflix_browse_no_recommendations_message">Watch something from this library and suggestions will appear here.</string>
+	<string name="crackflix_browse_open_library">Open library</string>
+	<string name="crackflix_browse_no_movies_title">No movies yet</string>
+	<string name="crackflix_browse_no_shows_title">No TV shows yet</string>
+	<string name="crackflix_browse_no_items_message">Titles you add to this library on the server show up here.</string>
+	<string name="crackflix_browse_no_genres_title">No genres yet</string>
+	<string name="crackflix_browse_no_genres_message">Genres appear once the titles in this library have them.</string>
+	<string name="crackflix_browse_no_collections_title">No collections yet</string>
+	<string name="crackflix_browse_no_collections_message">Collections you make on the server show up here.</string>
+	<string name="crackflix_browse_no_studios_title">No studios yet</string>
+	<string name="crackflix_browse_no_studios_message">Studios appear once the titles in this library have them.</string>
+	<string name="crackflix_browse_no_category_title">Nothing here yet</string>
+	<string name="crackflix_browse_no_category_message">Titles that belong here show up as soon as they are in your library.</string>
+
+	<string name="crackflix_browse_no_favorite_movies_title">No favorite movies yet</string>
+	<string name="crackflix_browse_no_favorite_movies_message">Press the heart on a movie and it will be waiting here.</string>
+	<string name="crackflix_browse_no_favorite_shows_title">No favorite TV shows yet</string>
+	<string name="crackflix_browse_no_favorite_shows_message">Press the heart on a TV show and it will be waiting here.</string>
+	<string name="crackflix_browse_no_favorite_episodes_title">No favorite episodes yet</string>
+	<string name="crackflix_browse_no_favorite_episodes_message">Press the heart on an episode and it will be waiting here.</string>
+	<string name="crackflix_browse_no_favorite_people_title">No favorite people yet</string>
+	<string name="crackflix_browse_no_favorite_people_message">Press the heart on an actor or director and they will be waiting here.</string>
+	<string name="crackflix_browse_open_movies">Browse movies</string>
+	<string name="crackflix_browse_open_shows">Browse TV shows</string>
+</resources>

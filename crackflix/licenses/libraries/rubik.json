@@ -1,0 +1,15 @@
+{
+	"uniqueId": "rubik",
+	"artifactVersion": "2.300",
+	"name": "Rubik",
+	"description": "Typeface of the pages",
+	"website": "https://github.com/googlefonts/rubik",
+	"developers": [
+		{
+			"name": "The Rubik Project Authors"
+		}
+	],
+	"licenses": [
+		"OFL-1.1"
+	]
+}
