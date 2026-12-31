@@ -54,7 +54,7 @@ class SignInFlowTest : AppTest() {
 		jellyfin.hasSplashscreen = true
 		launch<StartupActivity>()
 		waitForFocus("code:code")
-		waitFor("the picture") { jellyfin.requests.any { "/Branding/Splashscreen" in it } }
+		waitFor("the picture") { jellyfin.requests.any { "/Branding/Splashscreen?drawn=1798729837" in it } }
 		settle()
 		capture("app-sign-in-splashscreen")
 	}

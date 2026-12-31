@@ -38,6 +38,8 @@ import org.jellyfin.androidtv.auth.store.AuthenticationPreferences
 import org.jellyfin.androidtv.preference.UserPreferences
 import org.jellyfin.androidtv.preference.UserSettingPreferences
 import org.jellyfin.androidtv.ui.playback.MediaManager
+import org.jellyfin.sdk.api.client.HttpClientOptions
+import org.jellyfin.sdk.api.okhttp.OkHttpFactory
 import org.koin.android.ext.koin.androidContext
 import org.koin.core.module.dsl.viewModel
 import org.koin.dsl.module
@@ -84,7 +86,7 @@ val crackflixModule = module {
 	single { BrowseCards(get(), get(), get(), get(), get()) }
 	single { BrowseSources(get(), get(), get(), get(), get(), get(), get(), get()) }
 
-	single<ServerCheck> { JellyfinServerCheck(get()) }
+	single<ServerCheck> { JellyfinServerCheck(get(), get<OkHttpFactory>().createClient(get<HttpClientOptions>())) }
 	single { HomeScreenRows(androidContext(), get(), ProcessLifecycleOwner.get().lifecycleScope) }
 	viewModel { parameters ->
 		val preferences = get<AuthenticationPreferences>()

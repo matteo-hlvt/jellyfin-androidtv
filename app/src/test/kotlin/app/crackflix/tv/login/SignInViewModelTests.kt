@@ -87,8 +87,16 @@ class SignInViewModelTests : FunSpec({
 			emit(ConnectedState(server.id, PublicSystemInfo()))
 		}
 
-		override suspend fun getServer(id: UUID, eagerUpdate: Boolean): Server? = storedServers.value.find { it.id == id }
-		override suspend fun updateServer(server: Server, force: Boolean): Boolean = false
+		override suspend fun getServer(id: UUID, eagerUpdate: Boolean): Server? = updated ?: storedServers.value.find { it.id == id }
+
+		/** What the network says about a server. Nothing by default. */
+		var updated: Server? = null
+		override suspend fun updateServer(server: Server, force: Boolean): Boolean {
+			val updated = updated ?: return false
+			// As in the app: observers keep the old one, because it equals the new one
+			storedServers.value = listOf(updated)
+			return true
+		}
 		override suspend fun deleteServer(server: UUID): Boolean {
 			storedServers.value = storedServers.value.filterNot { it.id == server }
 			return true
@@ -116,6 +124,7 @@ class SignInViewModelTests : FunSpec({
 		/** Server and user of each profile that was taken off the TV. */
 		val removed = mutableListOf<Pair<UUID, UUID>>()
 		var latency: Duration? = 12.milliseconds
+		var drawn = 1
 		var onAuthenticate: () -> Flow<LoginState> = { flowOf(AuthenticatingState, AuthenticatedState) }
 
 		val viewModel by lazy {
@@ -130,7 +139,7 @@ class SignInViewModelTests : FunSpec({
 				},
 				check = object : ServerCheck {
 					override suspend fun ping(address: String) = latency
-					override fun splashUrl(address: String) = "$address/splash"
+					override suspend fun splashUrl(address: String) = "$address/splash?$drawn"
 				},
 				deployment = Deployment(serverUrl = expected),
 				strings = TestStrings,
@@ -310,6 +319,27 @@ class SignInViewModelTests : FunSpec({
 			signIn.state.savedServers.single().address shouldBe moved.address
 			signIn.state.foundServers.shouldBeEmpty()
 			watching.cancel()
+		}
+	}
+
+	test("the picture of the server is looked up every time the page opens") {
+		runTest {
+			val signIn = SignIn()
+			suspend fun open() = launch { signIn.viewModel.watchServer() }.also { runCurrent() }.cancel()
+			open()
+			signIn.state.server?.splash.shouldBeNull()
+
+			signIn.servers.updated = server(1).copy(splashscreenEnabled = true)
+			open()
+			signIn.state.server?.splash?.url shouldBe "https://1.example.org/splash?1"
+
+			signIn.drawn = 2
+			open()
+			signIn.state.server?.splash?.url shouldBe "https://1.example.org/splash?2"
+
+			signIn.servers.updated = server(1)
+			open()
+			signIn.state.server?.splash.shouldBeNull()
 		}
 	}
 

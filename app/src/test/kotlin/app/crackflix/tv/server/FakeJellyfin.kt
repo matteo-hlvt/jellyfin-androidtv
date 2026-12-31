@@ -171,8 +171,9 @@ class FakeJellyfin : AutoCloseable {
 			"System" -> ok(publicInfo())
 			"Branding" -> when {
 				path.last() != "Splashscreen" -> ok(BrandingOptionsDto(splashscreenEnabled = hasSplashscreen))
-				hasSplashscreen -> image("splashscreen")
-				else -> status(NotFound)
+				!hasSplashscreen -> status(NotFound)
+				request.headers["If-Modified-Since"] != null -> MockResponse.Builder().code(NotModified).setHeader("Last-Modified", SplashscreenTime).build()
+				else -> image("splashscreen")
 			}
 			"QuickConnect" -> quickConnect(path[1], request.url, user)
 			"Users" -> when {
@@ -605,7 +606,11 @@ class FakeJellyfin : AutoCloseable {
 		const val NoContent = 204
 		const val Unauthorized = 401
 		const val Forbidden = 403
+		const val NotModified = 304
 		const val NotFound = 404
+
+		/** When the picture for the sign-in page was drawn. */
+		const val SplashscreenTime = "Thu, 31 Dec 2026 15:10:37 GMT"
 		const val ServerError = 500
 		const val ImageWidth = 96
 		const val ImageHeight = 54

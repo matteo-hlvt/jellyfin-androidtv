@@ -301,6 +301,9 @@ class SignInViewModel(
 		// Not from the stored servers: a server equals its earlier self, so that flow keeps the old one.
 		val updated = servers.getServer(server.id) ?: return
 		_state.update { it.copy(server = describe(updated), problem = problemOf(updated)) }
+		if (!updated.splashscreenEnabled) return
+		val splash = Art(url = check.splashUrl(updated.address), seed = updated.name)
+		_state.update { if (it.server?.address == updated.address) it.copy(server = it.server.copy(splash = splash)) else it }
 	}
 
 	private fun showProfiles(server: Server) {
@@ -343,11 +346,12 @@ class SignInViewModel(
 
 	private fun entryOf(server: Server) = ServerEntry(id = server.id.toString(), name = server.name, address = withoutCredentials(server.address))
 
+	/** With the picture that is on the page already. [refreshServer] looks for a newer one. */
 	private fun describe(server: Server) = SignInServer(
 		id = server.id,
 		name = server.name,
 		address = server.address,
-		splash = if (server.splashscreenEnabled) Art(url = check.splashUrl(server.address), seed = server.name) else null,
+		splash = _state.value.server?.takeIf { server.splashscreenEnabled && it.id == server.id && it.address == server.address }?.splash,
 	)
 
 	private fun problemOf(server: Server) = when {
