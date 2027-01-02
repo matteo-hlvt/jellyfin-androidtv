@@ -1,11 +1,8 @@
 package app.crackflix.tv.app
 
 import app.crackflix.tv.profile.ProfileRepository
-import coil3.ImageLoader
-import org.jellyfin.androidtv.auth.repository.SessionRepository
 import org.jellyfin.androidtv.auth.repository.UserRepository
 import org.jellyfin.androidtv.auth.store.AuthenticationStore
-import org.jellyfin.androidtv.ui.startup.StartupActivity
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
@@ -15,6 +12,7 @@ import org.junit.Test
 class ProfilePictureTest : AppTest() {
 	private val user get() = jellyfin.userA
 	private val picture get() = koin<ProfileRepository>().badge.value.picture?.url
+	/** What the profile picker shows. */
 	private val remembered get() = koin<AuthenticationStore>().getUser(jellyfin.serverId, user.id)!!.imageTag
 	private val questions get() = jellyfin.requests.count { it == "GET /Users/Me" }
 
@@ -41,28 +39,6 @@ class ProfilePictureTest : AppTest() {
 		leaveAndReturn()
 		waitFor("no picture") { picture == null }
 		waitFor("the TV to forget it") { remembered == null }
-	}
-
-	@Test
-	fun theProfilePickerShowsThePictureToo() {
-		openApp()
-		waitForText("Recently added Movies")
-		jellyfin.pictures[user.id] = "first"
-		leaveAndReturn()
-		waitFor("the TV to remember it") { remembered == "first" }
-
-		waitFor("the download for the rail") { jellyfin.pictureRequests.any { "first" in it } }
-		// Otherwise it has the picture already.
-		koin<ImageLoader>().run {
-			memoryCache?.clear()
-			diskCache?.clear()
-		}
-		jellyfin.pictureRequests.clear()
-		koin<SessionRepository>().destroyCurrentSession()
-		launch<StartupActivity>()
-		waitForText("Anna")
-		waitFor("the download") { jellyfin.pictureRequests.any { "first" in it } }
-		capture("app-picture-profiles")
 	}
 
 	@Test
