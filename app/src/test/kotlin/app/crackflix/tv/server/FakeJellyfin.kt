@@ -77,6 +77,12 @@ class FakeJellyfin : AutoCloseable {
 	@Volatile
 	var isOffline = false
 
+	/** Tags of the pictures that users have. */
+	val pictures = ConcurrentHashMap<UUID, String>()
+
+	/** Questions for such a picture, which are not in [requests]. */
+	val pictureRequests = CopyOnWriteArrayList<String>()
+
 	/** Runs before each answer. A test can keep the app waiting in here. */
 	@Volatile
 	var beforeAnswer: (request: String) -> Unit = {}
@@ -168,6 +174,7 @@ class FakeJellyfin : AutoCloseable {
 		val user = request.headers["Authorization"]?.let { header -> listOf(userA, userB).find { "Token=\"${tokenOf(it)}\"" in header } }
 			?.takeIf { it.id !in signedOut }
 		return when (path.first()) {
+			"UserImage" -> image("picture of a user").also { pictureRequests += request.target }
 			"System" -> ok(publicInfo())
 			"Branding" -> when {
 				path.last() != "Splashscreen" -> ok(BrandingOptionsDto(splashscreenEnabled = hasSplashscreen))
@@ -180,7 +187,7 @@ class FakeJellyfin : AutoCloseable {
 				path[1] == "AuthenticateWithQuickConnect" -> signIn(request.body?.utf8().orEmpty())
 				path[1] == "Public" -> ok(listOf(userA, userB))
 				user == null -> status(Unauthorized)
-				else -> ok(user)
+				else -> ok(user.copy(primaryImageTag = pictures[user.id]))
 			}
 			"Videos" -> if (path[2].startsWith("stream")) video(UUID.fromString(path[1]), request.headers["Range"]) else thumbnails(path.last())
 			else -> when {
