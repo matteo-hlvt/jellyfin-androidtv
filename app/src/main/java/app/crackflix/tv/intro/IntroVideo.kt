@@ -16,7 +16,7 @@ import androidx.media3.ui.AspectRatioFrameLayout
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withTimeoutOrNull
-import org.jellyfin.androidtv.R
+import org.jellyfin.androidtv.BuildConfig
 import timber.log.Timber
 
 /** The video of the intro. It plays once, and starts by itself as soon as its [view] is on the screen, but without sound. */
@@ -42,7 +42,7 @@ interface IntroVideo {
  * for that.
  */
 @OptIn(UnstableApi::class)
-class PlatformIntroVideo(context: Context) : IntroVideo {
+class PlatformIntroVideo(context: Context, introResource: Int = BuildConfig.CRACKFLIX_INTRO) : IntroVideo {
 	private val surface = SurfaceView(context).apply {
 		// In front of the surface of the title, and still behind everything the app draws.
 		setZOrderMediaOverlay(true)
@@ -100,8 +100,9 @@ class PlatformIntroVideo(context: Context) : IntroVideo {
 			end()
 			true
 		}
-		runCatching {
-			context.resources.openRawResourceFd(R.raw.crackflix_intro).use { player.setDataSource(it.fileDescriptor, it.startOffset, it.length) }
+		if (introResource == 0) end()
+		else runCatching {
+			context.resources.openRawResourceFd(introResource).use { player.setDataSource(it.fileDescriptor, it.startOffset, it.length) }
 			player.setAudioAttributes(sound.platformAudioAttributes)
 			player.setVolume(0f, 0f)
 			player.prepareAsync()

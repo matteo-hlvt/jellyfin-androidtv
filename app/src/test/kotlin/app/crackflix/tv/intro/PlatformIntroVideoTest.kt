@@ -12,6 +12,8 @@ import kotlinx.coroutines.MainScope
 import kotlinx.coroutines.async
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.launch
+import org.jellyfin.androidtv.BuildConfig
+import org.jellyfin.androidtv.R
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -39,6 +41,21 @@ class PlatformIntroVideoTest {
 	private val course = MediaInfo(VideoTime, PrepareTime)
 	private lateinit var player: ShadowMediaPlayer
 
+	// The simulated player needs a file descriptor even when the local video is absent.
+	private fun createVideo() = PlatformIntroVideo(application, BuildConfig.CRACKFLIX_INTRO.takeIf { it != 0 } ?: R.drawable.blank10x10)
+
+	@Test
+	fun missingIntroFinishesWithoutWaitingForThePlayer() {
+		val video = PlatformIntroVideo(application, 0)
+		val picture = scope.async { video.awaitPicture() }
+		val end = scope.async { video.awaitEnd() }
+		pass(1)
+		assertFalse(picture.getCompleted())
+		assertTrue(end.isCompleted)
+		assertFalse(player.isReallyPlaying)
+		video.release()
+	}
+
 	@Before
 	fun setUpTelevision() {
 		ShadowMediaPlayer.setMediaInfoProvider { course }
@@ -58,14 +75,14 @@ class PlatformIntroVideoTest {
 
 	@Test
 	fun itStartsOnceItIsReadyAndOnTheScreen() {
-		val early = PlatformIntroVideo(application)
+		val early = createVideo()
 		early.show()
 		assertFalse(player.isReallyPlaying)
 		pass(PrepareTime)
 		assertTrue(player.isReallyPlaying)
 		early.release()
 
-		val late = PlatformIntroVideo(application)
+		val late = createVideo()
 		pass(PrepareTime)
 		assertFalse(player.isReallyPlaying)
 		assertNull("Nobody has to be quiet yet", audio.lastAudioFocusRequest?.takeIf { audio.lastAbandonedAudioFocusRequest == null })
@@ -77,7 +94,7 @@ class PlatformIntroVideoTest {
 	@Test
 	fun itTellsWhenThereIsAPictureAndWhenItIsOver() {
 		course.scheduleInfoAtOffset(100, MediaPlayer.MEDIA_INFO_VIDEO_RENDERING_START, 0)
-		val video = PlatformIntroVideo(application).apply { show() }
+		val video = createVideo().apply { show() }
 		val picture = scope.async { video.awaitPicture() }
 		val end = scope.async { video.awaitEnd() }
 		pass(PrepareTime + 50)
@@ -93,7 +110,7 @@ class PlatformIntroVideoTest {
 
 	@Test
 	fun itIsOverInTimeAfterItHadToStartAgain() {
-		val video = PlatformIntroVideo(application).apply { show() }
+		val video = createVideo().apply { show() }
 		pass(PrepareTime + 2_000)
 		scope.launch { video.begin() }
 		pass(100)
@@ -106,7 +123,7 @@ class PlatformIntroVideoTest {
 
 	@Test
 	fun aTelevisionThatSaysNothingAboutPicturesStillShowsIt() {
-		val video = PlatformIntroVideo(application).apply { show() }
+		val video = createVideo().apply { show() }
 		ReflectionHelpers.setField(player, "videoWidth", 1920)
 		val picture = scope.async { video.awaitPicture() }
 		pass(PrepareTime + 900)
@@ -117,7 +134,7 @@ class PlatformIntroVideoTest {
 
 	@Test
 	fun soundWithoutAPictureIsNotEnough() {
-		val video = PlatformIntroVideo(application).apply { show() }
+		val video = createVideo().apply { show() }
 		val picture = scope.async { video.awaitPicture() }
 		pass(3_500)
 		assertFalse(picture.isCompleted)
@@ -126,7 +143,7 @@ class PlatformIntroVideoTest {
 
 	@Test
 	fun itGoesOnWithSoundWhileItIsStillBlack() {
-		val video = PlatformIntroVideo(application).apply { show() }
+		val video = createVideo().apply { show() }
 		pass(PrepareTime + 200)
 		assertEquals(0f, player.leftVolume)
 		scope.launch { video.begin() }
@@ -137,7 +154,7 @@ class PlatformIntroVideoTest {
 
 	@Test
 	fun itStartsAgainWhenTheTelevisionStoodStill() {
-		val video = PlatformIntroVideo(application).apply { show() }
+		val video = createVideo().apply { show() }
 		pass(PrepareTime + 2_000)
 		val begin = scope.launch { video.begin() }
 		pass(100)
@@ -149,7 +166,7 @@ class PlatformIntroVideoTest {
 	@Test
 	fun aProblemIsTheEnd() {
 		course.scheduleErrorAtOffset(100, MediaPlayer.MEDIA_ERROR_UNKNOWN, 0)
-		val video = PlatformIntroVideo(application).apply { show() }
+		val video = createVideo().apply { show() }
 		val picture = scope.async { video.awaitPicture() }
 		val end = scope.async { video.awaitEnd() }
 		pass(PrepareTime + 200)
@@ -161,7 +178,7 @@ class PlatformIntroVideoTest {
 	@Test
 	fun aTelevisionThatCannotDecodeItIsDoneAtOnce() {
 		course.scheduleInfoAtOffset(100, MediaPlayer.MEDIA_INFO_VIDEO_NOT_PLAYING, 0)
-		val video = PlatformIntroVideo(application).apply { show() }
+		val video = createVideo().apply { show() }
 		ReflectionHelpers.setField(player, "videoWidth", 1920)
 		val picture = scope.async { video.awaitPicture() }
 		val end = scope.async { video.awaitEnd() }
@@ -176,7 +193,7 @@ class PlatformIntroVideoTest {
 	fun aPictureThatGetsLostIsTheEnd() {
 		course.scheduleInfoAtOffset(100, MediaPlayer.MEDIA_INFO_VIDEO_RENDERING_START, 0)
 		course.scheduleInfoAtOffset(3_000, MediaPlayer.MEDIA_INFO_VIDEO_NOT_PLAYING, 0)
-		val video = PlatformIntroVideo(application).apply { show() }
+		val video = createVideo().apply { show() }
 		val picture = scope.async { video.awaitPicture() }
 		val end = scope.async { video.awaitEnd() }
 		pass(PrepareTime + 2_900)
@@ -189,7 +206,7 @@ class PlatformIntroVideoTest {
 	@Test
 	fun aVideoThatCannotBeOpenedIsOverAtOnce() {
 		ShadowMediaPlayer.setMediaInfoProvider { null }
-		val video = PlatformIntroVideo(application).apply { show() }
+		val video = createVideo().apply { show() }
 		val picture = scope.async { video.awaitPicture() }
 		pass(1)
 		assertFalse(picture.getCompleted())
@@ -198,7 +215,7 @@ class PlatformIntroVideoTest {
 
 	@Test
 	fun nothingIsLeftBehind() {
-		val video = PlatformIntroVideo(application).apply { show() }
+		val video = createVideo().apply { show() }
 		pass(PrepareTime + 1_000)
 		val end = scope.async { video.awaitEnd() }
 		video.release()

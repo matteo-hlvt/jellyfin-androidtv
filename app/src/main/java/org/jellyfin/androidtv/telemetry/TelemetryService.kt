@@ -99,7 +99,7 @@ object TelemetryService {
 			appendLine("---")
 			appendLine("client: $clientName")
 			appendLine("client_version: ${BuildConfig.VERSION_NAME}")
-			appendLine("client_repository: https://github.com/matteo-hlvt/jellyfin-androidtv/tree/crackflix")
+			appendLine("client_repository: https://github.com/matteo-hlvt/jellyfin-androidtv/tree/main")
 			appendLine("type: crash_report")
 			appendLine("format: markdown")
 			appendLine("---")

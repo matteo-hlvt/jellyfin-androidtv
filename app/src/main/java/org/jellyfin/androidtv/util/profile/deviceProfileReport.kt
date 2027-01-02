@@ -68,7 +68,7 @@ fun createDeviceProfileReport(
 	appendLine("---")
 	appendLine("client: ${context.getString(R.string.app_name)}")
 	appendLine("client_version: ${BuildConfig.VERSION_NAME}")
-	appendLine("client_repository: https://github.com/matteo-hlvt/jellyfin-androidtv/tree/crackflix")
+	appendLine("client_repository: https://github.com/matteo-hlvt/jellyfin-androidtv/tree/main")
 	appendLine("type: media_capabilities_report")
 	appendLine("format: markdown")
 	appendLine("---")

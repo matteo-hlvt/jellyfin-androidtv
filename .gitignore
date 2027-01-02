@@ -7,3 +7,9 @@ local.properties
 .kotlin/
 build/
 captures/
+
+# Local branding and source artwork
+/app/src/main/res/raw/crackflix_intro.mp4
+/assets/crackflix-intro*.mp4
+/assets/crackflix-logo*.png
+/assets/crackflix-logo*.svg

@@ -33,6 +33,9 @@ android {
 		deploymentField("CRACKFLIX_SEERR_SERVER_ID", "crackflix.seerr.server.id")
 		deploymentField("CRACKFLIX_SEERR_DEMO", "crackflix.seerr.demo")
 		deploymentField("CRACKFLIX_BYLINE", "crackflix.byline")
+
+		val hasIntro = file("src/main/res/raw/crackflix_intro.mp4").isFile
+		buildConfigField("int", "CRACKFLIX_INTRO", if (hasIntro) "R.raw.crackflix_intro" else "0")
 	}
 
 	buildFeatures {

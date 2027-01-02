@@ -16,7 +16,7 @@ profile that is signed in.
 
 ## Build and test
 
-Switch to `crackflix` in the fork before building. Use JDK 21, the checked-in
+Switch to `main` in the fork before building. Use JDK 21, the checked-in
 Gradle wrapper, Android SDK Platform 37.0 and Build Tools 36.0.0.
 Set `ANDROID_HOME` to the SDK directory or set `sdk.dir` in the ignored
 `local.properties`. With current Android command-line tools, run
@@ -98,6 +98,9 @@ Filter while you work: `./gradlew :app:testDebugUnitTest --tests 'app.crackflix.
 
 ### The intro
 
+The branded video is optional and stays outside Git. A fresh checkout skips
+the video. To include it, place the MP4 at the path below before building.
+
 `app/src/main/res/raw/crackflix_intro.mp4` plays when the app opens and before a movie or an
 episode ([when exactly](DESIGN.md#intro)). It is version 7 with a quarter of a second of black
 and silence in front, and was not encoded again for that. A new version needs 0.4 seconds of
@@ -166,8 +169,8 @@ Start with a clean checkout. Choose a stable tag from the official releases
 and replace `vX.Y.Z` below. Merge on a temporary branch to preserve history.
 
 ```sh
-git switch crackflix
-git pull --ff-only origin crackflix
+git switch main
+git pull --ff-only origin main
 tag=vX.Y.Z
 git fetch --no-tags upstream "refs/tags/$tag:refs/tags/$tag"
 git switch -c "update/$tag"
@@ -181,7 +184,7 @@ On a test TV, verify launch alongside Jellyfin, search, sign-in and playback.
 After review, commit any follow-up edits and advance only the fork branch.
 
 ```sh
-git switch crackflix
+git switch main
 git merge --ff-only "update/$tag"
-git push --no-follow-tags origin crackflix
+git push --no-follow-tags origin main
 ```

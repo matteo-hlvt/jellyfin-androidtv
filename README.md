@@ -1,6 +1,6 @@
 # Crackflix TV
 
-See the [fork build and update guide](crackflix/README.md) for the `crackflix` branch. The original Jellyfin README follows.
+See the [fork build and update guide](crackflix/README.md) for the `main` branch. The original Jellyfin README follows.
 
 ---
 
