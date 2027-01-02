@@ -12,7 +12,11 @@ import androidx.compose.ui.platform.ViewCompositionStrategy
 import androidx.core.content.getSystemService
 import androidx.core.view.isVisible
 import androidx.lifecycle.lifecycleScope
+import app.crackflix.tv.intro.Intro
 import app.crackflix.tv.ui.player.PlayerController
+import app.crackflix.tv.ui.player.PlayerStatus
+import kotlinx.coroutines.android.awaitFrame
+import kotlinx.coroutines.flow.first
 import org.jellyfin.androidtv.ui.InteractionTrackerViewModel
 import org.jellyfin.androidtv.ui.navigation.Destinations
 import org.jellyfin.androidtv.ui.navigation.NavigationRepository
@@ -36,6 +40,7 @@ class PlayerFragment : CustomPlaybackOverlayFragment(), PlayerHost {
 	private val queue by inject<VideoQueueManager>()
 	private val navigation by inject<NavigationRepository>()
 	private val interactions by inject<InteractionTrackerViewModel>()
+	private val intro by inject<Intro>()
 
 	private val isLive by lazy { queue.getCurrentVideoQueue().getOrNull(queue.getCurrentMediaPosition())?.type == BaseItemKind.TV_CHANNEL }
 
@@ -64,6 +69,8 @@ class PlayerFragment : CustomPlaybackOverlayFragment(), PlayerHost {
 	}
 
 	override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+		// Before the player is made, which has to share the television with the intro.
+		if (startsWithIntro()) intro.playBefore(this, ::awaitPicture, ::awaitContent)
 		super.onViewCreated(view, savedInstanceState)
 		val controller = controllers.playbackController
 		if (isLive || !isOwner || controller == null) return
@@ -85,6 +92,27 @@ class PlayerFragment : CustomPlaybackOverlayFragment(), PlayerHost {
 		overlay?.setContent { PlayerPage(session, onController = { keys = it }) }
 		this.playback = playback
 		this.session = session
+	}
+
+	/** Movies and episodes that start from the beginning do, but only when somebody opens them, and once if this page is made anew. */
+	private fun startsWithIntro(): Boolean {
+		val arguments = requireArguments()
+		val isOpened = arguments.getBoolean(ArgumentIntro)
+		arguments.putBoolean(ArgumentIntro, false)
+		if (!isOpened || arguments.getInt("Position") > 0) return false
+		// Trailers can come first: those the server puts in front of a movie.
+		val title = queue.getCurrentVideoQueue().drop(queue.getCurrentMediaPosition()).firstOrNull { it.type != BaseItemKind.TRAILER }
+		// For an episode that does not exist there is only a question.
+		return (title?.type == BaseItemKind.MOVIE || title?.type == BaseItemKind.EPISODE) && title.locationType != LocationType.VIRTUAL
+	}
+
+	/** The player is ready once it has put the first picture on the screen, even if it must not run yet. */
+	private suspend fun awaitPicture() {
+		while (playback?.isStalled == true && session?.state?.value?.failure == null) awaitFrame()
+	}
+
+	private suspend fun awaitContent() {
+		session?.state?.first { it.status != PlayerStatus.Loading || it.failure != null }
 	}
 
 	override fun onDestroyView() {
@@ -146,6 +174,8 @@ class PlayerFragment : CustomPlaybackOverlayFragment(), PlayerHost {
 			// The question whether to go on after an episode that does not exist has been answered.
 			val isMissing = playback?.item?.locationType == LocationType.VIRTUAL
 			if (isOwner && !isMissing) session?.onFailed() else leave()
+			// What went wrong is more important.
+			intro.skip()
 		}
 	}
 
@@ -166,7 +196,7 @@ class PlayerFragment : CustomPlaybackOverlayFragment(), PlayerHost {
 		isLeaving = true
 		// The next page brings a controller of its own, and nobody would release the player of this one.
 		if (isOwner) controllers.playbackController?.endPlayback()
-		navigation.navigate(Destinations.videoPlayer(position.toInt()), true)
+		navigation.navigate(Destinations.videoPlayer(position.toInt(), hasIntro = false), true)
 	}
 
 	override fun openPrevious() {
@@ -177,4 +207,9 @@ class PlayerFragment : CustomPlaybackOverlayFragment(), PlayerHost {
 	override fun staysOpen() = session?.isFinished == true
 
 	override fun confirmWatching() = interactions.notifyStillWatching()
+
+	companion object {
+		/** Whether this page plays the intro before a title that starts from the beginning. */
+		const val ArgumentIntro = "Intro"
+	}
 }

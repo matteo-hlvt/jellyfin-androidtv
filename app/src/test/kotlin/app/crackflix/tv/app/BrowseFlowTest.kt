@@ -3,6 +3,7 @@ package app.crackflix.tv.app
 import android.view.KeyEvent.KEYCODE_BACK
 import android.view.KeyEvent.KEYCODE_DPAD_CENTER
 import android.view.KeyEvent.KEYCODE_DPAD_DOWN
+import android.view.KeyEvent.KEYCODE_DPAD_LEFT
 import android.view.KeyEvent.KEYCODE_DPAD_RIGHT
 import android.view.KeyEvent.KEYCODE_DPAD_UP
 import app.crackflix.tv.TicksPerMinute
@@ -21,6 +22,22 @@ class BrowseFlowTest : AppTest() {
 		press(KEYCODE_BACK)
 		repeat(steps) { press(KEYCODE_DPAD_DOWN) }
 		press(KEYCODE_DPAD_CENTER)
+	}
+
+	@Test
+	fun leftOpensTheRailAndMovingSwitchesTheVisibleLibrary() {
+		openApp()
+		waitFor("the first card") { focused?.startsWith("row-") == true }
+		press(KEYCODE_DPAD_LEFT, KEYCODE_DPAD_DOWN)
+		waitForText("Top rated unwatched")
+		assertEquals("rail:Movies", focused)
+		press(KEYCODE_DPAD_DOWN)
+		waitForText("Top rated series")
+		assertEquals("rail:Shows", focused)
+		press(KEYCODE_DPAD_RIGHT)
+		assertTrue("$focused", focused?.startsWith("row-") == true)
+		press(KEYCODE_DPAD_LEFT)
+		assertEquals("rail:Shows", focused)
 	}
 
 	@Test

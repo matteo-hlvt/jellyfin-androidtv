@@ -13,8 +13,7 @@
 	<string name="crackflix_settings_requests">Requests</string>
 	<string name="crackflix_settings_server">Server</string>
 	<string name="crackflix_settings_advanced">Advanced</string>
-	<string name="crackflix_settings_update">Update</string>
-	<string name="crackflix_settings_about">About</string>
+	<string name="crackflix_settings_update">Updates &amp; About</string>
 
 	<!-- Footer -->
 	<string name="crackflix_settings_key_ok">OK</string>
@@ -56,6 +55,10 @@
 	<string name="crackflix_settings_update_downloading">Downloading</string>
 	<string name="crackflix_settings_update_percent">%1$d %%</string>
 	<string name="crackflix_settings_update_ready">Ready to install</string>
+	<string name="crackflix_settings_update_ready_detail">The update has downloaded. Installing it will close the app.</string>
+	<string name="crackflix_settings_update_available_detail">See what’s new and choose when to download the update.</string>
+	<string name="crackflix_settings_update_later">Later</string>
+	<string name="crackflix_settings_update_view">View update</string>
 	<string name="crackflix_settings_update_installing">Installing</string>
 	<string name="crackflix_settings_update_failed">Update failed</string>
 	<string name="crackflix_settings_update_failed_title">The update didn\'t finish</string>

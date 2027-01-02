@@ -14,7 +14,7 @@ internal class HomeScreenRows(private val context: Context, private val work: Wo
 	fun clear() {
 		if (!LeanbackChannelWorker.isAvailable(context)) return
 		// An update for the same profile would bring them back
-		work.cancelAllWork()
+		work.cancelAllWorkByTag(LeanbackChannelWorker::class.java.name)
 		scope.launch(Dispatchers.IO) {
 			runCatching { LeanbackChannelWorker.clearChannels(context) }
 				.onFailure { Timber.w(it, "Unable to clear the rows on the home screen") }

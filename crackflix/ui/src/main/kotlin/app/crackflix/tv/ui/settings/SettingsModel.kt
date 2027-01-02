@@ -20,7 +20,6 @@ enum class SettingsSectionId(@param:StringRes internal val label: Int, internal 
 	Server(R.string.crackflix_settings_server, CrackflixIcons.Server),
 	Advanced(R.string.crackflix_settings_advanced, CrackflixIcons.SlidersHorizontal),
 	Update(R.string.crackflix_settings_update, CrackflixIcons.Download),
-	About(R.string.crackflix_settings_about, CrackflixIcons.Info),
 }
 
 /** One entry of the section list with everything its pane shows. */

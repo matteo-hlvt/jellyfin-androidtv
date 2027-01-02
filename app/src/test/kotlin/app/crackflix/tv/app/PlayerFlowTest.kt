@@ -12,6 +12,7 @@ import android.view.KeyEvent.KEYCODE_MEDIA_AUDIO_TRACK
 import android.view.KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE
 import android.view.KeyEvent.KEYCODE_MENU
 import android.view.View
+import android.view.ViewGroup
 import androidx.core.content.getSystemService
 import app.crackflix.tv.TicksPerMinute
 import app.crackflix.tv.item
@@ -38,6 +39,36 @@ class PlayerFlowTest : PlayerTest() {
 	private val movie = jellyfin.library.movies.first()
 
 	private fun streamRequests() = jellyfin.requests.count { "/PlaybackInfo" in it }
+
+	@Test
+	fun backFromContinueWatchingLeavesTheRowReadyForTheNextPress() {
+		val next = jellyfin.library.movies[1]
+		jellyfin.resume = listOf(movie.id, next.id)
+		jellyfin.watched[jellyfin.userA.id to movie.id] = userData(position = 30 * TicksPerMinute)
+		openApp()
+		waitForFocus("row-resume:${movie.id}")
+		press(KEYCODE_DPAD_CENTER)
+		waitForPicture(movie)
+		press(KEYCODE_BACK)
+		waitForText("Continue watching")
+		waitForFocus("row-resume:${movie.id}")
+		// During the fade the outgoing view can still hold Android focus after the page is composed.
+		lateinit var outgoing: View
+		onActivity { activity ->
+			outgoing = View(activity).apply { isFocusableInTouchMode = true }
+			activity.addContentView(outgoing, ViewGroup.LayoutParams(100, 100))
+			assertTrue(outgoing.requestFocus())
+		}
+		settle()
+		onActivity {
+			assertTrue(outgoing.hasFocus())
+			(outgoing.parent as ViewGroup).removeView(outgoing)
+		}
+		settle()
+		assertEquals("row-resume:${movie.id}", focused)
+		press(KEYCODE_DPAD_RIGHT)
+		assertEquals("row-resume:${next.id}", focused)
+	}
 
 	@Test
 	fun aMovieResumesAndIsLeftWhereItIs() {
@@ -69,6 +100,7 @@ class PlayerFlowTest : PlayerTest() {
 		val (stop) = jellyfin.stops
 		assertEquals(movie.id, stop.itemId)
 		assertTrue("${stop.positionTicks?.ticks}", stop.positionTicks!!.ticks in 30.minutes + 30.seconds..32.minutes)
+		assertFalse("The server has to remember that", stop.failed)
 		assertFalse(koin<NavigationRepository>().canGoBack)
 	}
 

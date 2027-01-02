@@ -3,6 +3,7 @@ package app.crackflix.tv.app
 import android.Manifest
 import android.app.Activity
 import android.app.Application
+import android.content.Context
 import android.content.Intent
 import android.graphics.Bitmap
 import android.os.Looper
@@ -30,6 +31,7 @@ import androidx.test.core.app.ApplicationProvider
 import androidx.work.WorkManager
 import androidx.work.await
 import app.crackflix.tv.config.Deployment
+import app.crackflix.tv.intro.IntroVideo
 import app.crackflix.tv.navigation.CrackflixFragment
 import app.crackflix.tv.navigation.CrackflixNavigator
 import app.crackflix.tv.navigation.Route
@@ -75,10 +77,12 @@ import org.koin.dsl.module
 import org.robolectric.Robolectric
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.Shadows.shadowOf
+import org.robolectric.shadows.ShadowChoreographer
 import org.robolectric.shadows.ShadowDialog
 import org.robolectric.shadows.ShadowLog
 import java.io.File
 import java.nio.ByteBuffer
+import java.time.Duration
 import java.util.UUID
 import java.util.concurrent.TimeUnit
 import javax.crypto.spec.SecretKeySpec
@@ -101,6 +105,10 @@ abstract class AppTest {
 
 	/** What this build knows about its installation. Nothing by default. */
 	protected var deployment = Deployment()
+
+	/** Every time the intro began. It does not play, like on a television without a decoder for it, unless a test sets [hasIntro]. */
+	protected val intros = mutableListOf<FakeIntroVideo>()
+	protected var hasIntro = false
 
 	/** Class of the last activity the app started. */
 	protected val nextActivity: String? get() = shadowOf(application).peekNextStartedActivity()?.component?.className
@@ -132,6 +140,12 @@ abstract class AppTest {
 		loadKoinModules(
 			module {
 				factory { deployment }
+				factory<IntroVideo> { (context: Context) ->
+					FakeIntroVideo(context).also {
+						intros += it
+						if (!hasIntro) it.fail()
+					}
+				}
 				single { RequestNetwork(seerr) }
 				// With a cache of its own, because the usual one is shared by everything that runs on this machine.
 				single {
@@ -273,9 +287,14 @@ abstract class AppTest {
 
 	/** Presses a key on the remote. */
 	protected fun press(vararg keys: Int) = keys.forEach { key ->
+		tap(key)
+		settle()
+	}
+
+	/** The same, but no time passes afterwards. */
+	protected fun tap(key: Int) {
 		send(KeyEvent(KeyEvent.ACTION_DOWN, key))
 		send(KeyEvent(KeyEvent.ACTION_UP, key))
-		settle()
 	}
 
 	/** Holds a key on the remote until it has repeated [repeats] times. */
@@ -286,7 +305,7 @@ abstract class AppTest {
 	}
 
 	/** Gives a key to the window on top, as Android does. Those of the original client may be dialogs. */
-	private fun send(event: KeyEvent) = onActivity { activity ->
+	protected fun send(event: KeyEvent) = onActivity { activity ->
 		ShadowDialog.getLatestDialog()?.takeIf { it.isShowing }?.dispatchKeyEvent(event) ?: activity.dispatchKeyEvent(event)
 	}
 
@@ -325,6 +344,23 @@ abstract class AppTest {
 		compose.waitForIdle()
 	}
 
+	/** Lets the television draw a frame every 16 ms during [block]. Otherwise it draws them all at once, and nothing can happen in between. */
+	protected fun atScreenPace(block: () -> Unit) {
+		val usualDelay = ShadowChoreographer.getFrameDelay()
+		ShadowChoreographer.setFrameDelay(Duration.ofMillis(16))
+		ShadowChoreographer.setPaused(true)
+		block()
+		ShadowChoreographer.setPaused(false)
+		ShadowChoreographer.setFrameDelay(usualDelay)
+		// The frame that is still due. Nothing would ever draw it otherwise.
+		pass(16)
+	}
+
+	/** Lets [millis] go by [atScreenPace]. In steps shorter than a frame, because a layout that is due makes Robolectric skip to their end. */
+	protected fun pass(millis: Long) = repeat((millis / TimeStep).toInt()) {
+		shadowOf(Looper.getMainLooper()).idleFor(TimeStep, TimeUnit.MILLISECONDS)
+	}
+
 	/** Test tag of the focused control: "<group>:<key>". */
 	protected val focused: String?
 		get() = compose.onAllNodes(isFocused(), useUnmergedTree = true).fetchSemanticsNodes().lastOrNull()
@@ -335,9 +371,12 @@ abstract class AppTest {
 		val end = System.currentTimeMillis() + timeout
 		var rounds = 0
 		while (!condition()) {
-			check(rounds++ < MinRounds || System.currentTimeMillis() < end) { "Timed out waiting for $what.\n${describe()}" }
+			check(rounds++ < MinRounds || System.currentTimeMillis() < end) {
+				"Timed out waiting for $what." + if (scenario != null) "\n${describe()}" else ""
+			}
 			Thread.sleep(20)
-			settle(100)
+			// A background worker has no Compose root to wait for.
+			if (scenario == null) pass(100) else settle(100)
 		}
 	}
 
@@ -366,6 +405,7 @@ abstract class AppTest {
 
 	protected companion object {
 		const val RequestAddress = "https://seerr.example.com"
+		private const val TimeStep = 2L
 
 		/** Numbers of the accounts of user A and B on the request server. */
 		val RequestAccounts = listOf(21, 22)

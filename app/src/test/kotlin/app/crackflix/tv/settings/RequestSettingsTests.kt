@@ -5,9 +5,10 @@ import app.crackflix.tv.requests.RequestFixture
 import app.crackflix.tv.requests.RequestFixture.Companion.AnnasAccount
 import app.crackflix.tv.requests.RequestFixture.Companion.BramsAccount
 import app.crackflix.tv.requests.RequestServer
-import app.crackflix.tv.requests.anna
 import app.crackflix.tv.requests.bram
 import app.crackflix.tv.seerr.SeerrState
+import app.crackflix.tv.seerr.fake.Fault
+import app.crackflix.tv.ui.settings.ActionRow
 import app.crackflix.tv.ui.settings.FactsBlock
 import io.kotest.core.spec.style.FunSpec
 import io.kotest.matchers.collections.shouldBeEmpty
@@ -22,6 +23,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.advanceTimeBy
 import kotlinx.coroutines.test.runTest
+import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Duration.Companion.seconds
 
 @OptIn(ExperimentalCoroutinesApi::class)
@@ -55,36 +57,46 @@ class RequestSettingsTests : FunSpec({
 		onTv { tv ->
 			tv.seerr.gateCookie = "closed"
 			val settings = open(tv.server)
-			settings.content().facts() shouldBe mapOf("Status" to "This TV isn’t let in yet")
+			settings.content().facts()["Answers in"] shouldBe "This TV isn’t let in yet"
 			settings.content().onAction.keys.single() shouldBe "check-requests"
 
 			tv.seerr.gateCookie = null
 			settings.content().onAction.getValue("check-requests")()
-			settings.content().facts() shouldBe mapOf("Status" to "Not connected")
+			settings.content().facts()["Seerr"] shouldBe "3.4.0"
 		}
 	}
 
-	test("shows the account with its own limits, also after somebody else signed in") {
+	test("both profiles see only the server connection, with no quota lookups") {
 		onTv { tv ->
-			tv.setAccount(AnnasAccount, anna) { copy(movieLimit = 5) }
-			tv.setAccount(BramsAccount, bram) { copy(movieLimit = 2) }
 			tv.link()
+			tv.answerTime.value = 12.milliseconds
 			val settings = open(tv.server)
-			settings.content().facts().run {
-				get("Requests go out as") shouldBe anna.name
-				get("Movies left to request") shouldBe "5 of 5 in 7 days"
-				get("Seasons left to request") shouldBe "No limit"
-			}
-
+			val expected = mapOf(
+				"Name" to "Seerr",
+				"Address" to "https://seerr.example.com",
+				"Seerr" to "3.4.0",
+				"Answers in" to "12 ms",
+			)
+			settings.content().facts() shouldBe expected
 			tv.signIn(bram)
 			settle()
-			settings.content().facts() shouldBe mapOf("Status" to "Not connected")
+			settings.content().facts() shouldBe expected
 			tv.link()
 			settle()
-			settings.content().facts().run {
-				get("Requests go out as") shouldBe bram.name
-				get("Movies left to request") shouldBe "2 of 2 in 7 days"
-			}
+			settings.content().facts() shouldBe expected
+			tv.seerr.calls.none { "quota" in it.path } shouldBe true
+		}
+	}
+
+	test("missing version is harmless and a manual check refreshes it") {
+		onTv { tv ->
+			tv.link()
+			tv.seerr.failNext("status", Fault.NoConnection)
+			val settings = open(tv.server)
+			settings.content().facts().keys shouldNotContain "Seerr"
+			tv.client.state.value.shouldBeInstanceOf<SeerrState.Linked>()
+			settings.content().onAction.getValue("check-requests")()
+			settings.content().facts()["Seerr"] shouldBe "3.4.0"
 		}
 	}
 
@@ -107,7 +119,9 @@ class RequestSettingsTests : FunSpec({
 	test("the demo says that nothing is requested") {
 		onTv { tv ->
 			tv.link()
-			open(RequestServer(tv.client, backgroundScope, isDemo = true)).content().facts()["Demo"] shouldBe "Nothing is requested anywhere"
+			val pane = open(RequestServer(tv.client, backgroundScope, isDemo = true)).content().pane
+			val check = pane.groups.first().blocks.filterIsInstance<ActionRow>().single()
+			check.detail shouldBe "Nothing is requested anywhere"
 		}
 	}
 })

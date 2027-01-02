@@ -23,12 +23,12 @@
 	<string name="crackflix_search_key_right">Right</string>
 	<string name="crackflix_search_key_right_description">Move cursor right</string>
 	<string name="crackflix_search_key_space">Space</string>
-	<string name="crackflix_search_key_delete">Delete</string>
+	<string name="crackflix_search_key_delete">Backspace</string>
 	<string name="crackflix_search_key_clear">Clear</string>
 	<string name="crackflix_search_key_clear_description">Clear search text</string>
 	<string name="crackflix_search_legend_move">Move</string>
 	<string name="crackflix_search_legend_type">Type</string>
-	<string name="crackflix_search_legend_back">Back deletes</string>
+	<string name="crackflix_search_legend_back">Go back</string>
 
 	<!-- Results -->
 	<string name="crackflix_search_top_result">Top result</string>

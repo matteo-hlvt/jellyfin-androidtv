@@ -64,6 +64,8 @@ class SeerrScreenTest : ScreenTest() {
 	fun discoverRowsKeepTheirPlaceAndAskForMoreAtTheirEnd() {
 		show(SeerrTab.Discover)
 		left()
+		assertFocused("rail:Seerr")
+		right()
 		assertFocused("row-trending:lead")
 		right(3)
 		down()

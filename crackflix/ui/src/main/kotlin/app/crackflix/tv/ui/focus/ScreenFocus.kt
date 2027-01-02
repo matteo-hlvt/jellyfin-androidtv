@@ -27,6 +27,7 @@ import androidx.compose.ui.input.key.KeyEvent
 import androidx.compose.ui.input.key.onKeyEvent
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.platform.LocalInspectionMode
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.platform.testTag
 import kotlinx.coroutines.CoroutineScope
@@ -207,8 +208,18 @@ class ScreenFocus internal constructor(private val host: FocusHost, activeGroup:
 		view = null
 	}
 
-	/** Makes an element the place where focus stays while the screen is parked. */
-	internal val parkingModifier: Modifier get() = Modifier.focusRequester(requester).focusable()
+	private var parkingFocused = false
+
+	/** Android may pick any parking target when the player view disappears. Return to the remembered
+	 * item once focus is back in this Compose view, without requesting it during the player's fade. */
+	internal val parkingModifier: Modifier
+		get() = Modifier.focusRequester(requester).onFocusChanged {
+			parkingFocused = it.isFocused
+			if (it.isFocused && !(isOwner && isParked)) scope?.launch {
+				val target = host.owner ?: return@launch
+				if (parkingFocused && target.canRecoverFocus()) target.restore()
+			}
+		}.focusable()
 }
 
 /** Remembers the focus state of a screen. [entry] lists the regions to focus on arrival, in order of preference. */
@@ -265,6 +276,7 @@ fun FocusScreen(
 	val currentOnMove by rememberUpdatedState(onMove)
 	val currentOnKey by rememberUpdatedState(onKey)
 	val isPreview = LocalInspectionMode.current
+	val direction = LocalLayoutDirection.current
 
 	DisposableEffect(focus) {
 		if (layer == FocusLayer.Overlay) focus.below = host.owner ?: host.page
@@ -306,7 +318,10 @@ fun FocusScreen(
 				when {
 					move == null -> currentOnKey(event)
 					event.isDown -> {
-						currentOnMove(move)
+						// Only the page can leave for the rail, after all inner controls have had their turn.
+						if (!currentOnMove(move) && layer == FocusLayer.Page && move.logical(direction) == Move.Left) {
+							host.focusRail()
+						}
 						true
 					}
 					else -> true

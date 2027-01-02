@@ -41,9 +41,10 @@ class FocusMemoryTest : ScreenTest() {
 	}
 
 	@Test
-	fun anOutgoingPageDoesNotStealFocusFromThePlayerView() {
+	fun focusReturnsOnlyAfterThePlayerViewIsGone() {
 		show()
-		assertFocused("content:airglow")
+		right()
+		assertFocused("content:alder")
 		// During the fragment fade the old grid is still attached when the player gets focus.
 		val player = compose.runOnUiThread {
 			View(compose.activity).apply {
@@ -54,6 +55,11 @@ class FocusMemoryTest : ScreenTest() {
 		}
 		settle()
 		compose.runOnUiThread { assertTrue("The outgoing grid took focus back", player.hasFocus()) }
+		compose.runOnUiThread { (player.parent as ViewGroup).removeView(player) }
+		settle()
+		assertFocused("content:alder")
+		left()
+		assertFocused("content:airglow")
 	}
 
 	@Test
@@ -111,6 +117,10 @@ class FocusMemoryTest : ScreenTest() {
 		left()
 		assertFocused("content:alder")
 		right()
+		assertFocused("content:airglow")
+		right()
+		assertFocused("rail:Movies")
+		left()
 		assertFocused("content:airglow")
 	}
 }

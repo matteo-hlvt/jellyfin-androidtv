@@ -14,7 +14,7 @@ data class LoginFrame(
 	/** Full-screen picture behind the page. Without one the page has a soft glow. */
 	val splash: Art? = null,
 	/** The line below the logo, such as who runs the server. */
-	val byline: String? = null,
+	val byline: Byline? = null,
 )
 
 /** The server in the strip at the top of the page. */

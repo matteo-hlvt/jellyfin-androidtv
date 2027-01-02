@@ -42,6 +42,8 @@ class MovieDetailScreenTest : ScreenTest() {
 	fun actionsLeadToTheVersionPanelAndBack() {
 		show()
 		left()
+		assertFocused("rail:Movies")
+		right()
 		up()
 		assertFocused("actions:play")
 		right(6)

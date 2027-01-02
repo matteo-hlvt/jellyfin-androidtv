@@ -11,6 +11,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.snapshotFlow
+import androidx.compose.ui.platform.LocalLayoutDirection
 import app.crackflix.tv.ui.component.BrowseScope
 import app.crackflix.tv.ui.component.CardMetrics
 import app.crackflix.tv.ui.component.GridPlacement
@@ -20,6 +21,7 @@ import app.crackflix.tv.ui.component.MediaGrid
 import app.crackflix.tv.ui.component.rememberGridGroup
 import app.crackflix.tv.ui.component.rememberLetterGroup
 import app.crackflix.tv.ui.focus.Move
+import app.crackflix.tv.ui.focus.logical
 import app.crackflix.tv.ui.model.MediaCard
 
 /** A paged list of items, with the letters of the quick jump when it is sorted by name. */
@@ -67,6 +69,7 @@ fun BoxScope.LibraryGrid(
 	val group = rememberGridGroup(library.items)
 	val gridState = rememberLazyGridState()
 	val hasLetters = library.letters.isNotEmpty()
+	val direction = LocalLayoutDirection.current
 
 	// Until something has had focus, a list that is sorted again must not scroll along with the item that used to be first.
 	if (group.currentIndex < 0) SideEffect { gridState.requestScrollToItem(0) }
@@ -88,7 +91,7 @@ fun BoxScope.LibraryGrid(
 		state = gridState,
 		header = scope.header,
 		onExit = { move ->
-			when (move) {
+			when (move.logical(direction)) {
 				Move.Right -> hasLetters && scope.focus.focus("letters")
 				else -> scope.leave(move)
 			}
@@ -108,7 +111,7 @@ fun BoxScope.LibraryGrid(
 			current = current,
 			group = rememberLetterGroup(library.letters, current),
 			header = scope.header,
-			onExit = { move -> move == Move.Left && scope.focus.focus("content") },
+			onExit = { move -> move.logical(direction) == Move.Left && scope.focus.focus("content") },
 			onSelect = { letter -> library.letterStarts[letter]?.let(group::focusAt) },
 		)
 	}

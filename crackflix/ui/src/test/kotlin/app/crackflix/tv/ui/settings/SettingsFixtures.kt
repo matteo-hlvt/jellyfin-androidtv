@@ -208,7 +208,6 @@ internal object SettingsFixtures {
 			SettingsSectionId.Server to server,
 			SettingsSectionId.Advanced to advanced,
 			SettingsSectionId.Update to update(available),
-			SettingsSectionId.About to manualUpdate.copy(header = null),
 		) + panes
 		return SettingsState(
 			sections = SettingsSectionId.entries.map { id ->

@@ -46,6 +46,11 @@ class DeploymentTests : FunSpec({
 		listOf("192.0.2.10", "ftp://192.0.2.10", "http://").forEach { of(jellyfin = it).serverUrl shouldBe null }
 	}
 
+	test("spaces around the line below the logo do not count") {
+		of(byline = " by example.org ").byline shouldBe "by example.org"
+		of(byline = "  ").byline shouldBe null
+	}
+
 	test("the server id may be written with or without hyphens") {
 		val id = UUID.fromString("0a1b2c3d-4e5f-6071-8293-a4b5c6d7e8f9")
 		of(server = "0a1b2c3d-4e5f-6071-8293-a4b5c6d7e8f9").seerrServerId shouldBe id

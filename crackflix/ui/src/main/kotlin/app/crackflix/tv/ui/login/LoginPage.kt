@@ -78,14 +78,7 @@ internal fun LoginPage(
 			Column {
 				// The letters are set a little above the centre of the crescent.
 				Wordmark(68.px, Modifier.offset(y = (-5).px))
-				if (frame.byline != null) {
-					Text(
-						frame.byline.uppercase(),
-						mono(400, 13, 1, .26),
-						Modifier.padding(start = 3.px, top = 5.px),
-						color = CrackflixTheme.colors.ink(.62f),
-					)
-				}
+				if (frame.byline != null) BylineText(frame.byline, Modifier.offset(y = (-3).px).padding(horizontal = 1.px))
 			}
 		}
 		Facts(

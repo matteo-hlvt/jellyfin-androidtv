@@ -45,7 +45,6 @@
 	<string name="crackflix_requests_person_failed">There may be nothing about this person any more, or the source of these details isn’t answering. Try again in a moment.</string>
 
 	<!-- Settings -->
-	<string name="crackflix_requests_status">Status</string>
 	<string name="crackflix_requests_status_connected">Connected</string>
 	<string name="crackflix_requests_status_not_connected">Not connected</string>
 	<string name="crackflix_requests_status_locked">This TV isn’t let in yet</string>
@@ -53,17 +52,6 @@
 	<string name="crackflix_requests_status_unusable">Not ready for this TV</string>
 	<string name="crackflix_requests_status_other_server">Only for profiles of another server</string>
 	<string name="crackflix_requests_demo_detail">Nothing is requested anywhere</string>
-	<string name="crackflix_requests_account">Requests go out as</string>
-	<string name="crackflix_requests_movies_left">Movies left to request</string>
-	<string name="crackflix_requests_seasons_left">Seasons left to request</string>
-	<string name="crackflix_requests_no_limit">No limit</string>
-	<string name="crackflix_requests_left">%1$d of %2$d</string>
-	<string name="crackflix_requests_left_in_days">%1$d of %2$d in %3$d days</string>
-	<string name="crackflix_requests_approval">Approval</string>
-	<string name="crackflix_requests_approval_automatic">Automatic</string>
-	<string name="crackflix_requests_approval_movies">Automatic for movies</string>
-	<string name="crackflix_requests_approval_series">Automatic for TV shows</string>
-	<string name="crackflix_requests_approval_manual">By whoever runs the server</string>
 	<string name="crackflix_requests_connect">Connect this profile</string>
 	<string name="crackflix_requests_connect_detail">Asks before anything happens</string>
 	<string name="crackflix_requests_disconnect">Disconnect from requests</string>

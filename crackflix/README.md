@@ -36,6 +36,11 @@ addresses and credentials outside the repository.
 | Release | Crackflix TV | `app.crackflix.tv` |
 | Debug | Crackflix TV Debug | `app.crackflix.tv.debug` |
 
+The debug variant is the one in daily use, so it is not debuggable in this
+fork. Android starts a debuggable app about two seconds later, because it
+unpacks all of its code every time, and never compiles it. Add
+`-Pcrackflix.debuggable=true` to attach a debugger or to use `run-as`.
+
 Both variants can coexist with the official client. Android class names
 keep the upstream namespace. Check the merged manifests and search
 resources with `./gradlew :app:processDebugResources :app:processReleaseResources`.
@@ -64,6 +69,17 @@ To look at the request pages without a server:
 ./gradlew :app:assembleDebug -Pcrackflix.seerr.demo=true
 ```
 
+### App updates
+
+With `crackflix.update.url` configured, the app checks when it opens and schedules
+a network-connected check every six hours through WorkManager. Android can delay
+background work. The app can download and verify the APK in the background when
+automatic downloads are enabled. Installation always waits for the user.
+
+The update dialog appears while browsing, after the intro and any open dialog.
+“Later” or Back silences that version for six hours. “View update” opens
+**Settings → Updates & About** for release notes and manual controls.
+
 ### Tests
 
 `testDebugUnitTest :crackflix:seerr:test` runs everything on the JVM, without
@@ -79,6 +95,17 @@ a device or a server:
   saved in `app/build/screenshots`.
 
 Filter while you work: `./gradlew :app:testDebugUnitTest --tests 'app.crackflix.tv.browse.*'`.
+
+### The intro
+
+`app/src/main/res/raw/crackflix_intro.mp4` plays when the app opens and before a movie or an
+episode ([when exactly](DESIGN.md#intro)). It is version 7 with a quarter of a second of black
+and silence in front, and was not encoded again for that. A new version needs 0.4 seconds of
+both at its start, because the app uncovers the video and turns its sound on only when the
+television really shows it. If more than that has passed by then, the video starts again
+(`BlackTime` in `IntroVideo.kt`). The last 0.3 seconds have to be a still picture without sound,
+because it already fades away then (`StillTime`). It also has to be shorter than `PlayTime` in
+`Intro.kt`.
 
 ## Where to make changes
 
@@ -98,26 +125,32 @@ them first when a merge conflicts:
 | --- | --- |
 | `di/KoinInitializer.kt` | Loads `crackflixModule` |
 | `LogInitializer.kt` | Removes codes, tokens and other secrets from the log |
+| `SessionInitializer.kt` | Tells when the app has tried to restore the last session |
 | `di/AuthModule.kt` | One sign-in at a time |
 | `auth/repository/SessionRepository.kt` | Switching and restoring a session never overlap |
 | `di/AppModule.kt` | A device id apart from the official client's before Android 8 |
 | `telemetry/TelemetryService.kt` | Crash reports leave out the private values of this installation |
 | `integration/LeanbackChannelWorker.kt` | The rows on the home screen can be cleared on signing out |
 | `ui/settings/screen/authentication/SettingsAuthenticationScreen.kt`, `ui/settings/screen/authentication/SettingsAuthenticationServerScreen.kt` | Addresses are shown without a user name and password |
-| `ui/navigation/Destinations.kt` | Home, search, details and the video player open Crackflix pages |
-| `ui/startup/StartupActivity.kt` | Crackflix sign-in screens |
+| `ui/navigation/Destinations.kt` | Home, search, details and the video player open Crackflix pages, the player with or without the intro |
+| `ui/startup/StartupActivity.kt` | Crackflix sign-in screens, and the intro in front of them |
+| `ui/browsing/MainActivity.kt` | Opens with the intro while the session is being restored |
 | `ui/startup/UserLoginViewModel.kt`, `ui/startup/fragment/UserLoginQuickConnectFragment.kt`, `auth/model/QuickConnectState.kt` | A Quick Connect code is renewed when it expires, and stopping really stops it |
-| `ui/playback/PlaybackController.java`, `ui/playback/PlaybackControllerHelper.kt` | A failure to open a stream is reported instead of only logged, late answers for another item are ignored, skipped credits do not stop the clock of the next episode, and the audio track stays when the stream is opened again |
+| `ui/playback/PlaybackController.java`, `ui/playback/PlaybackControllerHelper.kt` | A failure to open a stream is reported instead of only logged, late answers for another item are ignored, skipped credits do not stop the clock of the next episode, the audio track stays when the stream is opened again, and a title starts after the intro |
+| `ui/playback/VideoManager.java` | A title that loads behind the intro waits for its decoder |
+| `util/apiclient/ReportingHelper.kt` | A title that was left during the intro does not count as played, so its position stays |
 | `ui/playback/CustomPlaybackOverlayFragment.java` | The end screen stays open after a short interruption |
 | `ui/playback/ControllerPlayback.kt` (added) | Lets the new player controls use the original playback controller |
+| `integration/dream/DreamViewModel.kt`, `integration/dream/model/DreamContent.kt`, `integration/dream/composable/DreamView.kt`, `integration/dream/composable/DreamHeader.kt`, `integration/dream/composable/DreamContentLibraryShowcase.kt` | The logo in the screensaver bounces around, and the clock has the date |
 | `util/profile/deviceProfileReport.kt` | Names this app and its repository in the report |
 
 Also changed:
 
 - Build: `app/build.gradle.kts`, `gradle/libs.versions.toml` and `settings.gradle.kts`.
 - Resources in `app/src/main/res`: the launcher artwork and the logo, the app's names in
-  `values/strings.xml`, the colour of the start screen in `values/theme_jellyfin.xml`, and
-  the names of the preference files in `xml/backup_content.xml` and `xml/backup_rules.xml`.
+  `values/strings.xml`, the colour of the start screen in `values/theme_jellyfin.xml`, the
+  names of the preference files in `xml/backup_content.xml` and `xml/backup_rules.xml`, and
+  the intro in `raw/crackflix_intro.mp4`.
 - The main `README.md` and `assets/icon.svg`.
 
 ## Update from upstream

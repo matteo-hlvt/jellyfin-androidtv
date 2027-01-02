@@ -1,5 +1,6 @@
 package org.jellyfin.androidtv.ui.browsing
 
+import android.annotation.SuppressLint
 import android.content.Intent
 import android.os.Bundle
 import android.view.KeyEvent
@@ -13,6 +14,8 @@ import androidx.lifecycle.flowWithLifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.work.OneTimeWorkRequestBuilder
 import androidx.work.WorkManager
+import app.crackflix.tv.intro.AppStart
+import app.crackflix.tv.intro.Intro
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
@@ -40,6 +43,8 @@ class MainActivity : FragmentActivity() {
 	private val userRepository by inject<UserRepository>()
 	private val interactionTrackerViewModel by viewModel<InteractionTrackerViewModel>()
 	private val workManager by inject<WorkManager>()
+	private val appStart by inject<AppStart>()
+	private val intro by inject<Intro>()
 
 	override fun onCreate(savedInstanceState: Bundle?) {
 		applyTheme()
@@ -62,6 +67,10 @@ class MainActivity : FragmentActivity() {
 				interactionTrackerViewModel.notifyInteraction(canCancel = false, userInitiated = false)
 			}.launchIn(lifecycleScope)
 
+		appStart.openMain(this, onSignedOut = ::validateAuthentication, show = ::showPages)
+	}
+
+	private fun showPages() {
 		setContent {
 			JellyfinTheme {
 				ProvideLocalInteractionTracker(
@@ -89,6 +98,9 @@ class MainActivity : FragmentActivity() {
 	}
 
 	private fun validateAuthentication(): Boolean {
+		// Crackflix: opens with the intro while the session is being restored
+		if (appStart.isWaiting) return true
+
 		if (sessionRepository.currentSession.value == null || userRepository.currentUser.value == null) {
 			Timber.w("Activity ${this::class.qualifiedName} started without a session, bouncing to StartupActivity")
 			startActivity(Intent(this, StartupActivity::class.java))
@@ -115,6 +127,9 @@ class MainActivity : FragmentActivity() {
 			sessionRepository.restoreSession(destroyOnly = true)
 		}
 	}
+
+	@SuppressLint("RestrictedApi")
+	override fun dispatchKeyEvent(event: KeyEvent): Boolean = intro.onKeyEvent(event) || super.dispatchKeyEvent(event)
 
 	// Forward key events to fragments
 

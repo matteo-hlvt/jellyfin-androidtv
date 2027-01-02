@@ -13,6 +13,7 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.repeatOnLifecycle
 import app.crackflix.tv.config.Deployment
+import app.crackflix.tv.intro.Intro
 import app.crackflix.tv.ui.login.FormStatus
 import app.crackflix.tv.ui.login.LoginFrame
 import app.crackflix.tv.ui.login.PasswordSignIn
@@ -26,6 +27,7 @@ import app.crackflix.tv.ui.login.ServerActions
 import app.crackflix.tv.ui.login.ServerBadge
 import app.crackflix.tv.ui.login.ServerScreen
 import app.crackflix.tv.ui.login.ServerState
+import app.crackflix.tv.ui.login.rememberTypedByline
 import app.crackflix.tv.ui.shell.LocalMessageHost
 import org.jellyfin.androidtv.BuildConfig
 import org.jellyfin.androidtv.R
@@ -51,7 +53,7 @@ import app.crackflix.tv.ui.login.QuickConnectState as QuickConnectPageState
  * between them and between the number and the QR code, and ends when they disappear or when another server is picked.
  */
 @Composable
-fun SignInRoute(viewModel: SignInViewModel, login: UserLoginViewModel, deployment: Deployment) {
+fun SignInRoute(viewModel: SignInViewModel, login: UserLoginViewModel, deployment: Deployment, intro: Intro) {
 	val state by viewModel.state.collectAsStateWithLifecycle()
 	val quickConnect by login.quickConnectState.collectAsStateWithLifecycle()
 	val loginState by login.loginState.collectAsStateWithLifecycle()
@@ -72,7 +74,7 @@ fun SignInRoute(viewModel: SignInViewModel, login: UserLoginViewModel, deploymen
 	val frame = LoginFrame(
 		footer = listOf(stringResource(R.string.app_name_release), BuildConfig.VERSION_NAME),
 		splash = state.server?.splash,
-		byline = deployment.byline,
+		byline = rememberTypedByline(deployment.byline, intro::awaitEnd),
 	)
 	val address = state.server?.address ?: state.expectedAddress
 	val server = ServerBadge(

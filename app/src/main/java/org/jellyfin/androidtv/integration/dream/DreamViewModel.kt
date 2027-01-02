@@ -4,8 +4,10 @@ import android.annotation.SuppressLint
 import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import app.crackflix.tv.screensaver.TitleLogo
 import coil3.ImageLoader
 import coil3.request.ImageRequest
+import coil3.request.allowHardware
 import coil3.toBitmap
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -145,8 +147,9 @@ class DreamViewModel(
 		val logo = logoUrl?.let { url ->
 			async {
 				imageLoader.execute(
-					request = ImageRequest.Builder(context).data(url).build()
-				).image?.toBitmap()
+					// The pixels of a hardware bitmap cannot be read
+					request = ImageRequest.Builder(context).data(url).allowHardware(false).build()
+				).image?.toBitmap()?.let(TitleLogo::of)
 			}
 		}
 

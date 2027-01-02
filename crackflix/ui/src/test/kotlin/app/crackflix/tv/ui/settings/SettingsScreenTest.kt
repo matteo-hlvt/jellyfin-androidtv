@@ -10,7 +10,6 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.unit.LayoutDirection
 import app.crackflix.tv.ui.model.Notice
 import app.crackflix.tv.ui.model.NoticeKind
-import app.crackflix.tv.ui.settings.SettingsSectionId.About
 import app.crackflix.tv.ui.settings.SettingsSectionId.Advanced
 import app.crackflix.tv.ui.settings.SettingsSectionId.Appearance
 import app.crackflix.tv.ui.settings.SettingsSectionId.HomeScreen
@@ -112,11 +111,11 @@ class SettingsScreenTest : ScreenTest() {
 		assertEquals("section Subtitles", events.last())
 		compose.onNodeWithText("Preferred language").assertExists()
 		down(9)
-		assertFocused("sections:About")
+		assertFocused("sections:Update")
 		left()
 		assertFocused("rail:Settings")
 		right()
-		assertFocused("sections:About")
+		assertFocused("sections:Update")
 	}
 
 	@Test
@@ -429,11 +428,5 @@ class SettingsScreenTest : ScreenTest() {
 		assertFocused("sections:Advanced")
 		right()
 		assertFocused("rail:Settings")
-	}
-
-	@Test
-	fun aboutListsFactsAcrossTheFullWidth() {
-		show(SettingsFixtures.state(initial = About))
-		capture("settings-about")
 	}
 }

@@ -77,6 +77,8 @@ public class PlaybackController implements PlaybackControllerNotifiable {
     private PlaybackState mPlaybackState = PlaybackState.IDLE;
 
     private StreamInfo mCurrentStreamInfo;
+    // Crackflix: the intro leaves plenty of time to stop an item before it has started
+    private boolean hasReportedStart = false;
 
     private final InteractionTrackerViewModel interactionTracker;
 
@@ -636,6 +638,7 @@ public class PlaybackController implements PlaybackControllerNotifiable {
 
         mStartPosition = position;
         mCurrentStreamInfo = response;
+        hasReportedStart = false;
         mCurrentOptions.setMediaSourceId(response.getMediaSource().getId());
 
         if (response.getMediaUrl() == null) {
@@ -686,7 +689,11 @@ public class PlaybackController implements PlaybackControllerNotifiable {
 
         // set refresh rate
         if (refreshRateSwitchingBehavior != RefreshRateSwitchingBehavior.DISABLED) {
-            setRefreshRate(JavaCompat.getVideoStream(response.getMediaSource()));
+            // Crackflix: not during the intro, the screen can go black for a moment
+            PlaybackControllerHelperKt.afterIntro(this, () -> {
+                setRefreshRate(JavaCompat.getVideoStream(response.getMediaSource()));
+                return null;
+            });
         }
 
         // set playback speed to user selection, or 1 if we're watching live-tv
@@ -718,6 +725,7 @@ public class PlaybackController implements PlaybackControllerNotifiable {
 
             dataRefreshService.getValue().setLastPlayedItem(item);
             reportingHelper.getValue().reportStart(mFragment, PlaybackController.this, item, response, mbPos, false);
+            hasReportedStart = true;
 
             return null;
         });
@@ -893,7 +901,7 @@ public class PlaybackController implements PlaybackControllerNotifiable {
             if (mVideoManager != null) mVideoManager.stopPlayback();
             if (getCurrentlyPlayingItem() != null && mCurrentStreamInfo != null) {
                 Long mbPos = mCurrentPosition * 10000;
-                reportingHelper.getValue().reportStopped(mFragment, getCurrentlyPlayingItem(), mCurrentStreamInfo, mbPos);
+                reportingHelper.getValue().reportStopped(mFragment, getCurrentlyPlayingItem(), mCurrentStreamInfo, mbPos, !hasReportedStart);
             }
             clearPlaybackSessionOptions();
         }

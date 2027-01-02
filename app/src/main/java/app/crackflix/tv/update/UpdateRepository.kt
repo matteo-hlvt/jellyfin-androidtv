@@ -1,5 +1,6 @@
 package app.crackflix.tv.update
 
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -13,7 +14,7 @@ import kotlinx.coroutines.withContext
 import timber.log.Timber
 import java.io.File
 import java.io.IOException
-import kotlin.time.Duration.Companion.hours
+import kotlin.time.Duration
 import kotlin.time.Duration.Companion.minutes
 import kotlin.time.Duration.Companion.seconds
 
@@ -71,8 +72,15 @@ class UpdateRepository(
 
 	private var job: Job? = null
 
-	/** The version people were told about, so they hear it once. */
-	private var announced = 0
+	private fun isDue(interval: Duration): Boolean =
+		checkedAt?.let { now() - it !in 0 until interval.inWholeMilliseconds } ?: true
+
+	/** Use the same single check as the foreground, but keep the worker alive until the download finishes. */
+	internal suspend fun checkOnSchedule() = withContext(Dispatchers.Main.immediate) {
+		// Startup schedules the first tick before the foreground check finishes. Allow a little
+		// overlap so a few seconds of startup time cannot make us miss an entire six-hour cycle.
+		if (isDue(CheckInterval - LookInterval)) startCheck(this)
+	}
 
 	/** Looks for updates now and then, for as long as the app is on the screen. */
 	suspend fun keepLooking() {
@@ -86,29 +94,38 @@ class UpdateRepository(
 			}
 		}
 		while (true) {
-			val isDue = now() - preferences[UpdatePreferences.checked] !in 0..CheckInterval.inWholeMilliseconds
-			if (_state.value == UpdateState.Unknown || isDue) check()
+			if (_state.value == UpdateState.Unknown || isDue(CheckInterval)) check()
 			delay(LookInterval)
 		}
 	}
 
 	/** Asks the server which version is the newest. What is already under way goes on. */
-	fun check() {
+	fun check() = startCheck(scope)
+
+	private fun startCheck(owner: CoroutineScope) {
 		if (server == null || job?.isActive == true) return
-		job = scope.launch {
+		job = owner.launch {
 			val before = _state.value
 			_state.value = UpdateState.Checking
-			_state.value = try {
+			try {
 				val release = server.latest()
+				val found = stateOf(release)
 				preferences[UpdatePreferences.checked] = now()
-				stateOf(release)
+				if (found is UpdateState.Available && !found.isSkipped && preferences[UpdatePreferences.automatic]) {
+					fetch(found.release)
+				} else {
+					_state.value = found
+				}
+			} catch (error: CancellationException) {
+				// WorkManager can stop us on network loss. Never leave the UI stuck on Checking or Downloading.
+				val download = _state.value as? UpdateState.Downloading
+				_state.value = if (download != null) UpdateState.Available(download.release, isSkipped = false) else before
+				throw error
 			} catch (error: IOException) {
 				Timber.w(error, "Unable to look for updates")
 				// What is on this television can be installed without the server.
-				before as? UpdateState.Ready ?: UpdateState.Failed(UpdateProblem.Unreachable)
+				_state.value = before as? UpdateState.Ready ?: UpdateState.Failed(UpdateProblem.Unreachable)
 			}
-			val found = _state.value
-			if (found is UpdateState.Available && !found.isSkipped && preferences[UpdatePreferences.automatic]) fetch(found.release)
 		}
 	}
 
@@ -162,6 +179,7 @@ class UpdateRepository(
 
 	fun cancel() {
 		val release = (_state.value as? UpdateState.Downloading)?.release ?: return
+		defer(release)
 		val running = job
 		job = scope.launch {
 			running?.cancelAndJoin()
@@ -171,6 +189,7 @@ class UpdateRepository(
 
 	fun install() {
 		val release = (_state.value as? UpdateState.Ready)?.release ?: return
+		defer(release)
 		_state.value = UpdateState.Installing(release)
 		val earlier = job
 		job = scope.launch {
@@ -191,13 +210,20 @@ class UpdateRepository(
 		_state.value = UpdateState.Available(release, isSkipped = true)
 	}
 
-	/** Whether [release] is news. The answer is yes only once. */
-	fun announce(release: Release): Boolean = (release.versionCode != announced).also { announced = release.versionCode }
+	/** Later lasts one check interval, even if Android restarts the app. A newer release can still appear. */
+	fun defer(release: Release) {
+		preferences[UpdatePreferences.deferred] = release.versionCode
+		preferences[UpdatePreferences.deferredAt] = now()
+	}
+
+	fun shouldPrompt(release: Release): Boolean =
+		preferences[UpdatePreferences.skipped] != release.versionCode &&
+			(preferences[UpdatePreferences.deferred] != release.versionCode ||
+				now() - preferences[UpdatePreferences.deferredAt] !in 0 until CheckInterval.inWholeMilliseconds)
 
 	private fun fileOf(release: Release) = File(folder, "${release.versionCode}.apk")
 
 	private companion object {
-		val CheckInterval = 6.hours
 		val LookInterval = 15.minutes
 		val InstallPatience = 60.seconds
 	}

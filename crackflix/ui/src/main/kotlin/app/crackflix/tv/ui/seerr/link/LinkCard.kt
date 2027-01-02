@@ -33,6 +33,7 @@ import app.crackflix.tv.ui.R
 import app.crackflix.tv.ui.component.GlassPanel
 import app.crackflix.tv.ui.component.Text
 import app.crackflix.tv.ui.component.TintedChip
+import app.crackflix.tv.ui.focus.LocalScreenFocus
 import app.crackflix.tv.ui.focus.readFirst
 import app.crackflix.tv.ui.icon.CrackflixIcon
 import app.crackflix.tv.ui.icon.CrackflixIcons
@@ -51,8 +52,9 @@ import app.crackflix.tv.ui.theme.rubik
  */
 @Composable
 internal fun LinkCard(access: SeerrAccess.Linking, actions: SeerrAccessActions, modifier: Modifier = Modifier) {
-	// All steps of a connection ask the same: whether to go on.
-	GlassPanel(modifier.readFirst(access::class to access.profile).size(900.px, 420.px), radius = 26) {
+	// The page can already be visible while the rail has focus. Start the reading time on entry.
+	val question = if (LocalScreenFocus.current?.isOwner == true) access::class to access.profile else null
+	GlassPanel(modifier.readFirst(question).size(900.px, 420.px), radius = 26) {
 		Row(Modifier.padding(45.px), Arrangement.spacedBy(44.px)) {
 			Column(Modifier.weight(1f).fillMaxHeight().semantics { liveRegion = LiveRegionMode.Polite }) {
 				TintedChip(

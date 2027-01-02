@@ -6,6 +6,7 @@ import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.onNodeWithText
 import app.crackflix.tv.ui.component.Text
@@ -61,11 +62,50 @@ class CrackflixShellTest : ScreenTest() {
 	}
 
 	@Test
+	fun escapeAndBackspaceNavigateBackOutsideAnEditor() {
+		show()
+		press(Key.Escape)
+		assertFocused("rail:Movies")
+		press(Key.Backspace)
+		assertFocused("rail:Home")
+	}
+
+	@Test
 	fun holdingBackGoesOneStep() {
 		show()
 		assertTrue(back(repeats = 20))
 		assertFocused("rail:Movies")
 		assertEquals(RailDestination.Movies, selected)
+	}
+
+	@Test
+	fun movingInTheRailSwitchesPagesAndRightEntersTheSelectedOne() {
+		show()
+		left()
+		assertFocused("rail:Movies")
+		down()
+		assertEquals(RailDestination.Shows, selected)
+		assertFocused("rail:Shows")
+		up()
+		assertEquals(RailDestination.Movies, selected)
+		assertFocused("rail:Movies")
+		right()
+		assertFocused("page:button")
+	}
+
+	@Test
+	fun theRailWrapsWithoutOpeningTheProfilePicker() {
+		show()
+		back()
+		up()
+		up()
+		assertFocused("rail:Search")
+		up()
+		assertFocused("rail:Profile")
+		assertEquals(RailDestination.Search, selected)
+		down()
+		assertFocused("rail:Search")
+		assertEquals(listOf(RailDestination.Home, RailDestination.Search), railSelections)
 	}
 
 	@Test

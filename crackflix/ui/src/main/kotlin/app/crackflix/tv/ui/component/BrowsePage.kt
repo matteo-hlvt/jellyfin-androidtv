@@ -20,14 +20,15 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.util.lerp
 import app.crackflix.tv.ui.focus.FocusScreen
-import app.crackflix.tv.ui.focus.LocalFocusHost
 import app.crackflix.tv.ui.focus.Move
 import app.crackflix.tv.ui.focus.ScreenFocus
+import app.crackflix.tv.ui.focus.logical
 import app.crackflix.tv.ui.focus.rememberFocusGroup
 import app.crackflix.tv.ui.focus.rememberScreenFocus
 import app.crackflix.tv.ui.icon.CrackflixIcons
@@ -97,7 +98,7 @@ fun BrowsePage(
 	onToolbar: (String) -> Unit = {},
 	content: @Composable BoxScope.(BrowseScope) -> Unit,
 ) {
-	val host = LocalFocusHost.current
+	val direction = LocalLayoutDirection.current
 	val scope = BrowseScope(focus, header)
 	HideClock(header.isCollapsed)
 
@@ -105,12 +106,7 @@ fun BrowsePage(
 		focus = focus,
 		modifier = modifier,
 		onMove = { move ->
-			// Reached only while the content has nothing to focus, such as during loading.
-			when (move) {
-				Move.Up, Move.Down -> !focus.hasActiveItem && (focus.focus("tabs") || focus.focus("toolbar"))
-				Move.Left -> !focus.hasActiveItem && host.focusRail()
-				Move.Right -> false
-			}
+			(move == Move.Up || move == Move.Down) && !focus.hasActiveItem && (focus.focus("tabs") || focus.focus("toolbar"))
 		},
 	) {
 		AmbientLight(ambient, art = ambientArt())
@@ -132,18 +128,17 @@ fun BrowsePage(
 			if (tabs.isNotEmpty()) {
 				val group = rememberFocusGroup("tabs", tabs.map { it.id }, homeKey = selectedTab)
 				TabStrip(tabs, selectedTab, group, onSelectTab, Modifier.padding(start = 144.px, top = 124.px)) { move ->
-					when (move) {
+					when (move.logical(direction)) {
 						Move.Down -> focus.focus("content") || focus.focus("toolbar")
-						Move.Left -> host.focusRail()
 						Move.Right -> focus.focus("toolbar")
-						Move.Up -> false
+						else -> false
 					}
 				}
 			}
 			if (toolbar.isNotEmpty()) {
 				val group = rememberFocusGroup("toolbar", toolbar.focusKeys())
 				Toolbar(toolbar, group, onToolbar, Modifier.align(Alignment.TopEnd).padding(end = 56.px, top = 128.px)) { move ->
-					when (move) {
+					when (move.logical(direction)) {
 						Move.Down -> focus.focus("content")
 						Move.Left -> focus.focus("tabs")
 						else -> false

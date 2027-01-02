@@ -254,7 +254,7 @@ class RequestSectionFlowTest : PlayerTest() {
 	}
 
 	@Test
-	fun settingsShowTheAccountAndDisconnectIt() {
+	fun settingsShowTheServerAndDisconnectTheProfile() {
 		seerr.setAccount(seerr.account(RequestAccounts[0])!!.copy(movieLimit = 5))
 		openConnected()
 		waitFor("the first card") { focused?.startsWith("row-") == true }
@@ -263,8 +263,11 @@ class RequestSectionFlowTest : PlayerTest() {
 		press(KEYCODE_DPAD_CENTER)
 		waitForFocus("sections:Appearance")
 		repeat(4) { press(KEYCODE_DPAD_DOWN) }
-		waitForText("Requests go out as".uppercase())
-		waitForText("Movies left to request".uppercase())
+		waitForText("NAME")
+		waitForText(RequestAddress)
+		waitForText("SEERR")
+		waitForText("3.4.0")
+		waitForText("ANSWERS IN")
 		capture("app-requests-settings")
 
 		press(KEYCODE_DPAD_RIGHT, KEYCODE_DPAD_DOWN)
@@ -278,11 +281,11 @@ class RequestSectionFlowTest : PlayerTest() {
 		press(KEYCODE_DPAD_CENTER)
 		waitForText("Disconnect this profile?")
 		press(KEYCODE_DPAD_RIGHT, KEYCODE_DPAD_CENTER)
-		waitForText("Not connected")
+		waitForText("Connect this profile")
 		waitFor("the session to end") { seerr.openSessions.isEmpty() }
 		capture("app-requests-settings-disconnected")
 
-		repeat(4) { if (focused != "pane:connect-requests") press(KEYCODE_DPAD_UP) }
+		if (focused == "pane:check-requests") press(KEYCODE_DPAD_DOWN)
 		assertEquals("pane:connect-requests", focused)
 		press(KEYCODE_DPAD_CENTER)
 		waitForFocus("content:connect")

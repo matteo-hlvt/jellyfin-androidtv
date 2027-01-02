@@ -85,6 +85,9 @@ android {
 			// Use different application id to run release and debug at the same time
 			applicationIdSuffix = ".debug"
 
+			// Crackflix: Android starts a debuggable app two seconds later, and never compiles it. See crackflix/README.md.
+			isDebuggable = getProperty("crackflix.debuggable").toBoolean()
+
 			// Set flavored application name
 			resValue("string", "app_name", "@string/app_name_debug")
 

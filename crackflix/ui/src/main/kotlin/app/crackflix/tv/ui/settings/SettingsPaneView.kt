@@ -49,6 +49,7 @@ import app.crackflix.tv.ui.focus.Move
 import app.crackflix.tv.ui.focus.PivotScroller
 import app.crackflix.tv.ui.focus.ScreenFocus
 import app.crackflix.tv.ui.focus.isDown
+import app.crackflix.tv.ui.focus.logical
 import app.crackflix.tv.ui.focus.move
 import app.crackflix.tv.ui.focus.rememberFocusGroup
 import app.crackflix.tv.ui.theme.CrackflixTheme
@@ -87,7 +88,7 @@ private fun BoxScope.PaneContent(section: SettingsSection, focus: ScreenFocus, a
 	val layout = remember(pane) { layoutPane(pane) }
 	val group = rememberFocusGroup(Pane, layout.keys, initialKey = layout.entry)
 	var openRow by rememberSaveable { mutableStateOf<String?>(null) }
-	val isRtl = LocalLayoutDirection.current == LayoutDirection.Rtl
+	val direction = LocalLayoutDirection.current
 	val scroll = rememberScrollState()
 	val scroller = rememberPaneScroller(scroll)
 	val density = LocalDensity.current
@@ -122,7 +123,7 @@ private fun BoxScope.PaneContent(section: SettingsSection, focus: ScreenFocus, a
 				}
 				val pressed = event.move ?: return@onKeyEvent false
 				if (!event.isDown) return@onKeyEvent false
-				val move = if (isRtl) pressed.mirrored() else pressed
+				val move = pressed.logical(direction)
 				val changesValue = row != null && row.steps && (move == Move.Left || move == Move.Right)
 				if (changesValue && actions.step(row, if (move == Move.Left) -1 else 1)) return@onKeyEvent true
 				// A key held to reach the end of a scale must not run on into the next region.
@@ -248,12 +249,6 @@ private fun PanePlaceholder(modifier: Modifier) {
 			repeat(5) { Box(Modifier.width(PaneLayout.Width.px).height(86.px).background(colors.lift(.035f), RoundedCornerShape(14.px))) }
 		}
 	}
-}
-
-internal fun Move.mirrored(): Move = when (this) {
-	Move.Left -> Move.Right
-	Move.Right -> Move.Left
-	else -> this
 }
 
 private const val PaneStart = 534

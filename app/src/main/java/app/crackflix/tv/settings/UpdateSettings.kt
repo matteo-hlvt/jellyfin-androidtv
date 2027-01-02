@@ -30,7 +30,7 @@ internal class UpdateSettings(
 	override val id = SettingsSectionId.Update
 
 	/** Whether the user asked for the download that is running, and waits for it here. */
-	private var installsNext = false
+	private var installAfterDownload: Release? = null
 
 	private val UpdateState.release: Release?
 		get() = when (this) {
@@ -45,10 +45,12 @@ internal class UpdateSettings(
 	override fun SettingsContent.describe() {
 		val state = updates.state.value
 		header = UpdateBlock("update", if (updates.isAvailable) statusOf(state) else manual())
-		if (!updates.isAvailable) {
-			group(R.string.crackflix_settings_components) { add(components()) }
-			return
-		}
+		if (updates.isAvailable) updateControls(state)
+		endGroup(R.string.crackflix_settings_components) { add(components()) }
+		about(television)
+	}
+
+	private fun SettingsContent.updateControls(state: UpdateState) {
 		if (state is UpdateState.Ready || (state is UpdateState.Available && !state.isSkipped)) badge = 1
 		onUpdate = ::onUpdate
 
@@ -58,8 +60,6 @@ internal class UpdateSettings(
 			group(strings[R.string.crackflix_settings_whats_new, release.versionName]) {
 				add(ChangesBlock("changes", changes.map { VersionChange(kindOf(it), it.text) }))
 			}
-		} else {
-			group(R.string.crackflix_settings_components) { add(components()) }
 		}
 		endGroup(R.string.crackflix_settings_update_preferences) {
 			toggle(
@@ -82,18 +82,16 @@ internal class UpdateSettings(
 				CrackflixIcons.RefreshCw,
 			) { updates.check() }
 		}
-		if (changes.isNotEmpty()) endGroup(R.string.crackflix_settings_components) { add(components()) }
 	}
 
 	override suspend fun load(update: () -> Unit) {
 		if (!updates.isAvailable) return
-		installsNext = false
-		if (updates.state.value.release == null) updates.check()
+		installAfterDownload = null
+		if (updates.state.value == UpdateState.Unknown) updates.check()
 		updates.state.collect { state ->
-			if (state is UpdateState.Ready && installsNext) {
-				installsNext = false
-				updates.install()
-			}
+			val requested = installAfterDownload
+			if (state !is UpdateState.Downloading) installAfterDownload = null
+			if (state is UpdateState.Ready && state.release == requested) updates.install()
 			update()
 		}
 	}
@@ -101,11 +99,14 @@ internal class UpdateSettings(
 	private fun onUpdate(action: UpdateAction): Unit = when (action) {
 		UpdateAction.Skip -> updates.skip()
 		UpdateAction.Download -> {
-			installsNext = true
-			updates.state.value.release?.let(updates::announce)
+			installAfterDownload = (updates.state.value as? UpdateState.Available)?.release
+			installAfterDownload?.let(updates::defer)
 			updates.download()
 		}
-		UpdateAction.Cancel -> updates.cancel()
+		UpdateAction.Cancel -> {
+			installAfterDownload = null
+			updates.cancel()
+		}
 		UpdateAction.Install -> updates.install()
 		UpdateAction.Check, UpdateAction.Retry -> updates.check()
 	}

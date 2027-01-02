@@ -198,7 +198,7 @@ fun FocusGrid(
 	}
 	// A shorter list after a refresh or filter no longer needs the extra room.
 	LaunchedEffect(header, overflows) { if (!overflows) header?.isCollapsed = false }
-	BackHandler(enabled = header?.isCollapsed == true) { header?.expand?.invoke() }
+	BackHandler(enabled = header?.isCollapsed == true && focus?.isOwner == true) { header?.expand?.invoke() }
 	// The grid stays with the first item it shows, so it has to follow one that a refresh puts somewhere else.
 	val follow by rememberUpdatedState { index: Int -> reveal(index, collapsed = header?.isCollapsed == true) }
 	LaunchedEffect(group) { snapshotFlow { group.currentIndex }.collect { if (it >= 0) follow(it) } }

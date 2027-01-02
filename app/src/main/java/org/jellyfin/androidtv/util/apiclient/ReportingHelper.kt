@@ -88,14 +88,15 @@ class ReportingHelper(
 		}
 	}
 
-	fun reportStopped(lifecycleOwner: LifecycleOwner, item: BaseItemDto, streamInfo: StreamInfo, position: Long?) {
+	/** @param failed whether the item never started. The server then keeps the position and the play count it has. */
+	fun reportStopped(lifecycleOwner: LifecycleOwner, item: BaseItemDto, streamInfo: StreamInfo, position: Long?, failed: Boolean) {
 		val info = PlaybackStopInfo(
 			itemId = item.id,
 			positionTicks = position,
 			mediaSourceId = streamInfo.mediaSourceId,
 			liveStreamId = streamInfo.mediaSource?.liveStreamId,
 			playSessionId = streamInfo.playSessionId,
-			failed = false,
+			failed = failed,
 		)
 
 		lifecycleOwner.lifecycleScope.launch(Dispatchers.IO + NonCancellable) {

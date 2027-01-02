@@ -4,6 +4,7 @@ import app.crackflix.tv.seerr.http.ApiCall
 import app.crackflix.tv.seerr.http.Method
 import app.crackflix.tv.seerr.http.Reply
 import app.crackflix.tv.seerr.http.SeerrHttp
+import app.crackflix.tv.seerr.parse.asNode
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -60,6 +61,22 @@ class SeerrClient(
 
 	val catalog = SeerrCatalog(calls, details, config)
 	val requests = SeerrRequests(calls, RequestWriter(logins, sessions, calls, RequestLookup(details), report), report, config.language)
+
+	val origin: SeerrOrigin get() = config.origin
+
+	/** Some servers only publish the version in /status. This optional read must not change the link state. */
+	suspend fun serverVersion(): String? {
+		val login = logins.current()?.takeIf { it.isPaired } ?: return null
+		login.settings?.version?.let { return it }
+		return try {
+			login.run {
+				val reply = logins.send(login, ApiCall(Method.GET, listOf("status")))
+				if (reply is Reply.Answer && reply.isSuccess) reply.json.asNode()?.text("version") else null
+			}
+		} catch (_: LoginEndedException) {
+			null
+		}
+	}
 
 	/**
 	 * Checks whether Seerr can be reached and whether the active profile already has a session, and proves that it is the right one.

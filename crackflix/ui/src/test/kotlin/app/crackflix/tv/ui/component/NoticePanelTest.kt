@@ -38,6 +38,8 @@ class NoticePanelTest : ScreenTest() {
 		down()
 		assertFocused("content:action")
 		left()
+		assertFocused("rail:Favorites")
+		right()
 		assertFocused("content:action")
 		back()
 		assertFocused("rail:Favorites")

@@ -1,6 +1,7 @@
 package app.crackflix.tv.ui.shell
 
 import android.os.Build
+import androidx.activity.compose.LocalOnBackPressedDispatcherOwner
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
@@ -18,10 +19,14 @@ import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.blur
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.input.key.key
+import androidx.compose.ui.input.key.onKeyEvent
 import androidx.compose.ui.semantics.hideFromAccessibility
 import androidx.compose.ui.semantics.semantics
 import app.crackflix.tv.ui.focus.FocusHost
 import app.crackflix.tv.ui.focus.LocalFocusHost
+import app.crackflix.tv.ui.focus.isDown
 import app.crackflix.tv.ui.theme.CrackflixTheme
 import app.crackflix.tv.ui.theme.px
 
@@ -72,13 +77,20 @@ fun CrackflixWindow(
 	val overlayHost = remember { OverlayHost() }
 	val messageHost = remember { MessageHost() }
 	val colors = CrackflixTheme.colors
+	val back = LocalOnBackPressedDispatcherOwner.current?.onBackPressedDispatcher
 
 	CompositionLocalProvider(
 		LocalFocusHost provides focusHost,
 		LocalOverlayHost provides overlayHost,
 		LocalMessageHost provides messageHost,
 	) {
-		Box(modifier.fillMaxSize().background(background)) {
+		// Editors get the first chance at Backspace. An unhandled keyboard Back goes through the
+		// same dispatcher as the remote, including when a dialog or the player owns focus.
+		Box(modifier.fillMaxSize().background(background).onKeyEvent { event ->
+			if (back == null || (event.key != Key.Escape && event.key != Key.Backspace)) return@onKeyEvent false
+			if (event.isDown && event.nativeKeyEvent.repeatCount == 0) back.onBackPressed()
+			true
+		}) {
 			val dimmed = overlayHost.entries.any { it.dimsPage }
 			Box(
 				Modifier

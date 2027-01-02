@@ -15,16 +15,41 @@ app differs, and why. Numbers in brackets are drawings.
   buttons with focus.
 - Positions such as "4 / 5950" count the focused title, not the visible or loaded ones
   [24, 31].
-- LEFT from the first title of a row does nothing. BACK goes to the menu, as the
-  specification says.
+- LEFT at the start of a row, grid or list moves to the side menu. UP and DOWN
+  wrap around and open the highlighted page. RIGHT or SELECT enters the page.
+  Switching profiles still takes a deliberate press on SELECT.
+- Leaving the player restores focus on the page, including the last selection
+  in Continue Watching when it is still there.
+- Escape works like BACK. Backspace does too when no editor handles it.
 - A press towards a title of a grid that is still loading waits for it: focus moves there once
   it has loaded, unless another press comes first. The specification leaves focus where it is.
 - A long press on a title of the library opens a menu: favourite, watched, open page. This
   is an addition.
 - Texts are English only. The original client's own pages keep their translations.
 
+## Intro
+
+The drawings do not have one.
+
+- It plays whenever the app is opened after it was closed, and the app loads behind it. An app
+  that was still open behind the home screen of the television has none.
+- It plays once more before a movie or an episode that somebody starts from its beginning, in
+  place of the loading screen. A title that goes on where it stopped has none, and neither have
+  the next episode, trailers, live TV, music and photos.
+- Nothing of the title is seen or heard before the intro is over, and its position stays as it
+  was for somebody who leaves until then.
+- Select and the keys for playing and skipping end it at once. BACK leaves as usual: the app
+  while it opens, the player before a title. The volume can be changed, other keys do nothing.
+  The page gets the remote once it can be seen, so a double press on Select opens nothing there.
+- The start screen or the loading screen follows if the app or the title needs longer.
+- The screen is black for a moment before a title, which hides that many televisions go black
+  when they change their refresh rate.
+- An intro that cannot play is left out.
+
 ## Sign-in [01, 02]
 
+- The line below the logo is written like in a terminal, not in small capitals. It types itself when the page
+  opens, and the cursor behind it blinks. The last word of the line is the name.
 - The page behind the QR code can get the number with its address. The QR code is left out while there is no number to
   put in it.
 - In the light theme the QR code is dark on light, with darker corner marks.
@@ -50,6 +75,9 @@ app differs, and why. Numbers in brackets are drawings.
 ## Search [04, 25]
 
 - The voice button says SPEAK or LISTENING. One press starts it, so HOLD would be wrong.
+- BACK returns from results to the keyboard, then leaves the keyboard without
+  clearing the search. Backspace removes the character before the cursor and
+  Delete removes the character after it.
 - A search counts as recent once a result was opened.
 - "+" adds a title to the favourites.
 - Results on the Seerr page start 34 px lower and its keys are 5 px lower in height: in the
@@ -86,6 +114,16 @@ app differs, and why. Numbers in brackets are drawings.
 - "Original" returns to the limit that applied before a lower one was chosen in the player,
   because the limit is the same setting for everything that plays.
 - Live TV keeps the original controls.
+
+## Screensaver
+
+The drawings do not have one. It is the original client's, with two changes:
+
+- The logo of the title, or its name if it has none, bounces off the edges of the screen and the
+  clock. The logo of the next title goes on from there. Empty space around a logo does not count.
+- The clock is the one of the other pages, with the day and the date, always in the dark look.
+
+What is playing, and the logo of the app in the first seconds, stay where they were.
 
 ## Seerr [23–31]
 
@@ -149,15 +187,25 @@ app differs, and why. Numbers in brackets are drawings.
   places have software decoding, the H.264 and HEVC levels, and direct play of live TV [35].
 - The size of posters has five steps instead of eight [34].
 - "Reset app data" uses Android's own function, which also closes the app.
-- There is one channel of updates. A new version is downloaded by itself, but never installed by itself: up to
-  Android 11 the television always asks. A build without an update address says that updates are installed by hand [36].
+- Requests and Server show the server name, address, software version when
+  available and response time. The profile connection controls follow those details.
+- Updates & About puts the update card first, above the app details and licences.
+  Builds with an update address announce a new version while browsing. "Later"
+  and BACK dismiss the reminder for six hours. Installation always needs a press.
+  Builds without an update address show manual installation instructions [36].
 - "More settings" opens the original settings for everything the drawings leave out.
 
 ## On a television
 
 The app has run on one television so far, an NVIDIA Shield TV Pro with Android 11: signing in,
-browsing, playing, pausing and seeking. The first film froze the app, because the page that was
-fading out and the player took focus from each other; a page now leaves focus to whatever follows it.
+browsing, playing, pausing and seeking, and the intro. The first film froze the app, because the page
+that was fading out and the player took focus from each other; a page now leaves focus to whatever
+follows it.
+
+When its memory is nearly full, that Shield can stand still for one to three seconds while a video
+starts. So the intro starts unseen and without sound, and begins again if the television was not ready
+in time. A title waits behind it in the same way. The first start after an installation can stand still
+for more than five seconds, and the intro has to play after that too.
 
 The keyboard on the screen, voice search, scanning the QR code with a phone, decoders of other
 devices, the speed of a held key and TalkBack still need a look on a real device. The fixes that

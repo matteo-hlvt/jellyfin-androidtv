@@ -2,33 +2,30 @@ package app.crackflix.tv.settings
 
 import app.crackflix.tv.requests.RequestServer
 import app.crackflix.tv.seerr.AccessProblem
-import app.crackflix.tv.seerr.MediaType
-import app.crackflix.tv.seerr.Permissions
-import app.crackflix.tv.seerr.Quota
-import app.crackflix.tv.seerr.Quotas
+import app.crackflix.tv.seerr.SeerrSettings
 import app.crackflix.tv.seerr.SeerrState
-import app.crackflix.tv.seerr.getOrNull
-import app.crackflix.tv.text.Strings
 import app.crackflix.tv.ui.icon.CrackflixIcons
 import app.crackflix.tv.ui.model.Notice
 import app.crackflix.tv.ui.model.NoticeKind
-import app.crackflix.tv.ui.settings.FactsBlock
-import app.crackflix.tv.ui.settings.SettingsFact
 import app.crackflix.tv.ui.settings.SettingsSectionId
 import org.jellyfin.androidtv.R
 
-/** In whose name this profile requests titles, what it may do, and how to end that. */
+/** The request server and the connection of this profile to it. */
 internal class RequestSettings(private val server: RequestServer) : SettingsPart {
-	private class Limits(val generation: Long, val quotas: Quotas)
+	private var version: String? = null
 
-	/** Those of the login they were asked for. */
-	private var limits: Limits? = null
+	private val SeerrState.settingsOrNull: SeerrSettings?
+		get() = when (this) {
+			is SeerrState.Linked -> settings
+			is SeerrState.NotLinked -> settings
+			else -> null
+		}
 
 	override val id = SettingsSectionId.Requests
 
 	override fun SettingsContent.describe() {
-		val state = server.client?.state?.value
-		if (state == null) {
+		val client = server.client
+		if (client == null) {
 			notice = Notice(
 				NoticeKind.Empty,
 				strings[R.string.crackflix_settings_requests_title],
@@ -36,29 +33,24 @@ internal class RequestSettings(private val server: RequestServer) : SettingsPart
 			)
 			return
 		}
-		group(R.string.crackflix_settings_connection) {
-			add(FactsBlock("requests", facts(strings, state)))
-			connection(state)
-		}
-	}
-
-	private fun facts(strings: Strings, state: SeerrState): List<SettingsFact> {
-		val status = SettingsFact(strings[R.string.crackflix_requests_status], strings[statusOf(state)], isGood = state is SeerrState.Linked)
-		val demo = SettingsFact(strings[R.string.crackflix_requests_demo], strings[R.string.crackflix_requests_demo_detail])
-			.takeIf { server.isDemo }
-		if (state !is SeerrState.Linked) return listOfNotNull(demo, status)
-		val quotas = limits?.takeIf { it.generation == state.generation }?.quotas
-		return listOfNotNull(
-			demo,
-			status,
-			SettingsFact(strings[R.string.crackflix_requests_account], state.account.displayName),
-			quotas?.movies?.let { SettingsFact(strings[R.string.crackflix_requests_movies_left], left(strings, it)) },
-			quotas?.seasons?.let { SettingsFact(strings[R.string.crackflix_requests_seasons_left], left(strings, it)) },
-			SettingsFact(strings[R.string.crackflix_requests_approval], strings[approvalOf(state.account.permissions)]),
+		val state = client.state.value
+		val settings = state.settingsOrNull
+		connection(
+			id = "requests",
+			name = settings?.title ?: strings[R.string.crackflix_request_search_source],
+			address = client.origin.value,
+			software = R.string.crackflix_request_search_source,
+			version = settings?.let { it.version ?: version },
+			answer = server.answerTime.value.takeIf { settings != null },
+			fallback = statusOf(state),
+			detail = strings[R.string.crackflix_requests_demo_detail].takeIf { server.isDemo },
+			enabled = state !is SeerrState.Checking,
+			check = if (state is SeerrState.OtherServer) null else ::check,
 		)
+		group(R.string.crackflix_settings_profile) { profile(state) }
 	}
 
-	private fun SettingsContent.Rows.connection(state: SeerrState) {
+	private fun SettingsContent.Rows.profile(state: SeerrState) {
 		if (state is SeerrState.NotLinked) {
 			action(
 				SettingsAction.ConnectRequests,
@@ -66,16 +58,6 @@ internal class RequestSettings(private val server: RequestServer) : SettingsPart
 				strings[R.string.crackflix_requests_connect_detail],
 				CrackflixIcons.Link,
 			)
-		}
-		if (state !is SeerrState.OtherServer) {
-			action(
-				"check-requests",
-				R.string.crackflix_settings_check,
-				icon = CrackflixIcons.Activity,
-				button = R.string.crackflix_settings_check_button,
-				buttonIcon = CrackflixIcons.RefreshCw,
-				enabled = state !is SeerrState.Checking,
-			) { check() }
 		}
 		if (state is SeerrState.Linked) {
 			action(
@@ -99,29 +81,19 @@ internal class RequestSettings(private val server: RequestServer) : SettingsPart
 
 	override suspend fun load(update: () -> Unit) {
 		val client = server.client ?: return
-		var asked: Long? = null
 		client.state.collect { state ->
 			update()
-			when (state) {
-				is SeerrState.NotChecked -> client.connect()
-				is SeerrState.Linked -> if (asked != state.generation) {
-					asked = state.generation
-					loadLimits(state)
-					update()
-				}
-
-				else -> Unit
+			if (state is SeerrState.NotChecked) client.connect()
+			else if (state.settingsOrNull != null && version == null) {
+				version = client.serverVersion()
+				update()
 			}
 		}
 	}
 
 	private suspend fun check() {
-		val state = server.client?.connect()
-		if (state is SeerrState.Linked) loadLimits(state)
-	}
-
-	private suspend fun loadLimits(state: SeerrState.Linked) {
-		server.client?.requests?.quotas()?.getOrNull()?.let { limits = Limits(state.generation, it) }
+		val client = server.client ?: return
+		if (client.connect().settingsOrNull != null) version = client.serverVersion()
 	}
 
 	private fun statusOf(state: SeerrState): Int = when (state) {
@@ -134,28 +106,6 @@ internal class RequestSettings(private val server: RequestServer) : SettingsPart
 			is AccessProblem.Unreachable -> R.string.crackflix_requests_status_unreachable
 			is AccessProblem.Down -> R.string.crackflix_settings_no_answer
 			AccessProblem.NotSeerr, AccessProblem.NotSetUp, AccessProblem.NotJellyfin -> R.string.crackflix_requests_status_unusable
-		}
-	}
-
-	private fun left(strings: Strings, quota: Quota): String {
-		val remaining = quota.remaining
-		val limit = quota.limit
-		val days = quota.days
-		return when {
-			remaining == null || limit == null -> strings[R.string.crackflix_requests_no_limit]
-			days == null -> strings[R.string.crackflix_requests_left, remaining, limit]
-			else -> strings[R.string.crackflix_requests_left_in_days, remaining, limit, days]
-		}
-	}
-
-	private fun approvalOf(permissions: Permissions): Int {
-		val movies = permissions.isAutoApproved(MediaType.MOVIE, is4k = false)
-		val series = permissions.isAutoApproved(MediaType.SERIES, is4k = false)
-		return when {
-			movies && series -> R.string.crackflix_requests_approval_automatic
-			movies -> R.string.crackflix_requests_approval_movies
-			series -> R.string.crackflix_requests_approval_series
-			else -> R.string.crackflix_requests_approval_manual
 		}
 	}
 }

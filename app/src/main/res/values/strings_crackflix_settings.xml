@@ -176,7 +176,6 @@
 	<string name="crackflix_settings_update_interrupted">The download stopped. Check the network and the free space of your TV and try again.</string>
 	<string name="crackflix_settings_update_damaged">The download arrived damaged and was thrown away. Try again.</string>
 	<string name="crackflix_settings_update_refused">This version can’t replace the installed one. Get the app from the place where you first found it.</string>
-	<string name="crackflix_update_ready">CRACKFLIX %1$s is ready. Install it under Settings › Update.</string>
 	<string name="crackflix_settings_components">Components</string>
 	<string name="crackflix_settings_component_server">Jellyfin server</string>
 	<string name="crackflix_settings_component_made_for">Made for Jellyfin</string>
@@ -185,7 +184,7 @@
 	<string name="crackflix_settings_app_version">Version</string>
 	<string name="crackflix_settings_app_build">Build</string>
 	<string name="crackflix_settings_app_id">Package</string>
-	<string name="crackflix_settings_app_servers">Oldest Jellyfin server</string>
+	<string name="crackflix_settings_app_servers">Minimum Jellyfin</string>
 	<string name="crackflix_settings_origin">Built on</string>
 	<string name="crackflix_settings_origin_project">Based on</string>
 	<string name="crackflix_settings_origin_licence">Licence</string>

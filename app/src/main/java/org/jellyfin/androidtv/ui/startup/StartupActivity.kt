@@ -1,9 +1,11 @@
 package org.jellyfin.androidtv.ui.startup
 
 import android.Manifest
+import android.annotation.SuppressLint
 import android.app.SearchManager
 import android.content.Intent
 import android.os.Bundle
+import android.view.KeyEvent
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.view.isVisible
@@ -16,8 +18,12 @@ import androidx.lifecycle.flowWithLifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.work.WorkManager
 import androidx.work.await
+import app.crackflix.tv.config.Deployment
+import app.crackflix.tv.intro.AppStart
+import app.crackflix.tv.intro.Intro
 import app.crackflix.tv.login.SignInFragment
 import app.crackflix.tv.login.SplashFragment
+import app.crackflix.tv.update.UpdateCheckWorker
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.filter
@@ -63,7 +69,10 @@ class StartupActivity : FragmentActivity() {
 	private val userRepository: UserRepository by inject()
 	private val navigationRepository: NavigationRepository by inject()
 	private val workManager: WorkManager by inject()
+	private val deployment: Deployment by inject()
 	private val socketListener: SocketHandler by inject()
+	private val appStart: AppStart by inject()
+	private val intro: Intro by inject()
 
 	private lateinit var binding: ActivityStartupBinding
 
@@ -86,6 +95,18 @@ class StartupActivity : FragmentActivity() {
 
 		super.onCreate(savedInstanceState)
 
+		UpdateCheckWorker.schedule(workManager, enabled = deployment.updateUrl != null)
+
+		// Crackflix: the intro plays in the main activity, unless somebody has to sign in first
+		if (savedInstanceState == null && appStart.begin(this)) {
+			lifecycleScope.launch { openNextActivity() }
+			return
+		}
+
+		appStart.open(this, ::showPages)
+	}
+
+	private fun showPages() {
 		binding = ActivityStartupBinding.inflate(layoutInflater)
 		binding.background.setContent { AppBackground() }
 		binding.screensaver.isVisible = false
@@ -131,6 +152,8 @@ class StartupActivity : FragmentActivity() {
 		}.launchIn(lifecycleScope)
 
 	private suspend fun openNextActivity() {
+		intro.awaitEnd()
+
 		val itemId = when {
 			intent.action == Intent.ACTION_VIEW && intent.data != null -> intent.data.toString()
 			else -> intent.getStringExtra(EXTRA_ITEM_ID)
@@ -142,15 +165,21 @@ class StartupActivity : FragmentActivity() {
 		// Update background worker
 		with(ProcessLifecycleOwner.get().lifecycleScope) {
 			launch {
-				// Cancel all current workers
-				workManager.cancelAllWork().await()
+				// Crackflix: the main activity can open before there is a session
+				sessionRepository.currentSession.first { it != null }
+
+				// Only the TV home screen rows belong to the previous profile.
+				workManager.cancelAllWorkByTag(LeanbackChannelWorker::class.java.name).await()
 
 				// Recreate periodic workers
 				LeanbackChannelWorker.enqueue(workManager)
 			}
 
 			// Update WebSockets
-			launch { socketListener.updateSession() }
+			launch {
+				sessionRepository.currentSession.first { it != null }
+				socketListener.updateSession()
+			}
 		}
 
 		// Create destination
@@ -201,6 +230,9 @@ class StartupActivity : FragmentActivity() {
 	private fun showServerSelection() = supportFragmentManager.commit {
 		replace<SignInFragment>(R.id.content_view)
 	}
+
+	@SuppressLint("RestrictedApi")
+	override fun dispatchKeyEvent(event: KeyEvent): Boolean = intro.onKeyEvent(event) || super.dispatchKeyEvent(event)
 
 	override fun onNewIntent(intent: Intent) {
 		super.onNewIntent(intent)

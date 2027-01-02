@@ -3,26 +3,29 @@ package org.jellyfin.androidtv.integration.dream.composable
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.sizeIn
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import app.crackflix.tv.screensaver.BounceMemory
+import app.crackflix.tv.screensaver.BouncingBox
+import app.crackflix.tv.screensaver.TitleLogoImage
 import org.jellyfin.androidtv.integration.dream.model.DreamContent
 import org.jellyfin.androidtv.ui.base.Text
 import org.jellyfin.androidtv.ui.composable.ZoomBox
-import org.jellyfin.androidtv.ui.composable.modifier.overscan
 
 @Composable
 fun DreamContentLibraryShowcase(
 	content: DreamContent.LibraryShowcase,
+	bounceMemory: BounceMemory,
+	obstacle: () -> Rect?,
 ) = Box(
 	modifier = Modifier.fillMaxSize(),
 ) {
@@ -45,31 +48,21 @@ fun DreamContentLibraryShowcase(
 	}
 
 	// Overlay
-	Row(
-		modifier = Modifier
-			.align(Alignment.BottomStart)
-			.overscan(),
-	) {
+	BouncingBox(bounceMemory, obstacle) {
 		if (content.logo != null) {
+			TitleLogoImage(content.logo, contentDescription = content.item.name)
+		} else {
 			BoxWithConstraints {
-				Image(
-					bitmap = content.logo.asImageBitmap(),
-					contentDescription = content.item.name,
-					modifier = Modifier
-						.sizeIn(
-							maxWidth = maxWidth * 0.35f,
-							maxHeight = 75.dp
-						)
+				Text(
+					text = content.item.name.orEmpty(),
+					style = TextStyle(
+						color = Color.White,
+						fontSize = 32.sp
+					),
+					// Leaves room to move
+					modifier = Modifier.widthIn(max = maxWidth * 0.5f),
 				)
 			}
-		} else {
-			Text(
-				text = content.item.name.orEmpty(),
-				style = TextStyle(
-					color = Color.White,
-					fontSize = 32.sp
-				),
-			)
 		}
 	}
 }

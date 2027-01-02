@@ -37,18 +37,17 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.unit.LayoutDirection
 import app.crackflix.tv.ui.R
 import app.crackflix.tv.ui.component.Text
 import app.crackflix.tv.ui.focus.FocusGlow
 import app.crackflix.tv.ui.focus.FocusGroup
 import app.crackflix.tv.ui.focus.FocusLayout
 import app.crackflix.tv.ui.focus.FocusScreen
-import app.crackflix.tv.ui.focus.LocalFocusHost
 import app.crackflix.tv.ui.focus.Move
 import app.crackflix.tv.ui.focus.focusGroup
 import app.crackflix.tv.ui.focus.focusItem
 import app.crackflix.tv.ui.focus.focusRing
+import app.crackflix.tv.ui.focus.logical
 import app.crackflix.tv.ui.focus.pressable
 import app.crackflix.tv.ui.focus.rememberFocusGroup
 import app.crackflix.tv.ui.focus.rememberFocusTransition
@@ -98,7 +97,6 @@ class SettingsActions(
 @Composable
 fun SettingsScreen(state: SettingsState, actions: SettingsActions, modifier: Modifier = Modifier) {
 	val focus = rememberScreenFocus(Sections)
-	val host = LocalFocusHost.current
 	var selectedId by rememberSaveable { mutableStateOf(state.initialSection) }
 	val section = state.sections.firstOrNull { it.id == selectedId } ?: state.sections.firstOrNull() ?: return
 	val onSection by rememberUpdatedState(actions.onSection)
@@ -116,7 +114,7 @@ fun SettingsScreen(state: SettingsState, actions: SettingsActions, modifier: Mod
 		LaunchedEffect(list.focusedKey) {
 			list.focusedKey?.let { selectedId = SettingsSectionId.valueOf(it) }
 		}
-		SectionList(state.sections, section.id, list, onEnter = { focus.focus(Pane) }, onRail = host.focusRail)
+		SectionList(state.sections, section.id, list, onEnter = { focus.focus(Pane) })
 		SectionHint(Modifier.padding(start = 164.px, top = 756.px).alpha(if (list.hasFocus) 1f else 0f))
 
 		// Each section starts at its first row and at the top.
@@ -134,20 +132,13 @@ private fun SectionList(
 	selected: SettingsSectionId,
 	group: FocusGroup,
 	onEnter: () -> Boolean,
-	onRail: () -> Boolean,
 ) {
-	val isRtl = LocalLayoutDirection.current == LayoutDirection.Rtl
+	val direction = LocalLayoutDirection.current
 	Column(
 		Modifier
 			.padding(start = 144.px, top = 150.px)
 			.width(330.px)
-			.focusGroup(group, FocusLayout.Column) { move ->
-				when (if (isRtl) move.mirrored() else move) {
-					Move.Right -> onEnter()
-					Move.Left -> onRail()
-					else -> false
-				}
-			},
+			.focusGroup(group, FocusLayout.Column) { move -> move.logical(direction) == Move.Right && onEnter() },
 		verticalArrangement = Arrangement.spacedBy(2.px),
 	) {
 		sections.forEach { section ->

@@ -68,18 +68,27 @@ class SearchScreenTest : ScreenTest() {
 		select()
 		assertEquals("acb", state.query)
 		capture("04-search-caret")
-		// BACK takes the character before the caret, then what is left, and only then leaves the keyboard.
-		back()
+		press(Key.Backspace)
 		assertEquals("ab", state.query)
-		back()
+		press(Key.Backspace)
 		assertEquals("b", state.query)
-		back()
+		press(Key.Backspace)
+		assertEquals("b", state.query)
+		press(Key.Delete)
 		assertEquals("", state.query)
 		assertFocused("content:C")
 		back()
 		assertFocused("rail:Search")
 		right()
 		assertFocused("content:C")
+	}
+
+	@Test
+	fun backLeavesTheKeyboardWithoutErasingTheSearch() {
+		show(SearchState(query = "salt"))
+		back()
+		assertFocused("rail:Search")
+		assertEquals("salt", state.query)
 	}
 
 	@Test
@@ -330,7 +339,8 @@ class SearchScreenTest : ScreenTest() {
 		back()
 		assertFocused("content:F")
 		back()
-		assertEquals("sal", state.query)
+		assertFocused("rail:Search")
+		assertEquals("sala", state.query)
 	}
 
 	@Test

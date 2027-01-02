@@ -212,7 +212,8 @@ fun source(
 	transcodingSubProtocol = MediaStreamProtocol.HTTP,
 	hasSegments = false,
 	mediaStreams = streams +
-		stream(MediaStreamType.VIDEO, "hevc").copy(width = width, height = height, bitDepth = 10, videoRangeType = range),
+		stream(MediaStreamType.VIDEO, "hevc")
+			.copy(width = width, height = height, realFrameRate = 23.976f, bitDepth = 10, videoRangeType = range),
 )
 
 fun stream(type: MediaStreamType, codec: String, language: String? = null, channels: Int? = null, index: Int = 0) = MediaStream(

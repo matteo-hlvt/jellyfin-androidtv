@@ -17,6 +17,10 @@ class UpdatePreferences(context: Context) : SharedPreferenceStore(
 		/** Code of the version nobody wants to hear about again. */
 		val skipped = intPreference("skipped", 0)
 
+		/** A reminder is deferred for this version only. */
+		val deferred = intPreference("deferred", 0)
+		val deferredAt = longPreference("deferredAt", 0L)
+
 		/** When the server last said which version is the newest, in milliseconds since 1970. */
 		val checked = longPreference("checked", 0L)
 	}

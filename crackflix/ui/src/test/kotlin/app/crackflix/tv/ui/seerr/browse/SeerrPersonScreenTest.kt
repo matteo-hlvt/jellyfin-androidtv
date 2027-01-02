@@ -31,15 +31,21 @@ class SeerrPersonScreenTest : ScreenTest() {
 	}
 
 	@Test
-	fun focusStaysOnThePageAndReachesTheToolbar() {
+	fun theRailReturnsToTheGridAndTheToolbar() {
 		show()
 		left()
+		assertFocused("rail:Seerr")
+		right()
 		assertFocused("content:salt-iron")
 		right(8)
 		assertFocused("content:northbound")
 		up()
 		assertFocused("toolbar:filter")
-		left(3)
+		left()
+		assertFocused("toolbar:sort")
+		left()
+		assertFocused("rail:Seerr")
+		right()
 		assertFocused("toolbar:sort")
 		up()
 		assertFocused("toolbar:sort")

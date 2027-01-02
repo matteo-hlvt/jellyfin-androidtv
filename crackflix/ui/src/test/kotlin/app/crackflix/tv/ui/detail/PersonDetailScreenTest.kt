@@ -24,6 +24,8 @@ class PersonDetailScreenTest : ScreenTest() {
 		assertFocused("actions:favorite")
 		up()
 		left()
+		assertFocused("rail:Shows")
+		right()
 		assertFocused("actions:favorite")
 		down()
 		assertFocused("row-movies:salt-iron")

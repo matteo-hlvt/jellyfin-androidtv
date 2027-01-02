@@ -1,12 +1,9 @@
 package app.crackflix.tv.settings
 
 import app.crackflix.tv.login.ServerCheck
-import app.crackflix.tv.login.withoutCredentials
 import app.crackflix.tv.profile.HomeScreenRows
 import app.crackflix.tv.requests.RequestServer
 import app.crackflix.tv.ui.icon.CrackflixIcons
-import app.crackflix.tv.ui.settings.FactsBlock
-import app.crackflix.tv.ui.settings.SettingsFact
 import app.crackflix.tv.ui.settings.SettingsSectionId
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
@@ -44,46 +41,22 @@ internal class AccountSettings(
 	private val homeScreen: HomeScreenRows,
 	private val scope: CoroutineScope,
 ) : SettingsPart {
-	private sealed interface Answer {
-		data object Waiting : Answer
-		data object Missing : Answer
-		data class After(val time: Duration) : Answer
-	}
-
-	private var answer: Answer = Answer.Waiting
+	private var answer: Duration? = null
+	private var checked = false
 
 	override val id = SettingsSectionId.Server
 
 	override fun SettingsContent.describe() {
 		val server = servers.currentServer.value
-		if (server != null) group(R.string.crackflix_settings_connection) {
-			add(
-				FactsBlock(
-					"server",
-					listOfNotNull(
-						SettingsFact(strings[R.string.crackflix_settings_server_name], server.name),
-						SettingsFact(strings[R.string.crackflix_settings_server_address], withoutCredentials(server.address)),
-						server.version?.let { SettingsFact(strings[R.string.crackflix_settings_server_version], it) },
-						when (val answer = answer) {
-							Answer.Waiting -> SettingsFact(strings[R.string.crackflix_settings_server_answer], strings[R.string.crackflix_settings_checking])
-							Answer.Missing -> SettingsFact(strings[R.string.crackflix_settings_server_answer], strings[R.string.crackflix_settings_no_answer])
-							is Answer.After -> SettingsFact(
-								strings[R.string.crackflix_settings_server_answer],
-								strings[R.string.crackflix_settings_milliseconds, answer.time.inWholeMilliseconds.coerceAtLeast(1)],
-								isGood = true,
-							)
-						},
-					),
-				),
-			)
-			action(
-				"check-server",
-				R.string.crackflix_settings_check,
-				icon = CrackflixIcons.Activity,
-				button = R.string.crackflix_settings_check_button,
-				buttonIcon = CrackflixIcons.RefreshCw,
-			) { measure(server.address) }
-		}
+		if (server != null) connection(
+			id = "server",
+			name = server.name,
+			address = server.address,
+			software = R.string.crackflix_settings_server_version,
+			version = server.version,
+			answer = answer,
+			fallback = if (checked) R.string.crackflix_settings_no_answer else R.string.crackflix_settings_checking,
+		) { measure(server.address) }
 
 		group(R.string.crackflix_settings_profile) {
 			action(
@@ -174,7 +147,8 @@ internal class AccountSettings(
 	}
 
 	private suspend fun measure(address: String) {
-		answer = check.ping(address)?.let(Answer::After) ?: Answer.Missing
+		answer = check.ping(address)
+		checked = true
 	}
 
 	/** Forgets the sign-in of the current profile, here and on the servers. It stays in the list, and needs a new approval to be used. */

@@ -17,6 +17,7 @@ import androidx.core.os.bundleOf
 import androidx.fragment.app.Fragment
 import androidx.fragment.compose.content
 import app.crackflix.tv.config.Deployment
+import app.crackflix.tv.intro.Intro
 import app.crackflix.tv.ui.icon.MoonLogo
 import app.crackflix.tv.ui.icon.Wordmark
 import app.crackflix.tv.ui.image.LocalArtworkLoader
@@ -39,12 +40,13 @@ class SignInFragment : Fragment() {
 	}
 	private val login by viewModel<UserLoginViewModel>()
 	private val deployment by inject<Deployment>()
+	private val intro by inject<Intro>()
 	private val images by inject<ImageLoader>()
 
 	override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?) = content {
 		CrackflixTheme {
 			CompositionLocalProvider(LocalArtworkLoader provides images) {
-				CrackflixWindow { SignInRoute(viewModel, login, deployment) }
+				CrackflixWindow { SignInRoute(viewModel, login, deployment, intro) }
 			}
 		}
 	}
@@ -59,10 +61,12 @@ class SignInFragment : Fragment() {
 
 /** Shown while the app restores the last session. */
 class SplashFragment : Fragment() {
-	override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?) = content {
-		CrackflixTheme { CrackflixWindow { Splash() } }
-	}
+	override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?) = content { SplashPage() }
 }
+
+/** The start screen. */
+@Composable
+fun SplashPage() = CrackflixTheme { CrackflixWindow { Splash() } }
 
 @Composable
 private fun Splash() {

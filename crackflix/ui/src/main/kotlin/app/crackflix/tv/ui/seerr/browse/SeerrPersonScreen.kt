@@ -41,7 +41,6 @@ import app.crackflix.tv.ui.component.focusKeys
 import app.crackflix.tv.ui.component.rememberHeaderState
 import app.crackflix.tv.ui.detail.PersonFact
 import app.crackflix.tv.ui.focus.FocusScreen
-import app.crackflix.tv.ui.focus.LocalFocusHost
 import app.crackflix.tv.ui.focus.Move
 import app.crackflix.tv.ui.focus.rememberFocusGroup
 import app.crackflix.tv.ui.focus.rememberScreenFocus
@@ -72,7 +71,6 @@ data class SeerrPersonState(
 @Composable
 fun SeerrPersonScreen(state: SeerrPersonState, actions: BrowseActions, modifier: Modifier = Modifier) {
 	val focus = rememberScreenFocus("content")
-	val host = LocalFocusHost.current
 	val header = rememberHeaderState()
 	val scope = BrowseScope(focus, header)
 	val content = state.credits.content
@@ -87,14 +85,7 @@ fun SeerrPersonScreen(state: SeerrPersonState, actions: BrowseActions, modifier:
 	FocusScreen(
 		focus = focus,
 		modifier = modifier,
-		// Reached only while there is no title to focus.
-		onMove = { move ->
-			when (move) {
-				Move.Up, Move.Down -> !focus.hasActiveItem && focus.focus("toolbar")
-				Move.Left -> !focus.hasActiveItem && host.focusRail()
-				Move.Right -> false
-			}
-		},
+		onMove = { move -> (move == Move.Up || move == Move.Down) && !focus.hasActiveItem && focus.focus("toolbar") },
 	) {
 		AmbientLight(PersonAmbient, art = entry?.card?.art)
 		if (notice == null) {

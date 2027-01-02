@@ -30,8 +30,6 @@ import app.crackflix.tv.ui.component.RailWidth
 import app.crackflix.tv.ui.component.SecondaryButton
 import app.crackflix.tv.ui.component.Text
 import app.crackflix.tv.ui.focus.FocusLayout
-import app.crackflix.tv.ui.focus.LocalFocusHost
-import app.crackflix.tv.ui.focus.Move
 import app.crackflix.tv.ui.focus.focusGroup
 import app.crackflix.tv.ui.focus.rememberFocusGroup
 import app.crackflix.tv.ui.icon.CrackflixIcon
@@ -58,10 +56,9 @@ internal class AccessButton(val id: String, @param:StringRes val label: Int, val
 @Composable
 internal fun AccessButtons(buttons: List<AccessButton>, modifier: Modifier = Modifier) {
 	if (buttons.isEmpty()) return
-	val host = LocalFocusHost.current
 	val group = rememberFocusGroup("content", buttons.map { it.id }, initialKey = buttons.first().id)
 	Row(
-		modifier.focusGroup(group, FocusLayout.Row) { move -> move == Move.Left && host.focusRail() },
+		modifier.focusGroup(group, FocusLayout.Row),
 		horizontalArrangement = Arrangement.spacedBy(14.px),
 		verticalAlignment = Alignment.CenterVertically,
 	) {

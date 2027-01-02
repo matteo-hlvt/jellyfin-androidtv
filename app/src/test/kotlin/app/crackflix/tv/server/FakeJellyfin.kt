@@ -96,6 +96,8 @@ class FakeJellyfin : AutoCloseable {
 	var resume: List<UUID> = emptyList()
 	var nextUp: List<UUID> = emptyList()
 
+	/** Videos to play before every movie. */
+	var trailers: List<UUID> = emptyList()
 
 	/** Programs on television now. */
 	var onNow: List<BaseItemDto> = emptyList()
@@ -252,6 +254,7 @@ class FakeJellyfin : AutoCloseable {
 			path[0] == "Items" && path[2] == "PlaybackInfo" -> playbackInfo(UUID.fromString(path[1]), json.decodeFromString(request.body!!.utf8()))
 			path[0] == "Playlists" -> playlists(request, path)
 			path[0] == "Items" && path[2] == "Similar" -> result(library.movies.drop(3).take(12), user, url)
+			path[0] == "Items" && path[2] == "Intros" -> of(trailers)
 			path[0] == "Items" && path[2] == "LocalTrailers" -> ok(emptyList<BaseItemDto>())
 			path[0] == "Items" && path[2] == "SpecialFeatures" -> ok(library.extras[UUID.fromString(path[1])].orEmpty())
 			path[0] == "Items" -> result(emptyList(), user, url)

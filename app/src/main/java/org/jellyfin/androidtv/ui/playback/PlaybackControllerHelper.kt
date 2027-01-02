@@ -5,6 +5,7 @@ import androidx.lifecycle.lifecycleScope
 import androidx.media3.common.C
 import androidx.media3.common.TrackSelectionOverride
 import androidx.media3.common.util.UnstableApi
+import app.crackflix.tv.intro.Intro
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.launch
@@ -172,11 +173,24 @@ fun PlaybackController.setSubtitleIndex(index: Int, force: Boolean = false) {
 	}
 }
 
+/** Runs [callback] when the screen is black after the intro of Crackflix, or right away if there is none. */
+fun PlaybackController.afterIntro(callback: () -> Unit) {
+	val intro by fragment.inject<Intro>()
+	if (!intro.isCovering) return callback()
+	val request = streamRequest
+
+	fragment?.viewLifecycleOwnerLiveData?.value?.lifecycleScope?.launch {
+		intro.awaitDark()
+		if (hasFragment() && request == streamRequest) callback()
+	}
+}
+
 fun PlaybackController.applyMediaSegments(
 	item: BaseItemDto,
 	callback: () -> Unit,
 ) {
 	val mediaSegmentRepository by fragment.inject<MediaSegmentRepository>()
+	val intro by fragment.inject<Intro>()
 	val request = streamRequest
 
 	fragment?.viewLifecycleOwnerLiveData?.value?.lifecycleScope?.launch {
@@ -184,6 +198,9 @@ fun PlaybackController.applyMediaSegments(
 		val mediaSegments = runCatching {
 			mediaSegmentRepository.getSegmentsForItem(item)
 		}.getOrNull().orEmpty()
+
+		// Crackflix: playback starts after the intro
+		intro.awaitEnd()
 
 		ensureActive()
 		// Playback may have ended or moved on while the media segments were loading

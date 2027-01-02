@@ -3,7 +3,6 @@ package app.crackflix.tv.di
 import androidx.lifecycle.ProcessLifecycleOwner
 import androidx.lifecycle.lifecycleScope
 import app.crackflix.tv.profile.ProfileRepository
-import app.crackflix.tv.settings.AboutSettings
 import app.crackflix.tv.settings.AccountSettings
 import app.crackflix.tv.settings.AdvancedSettings
 import app.crackflix.tv.settings.AppearanceSettings
@@ -40,7 +39,6 @@ val settingsModule = module {
 				account,
 				AdvancedSettings(get(), get(), get(), get()),
 				UpdateSettings(get(), get(), get(), get()),
-				AboutSettings(get()),
 			),
 			server = get(),
 			account = account,

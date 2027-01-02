@@ -26,7 +26,7 @@ import java.util.concurrent.CountDownLatch
 class SignInFlowTest : AppTest() {
 	@Test
 	fun aNewTvSignsInAsWhoeverApprovesItsCode() {
-		deployment = Deployment(serverUrl = jellyfin.url, signInUrl = "https://sign-in.example.org/tv", byline = "EXAMPLE.ORG")
+		deployment = Deployment(serverUrl = jellyfin.url, signInUrl = "https://sign-in.example.org/tv", byline = "by example.org")
 		launch<StartupActivity>()
 		waitForText("Fixture")
 		waitFor("a code") { jellyfin.quickConnect.isNotEmpty() }

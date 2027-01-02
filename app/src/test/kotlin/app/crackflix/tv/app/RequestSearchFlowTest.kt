@@ -124,8 +124,11 @@ class RequestSearchFlowTest : AppTest() {
 		waitForFocus("top-result:details")
 		capture("app-seerr-search-requested")
 
-		// BACK goes through the keys and the text to the page this one was opened from.
-		press(KEYCODE_BACK, KEYCODE_BACK, KEYCODE_BACK)
+		// BACK returns to the keyboard with the query intact, then to the page that opened it.
+		press(KEYCODE_BACK)
+		assertTrue("$focused", focused?.startsWith("content:") == true)
+		waitForText("Search again for n")
+		press(KEYCODE_BACK)
 		waitForRoute(Route.Home)
 	}
 

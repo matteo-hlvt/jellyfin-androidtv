@@ -5,7 +5,7 @@ import java.time.Duration
 
 /** Sample data for the sign-in screens. */
 object LoginFixtures {
-	val frame = LoginFrame(footer = listOf("Crackflix", "3.1.0"), byline = "by example.com")
+	val frame = LoginFrame(footer = listOf("Crackflix", "3.1.0"), byline = Byline("by example.com"))
 	val server = ServerBadge("CRACKFLIX", "tv.example.com", ServerStatus.Online(2))
 	const val QrUrl = "https://id.example.com/tv?from=living-room"
 

@@ -50,7 +50,7 @@ data class Deployment(
 			updateUrl = updateUrl.takeIf { isUrl(it, "https") },
 			seerrUrl = seerrUrl.takeIf { isUrl(it, "https") },
 			seerrServerId = seerrServerId.lowercase(Locale.ROOT).toUUIDOrNull(),
-			byline = byline.ifBlank { null },
+			byline = byline.trim().ifEmpty { null },
 		)
 
 		private fun isUrl(value: String, vararg schemes: String): Boolean =

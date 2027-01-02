@@ -9,7 +9,13 @@ import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Rect
+import app.crackflix.tv.screensaver.BounceMemory
 import org.jellyfin.androidtv.integration.dream.model.DreamContent
 
 @Composable
@@ -20,6 +26,10 @@ fun DreamView(
 	modifier = Modifier
 		.fillMaxSize()
 ) {
+	// The logo of a title bounces off the clock, and the next title goes on from there
+	var clock by remember { mutableStateOf<Rect?>(null) }
+	val bounceMemory = remember { BounceMemory() }
+
 	AnimatedContent(
 		targetState = content,
 		transitionSpec = {
@@ -29,7 +39,7 @@ fun DreamView(
 	) { content ->
 		when (content) {
 			DreamContent.Logo -> DreamContentLogo()
-			is DreamContent.LibraryShowcase -> DreamContentLibraryShowcase(content)
+			is DreamContent.LibraryShowcase -> DreamContentLibraryShowcase(content, bounceMemory, obstacle = { clock })
 			is DreamContent.NowPlaying -> DreamContentNowPlaying(content)
 		}
 	}
@@ -37,5 +47,6 @@ fun DreamView(
 	// Header overlay
 	DreamHeader(
 		showClock = showClock,
+		onClockMoved = { clock = it },
 	)
 }

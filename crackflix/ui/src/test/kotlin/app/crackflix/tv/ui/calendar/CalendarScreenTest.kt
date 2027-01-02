@@ -82,9 +82,13 @@ class CalendarScreenTest : ScreenTest() {
 	fun weekMovesBetweenDaysAtTheSamePosition() {
 		show(CalendarFixtures.week)
 		left()
+		assertFocused("rail:Calendar")
+		right()
 		assertFocused("content:tonight")
 		down()
 		left()
+		assertFocused("rail:Calendar")
+		right()
 		assertFocused("days:nightjar-10")
 		down()
 		right()
@@ -131,6 +135,8 @@ class CalendarScreenTest : ScreenTest() {
 		show(CalendarFixtures.week.copy(today = today.plusDays(3), tonight = null))
 		assertFocused("days:harbourlight-13")
 		left()
+		assertFocused("rail:Calendar")
+		right()
 		assertFocused("days:harbourlight-13")
 		capture("32-calendar-week-past-days")
 	}
@@ -188,6 +194,8 @@ class CalendarScreenTest : ScreenTest() {
 	fun monthMovesThroughChipsAndSkipsEmptyDays() {
 		show(CalendarFixtures.month)
 		left()
+		assertFocused("rail:Calendar")
+		right()
 		assertFocused("content:nightjar-10")
 		down()
 		assertFocused("content:copper-sky-10")
@@ -206,7 +214,7 @@ class CalendarScreenTest : ScreenTest() {
 		assertFocused("toolbar:previous")
 		down()
 		assertFocused("content:glasshouse-31-7")
-		left(5)
+		left(4)
 		assertFocused("content:harrow-sons-27-7")
 		// The third is empty, so the week below it follows.
 		down()

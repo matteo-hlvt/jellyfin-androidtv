@@ -20,12 +20,14 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.platform.LocalLayoutDirection
 import app.crackflix.tv.ui.component.Clock
 import app.crackflix.tv.ui.component.RailWidth
 import app.crackflix.tv.ui.focus.FocusLayer
 import app.crackflix.tv.ui.focus.FocusScreen
 import app.crackflix.tv.ui.focus.LocalFocusHost
 import app.crackflix.tv.ui.focus.Move
+import app.crackflix.tv.ui.focus.logical
 import app.crackflix.tv.ui.focus.rememberFocusGroup
 import app.crackflix.tv.ui.focus.rememberScreenFocus
 import app.crackflix.tv.ui.theme.CrackflixMotion
@@ -56,7 +58,7 @@ fun HideClock(hidden: Boolean) {
  *
  * @param isRoot whether the page was opened from the rail. On such pages BACK moves focus to the rail, from there to Home, and on
  * Home it is left to the system.
- * @param onSelect opens a rail destination. Selecting the current one just moves focus back to the page.
+ * @param onSelect opens the page as focus moves along the rail. The profile picker requires an explicit press.
  */
 @Composable
 fun CrackflixShell(
@@ -69,11 +71,12 @@ fun CrackflixShell(
 ) {
 	CrackflixWindow(modifier) {
 		val host = LocalFocusHost.current
+		val direction = LocalLayoutDirection.current
 		val shell = remember { ShellState() }
 		val railFocus = rememberScreenFocus("rail")
 		SideEffect { host.focusRail = railFocus::restore }
 
-		// Lower priority than anything a page registers, such as closing a panel or clearing a search.
+		// Lower priority than anything a page registers, such as closing a panel.
 		BackHandler(enabled = isRoot && !railFocus.isOwner) { host.focusRail() }
 		BackHandler(enabled = isRoot && railFocus.isOwner && selected != RailDestination.Home) { onSelect(RailDestination.Home) }
 		LaunchedEffect(selected) { if (railFocus.isOwner) railFocus.restore() }
@@ -84,6 +87,11 @@ fun CrackflixShell(
 
 		FocusScreen(railFocus, Modifier.width(RailWidth.px), FocusLayer.Rail) {
 			val rail = rememberFocusGroup("rail", RailKeys, homeKey = selected?.name ?: RailDestination.Home.name)
+			LaunchedEffect(rail.focusedKey) {
+				val destination = rail.focusedKey?.let(RailDestination::valueOf) ?: return@LaunchedEffect
+				// Keep ownership while changing the page. Merely passing the avatar must never sign out.
+				if (railFocus.isOwner && destination != RailDestination.Profile && destination != selected) onSelect(destination)
+			}
 			Rail(
 				selected = selected,
 				profile = profile,
@@ -96,7 +104,14 @@ fun CrackflixShell(
 						onSelect(destination)
 					}
 				},
-				onExit = { move -> move == Move.Right && host.focusPage() },
+				onExit = { move ->
+					when (move.logical(direction)) {
+						Move.Right -> host.focusPage()
+						Move.Up -> rail.focus(RailKeys.last())
+						Move.Down -> rail.focus(RailKeys.first())
+						Move.Left -> false
+					}
+				},
 			)
 		}
 

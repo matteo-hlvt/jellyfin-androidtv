@@ -44,10 +44,12 @@ class HomeScreenTest : ScreenTest() {
 	}
 
 	@Test
-	fun movesEndAtTheEdges() {
+	fun leftAtTheStartOfARowOpensTheRail() {
 		show()
 		up()
 		left()
+		assertFocused("rail:Home")
+		right()
 		assertFocused("row-resume:nightjar")
 		right(9)
 		assertFocused("row-resume:vesper-station")
@@ -87,7 +89,7 @@ class HomeScreenTest : ScreenTest() {
 		assertFocused("row-resume:field-notes")
 		assertEquals(front, positionOf("row-resume:field-notes"))
 		left()
-		assertFocused("row-resume:field-notes")
+		assertFocused("rail:Home")
 	}
 
 	@Test

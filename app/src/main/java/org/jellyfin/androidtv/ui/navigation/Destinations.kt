@@ -132,8 +132,9 @@ object Destinations {
 		putBoolean(PhotoPlayerFragment.ARGUMENT_AUTO_PLAY, autoPlay)
 	}
 
-	fun videoPlayer(position: Int?) = fragmentDestination<PlayerFragment> {
+	fun videoPlayer(position: Int?, hasIntro: Boolean = true) = fragmentDestination<PlayerFragment> {
 		putInt("Position", position ?: 0)
+		putBoolean(PlayerFragment.ArgumentIntro, hasIntro)
 	}
 
 	fun videoPlayerNew(position: Int?) = fragmentDestination<VideoPlayerFragment> {

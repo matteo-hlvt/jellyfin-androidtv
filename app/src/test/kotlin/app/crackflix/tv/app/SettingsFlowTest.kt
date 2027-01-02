@@ -54,9 +54,14 @@ class SettingsFlowTest : AppTest() {
 		capture("app-settings-advanced")
 		press(KEYCODE_DPAD_DOWN)
 		waitForText("PLAYER CORE")
-		capture("app-settings-update")
-		press(KEYCODE_DPAD_DOWN)
+		waitForText("Updates & About")
 		waitForText("Open-source licences")
+		assertEquals("sections:Update", focused)
+		press(KEYCODE_DPAD_DOWN)
+		assertEquals("sections:Update", focused)
+		capture("app-settings-update")
+		press(KEYCODE_DPAD_RIGHT)
+		waitForFocus("pane:licences")
 		capture("app-settings-about")
 	}
 

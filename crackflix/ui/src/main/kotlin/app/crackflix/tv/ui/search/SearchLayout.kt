@@ -20,14 +20,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.unit.LayoutDirection
 import app.crackflix.tv.ui.R
 import app.crackflix.tv.ui.component.NoticePanel
 import app.crackflix.tv.ui.component.Text
 import app.crackflix.tv.ui.focus.FocusGroup
-import app.crackflix.tv.ui.focus.LocalFocusHost
 import app.crackflix.tv.ui.focus.Move
 import app.crackflix.tv.ui.focus.ScreenFocus
+import app.crackflix.tv.ui.focus.logical
 import app.crackflix.tv.ui.focus.rememberFocusGroup
 import app.crackflix.tv.ui.icon.CrackflixIcons
 import app.crackflix.tv.ui.icon.Icon
@@ -75,25 +74,16 @@ internal fun BoxScope.SearchLayout(
 	resultsScroll: LazyListState = rememberLazyListState(),
 	onLeaveUp: () -> Boolean = { false },
 ) {
-	val host = LocalFocusHost.current
-	val isRtl = LocalLayoutDirection.current == LayoutDirection.Rtl
-	fun leaveSideways(move: Move): Boolean = when (move) {
-		if (isRtl) Move.Right else Move.Left -> host.focusRail()
-		if (isRtl) Move.Left else Move.Right -> focus.focus(ResultsRegion)
-		else -> false
-	}
+	val direction = LocalLayoutDirection.current
+	fun leaveSideways(move: Move): Boolean = move.logical(direction) == Move.Right && focus.focus(ResultsRegion)
 	fun leaveUpFromRecent() = focus.focus(VoiceRegion) || onLeaveUp()
 
 	BackHandler(enabled = focus.isActive(ResultsRegion) && focus.isOwner) { focus.focus(KeysRegion) }
-	BackHandler(enabled = keys.hasFocus && editor.text.isNotEmpty()) {
-		// With the caret at the very start there is nothing before it. Deleting forward keeps BACK from getting stuck there.
-		if (editor.caret > 0) editor.delete() else editor.deleteForward()
-	}
 	BackHandler(enabled = state.voice == VoiceSearch.Listening && focus.isOwner, onBack = actions.onVoice)
 
 	Results(state, actions, look, editor, resultsScroll, isTyping = remember(keys) { { keys.hasFocus } }) { move ->
-		when (move) {
-			if (isRtl) Move.Right else Move.Left -> focus.focus(KeysRegion)
+		when (move.logical(direction)) {
+			Move.Left -> focus.focus(KeysRegion)
 			Move.Up -> onLeaveUp()
 			else -> false
 		}
@@ -115,19 +105,19 @@ internal fun BoxScope.SearchLayout(
 			val recent = remember(state.recent) { state.recent.distinct() }
 			RecentHeading(Modifier.padding(top = 118.px))
 			ClearRecentButton(actions.onClearRecent, Modifier.align(Alignment.TopEnd).padding(top = 118.px)) { move ->
-				when (move) {
+				when (move.logical(direction)) {
 					Move.Up -> leaveUpFromRecent()
 					Move.Down -> focus.focus(KeysRegion)
-					if (isRtl) Move.Right else Move.Left -> focus.focus(RecentRegion)
-					else -> leaveSideways(move)
+					Move.Left -> focus.focus(RecentRegion)
+					Move.Right -> focus.focus(ResultsRegion)
 				}
 			}
 			RecentChips(recent, rememberFocusGroup(RecentRegion, recent), Modifier.padding(top = 139.px), editor::replace) { move ->
-				when (move) {
+				when (move.logical(direction)) {
 					Move.Up -> leaveUpFromRecent()
 					Move.Down -> focus.focus(KeysRegion)
-					if (isRtl) Move.Left else Move.Right -> focus.focus(ClearRecentRegion)
-					else -> leaveSideways(move)
+					Move.Right -> focus.focus(ClearRecentRegion)
+					Move.Left -> false
 				}
 			}
 		}

@@ -47,7 +47,7 @@ import java.util.Locale
 
 /** Everything Crackflix adds to the original client. */
 val crackflixModule = module {
-	includes(itemModule, playerModule, searchModule, settingsModule, updateModule)
+	includes(introModule, itemModule, playerModule, searchModule, settingsModule, updateModule)
 	includes(requestsModule, requestSectionModule, requestTitleModule, requestSearchModule, calendarModule)
 
 	single { Deployment.fromBuild() }
