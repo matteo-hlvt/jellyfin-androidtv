@@ -1,11 +1,23 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   <defs>
-    <linearGradient id="moon" gradientUnits="userSpaceOnUse" x1="13" y1="12" x2="53" y2="52">
+    <linearGradient id="moon">
       <stop offset="0" stop-color="#5cc8f2"/>
       <stop offset="0.52" stop-color="#8e7bf0"/>
       <stop offset="1" stop-color="#e86bc8"/>
     </linearGradient>
+    <linearGradient id="disc" href="#moon" gradientUnits="userSpaceOnUse" x1="8.8" y1="15.2" x2="47.2" y2="53.6"/>
+    <radialGradient id="light" gradientUnits="userSpaceOnUse" cx="5" cy="0" r="51">
+      <stop offset="0" stop-color="#5cc8f2" stop-opacity=".24"/>
+      <stop offset="1" stop-color="#5cc8f2" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter>
+    <clipPath id="tile"><rect width="64" height="64" rx="14"/></clipPath>
   </defs>
-  <rect width="64" height="64" rx="14" fill="#0a0e18"/>
-  <path fill="url(#moon)" d="M31.53 12.05A20 20 0 1 0 51.15 40.39A17.5 17.5 0 0 1 31.53 12.05Z"/>
+  <g clip-path="url(#tile)">
+    <rect width="64" height="64" fill="#0d1320"/>
+    <rect width="64" height="64" fill="url(#light)"/>
+    <circle cx="28" cy="35.5" r="19.4" fill="#5cc8f2" fill-opacity=".6" filter="url(#glow)"/>
+    <circle cx="28" cy="34.4" r="19.2" fill="url(#disc)"/>
+    <circle cx="38.4" cy="27.2" r="16.8" fill="#0b0f19"/>
+  </g>
 </svg>

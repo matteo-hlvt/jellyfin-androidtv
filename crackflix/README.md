@@ -33,10 +33,10 @@ addresses and credentials outside the repository.
 
 | Variant | Launcher label | Application ID |
 | --- | --- | --- |
-| Release | Crackflix TV | `app.crackflix.tv` |
-| Debug | Crackflix TV Debug | `app.crackflix.tv.debug` |
+| Release | CRACKFLIX | `app.crackflix.tv` |
+| Debug | CRACKFLIX | `app.crackflix.tv.debug` |
 
-Both variants can coexist with the official client. Android class names
+Both variants have the same name and can coexist with the official client. Android class names
 keep the upstream namespace. Check the merged manifests and search
 resources with `./gradlew :app:processDebugResources :app:processReleaseResources`.
 The search provider and suggestion authority must both use the variant's
@@ -55,7 +55,7 @@ or set environment variables (`CRACKFLIX_SERVER_URL` for the first one).
 | `crackflix.update.url` | HTTPS address of the newest APK. The app expects its description at the same address with `.json` behind it | Updates are installed by hand |
 | `crackflix.seerr.url` | HTTPS address of Seerr, without a path | No requests |
 | `crackflix.seerr.server.id` | Id of the Jellyfin server Seerr is connected to: `Id` in the answer of `/System/Info/Public` | No requests |
-| `crackflix.byline` | Short line under the logo on the sign-in screens | Nothing |
+| `crackflix.byline` | Short line under the logo on the sign-in screens and on the launcher banner | Nothing |
 | `crackflix.seerr.demo` | `true` replaces Seerr by invented titles. Debug builds only; nothing is requested anywhere | Real server |
 
 To look at the request pages without a server:
@@ -115,7 +115,11 @@ them first when a merge conflicts:
 Also changed:
 
 - Build: `app/build.gradle.kts`, `gradle/libs.versions.toml` and `settings.gradle.kts`.
-- Resources in `app/src/main/res`: the launcher artwork and the logo, the app's names in
+- The launcher banner and the icon for Android 7 and older. `buildSrc/src/main/kotlin/LauncherArtworkTask.kt`
+  draws them during the build, because the banner carries the byline. To look at them, run
+  `./gradlew :app:launcherArtwork` and open `app/build/generated/res/launcherArtwork`. An `app_banner.png`
+  or `app_icon.png` that upstream changes stays deleted when you merge.
+- Resources in `app/src/main/res`: the icon and the logo, the app's names in
   `values/strings.xml`, the colour of the start screen in `values/theme_jellyfin.xml`, and
   the names of the preference files in `xml/backup_content.xml` and `xml/backup_rules.xml`.
 - The main `README.md` and `assets/icon.svg`.
