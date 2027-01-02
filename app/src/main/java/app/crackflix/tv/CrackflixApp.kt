@@ -3,9 +3,11 @@ package app.crackflix.tv
 import androidx.activity.compose.BackHandler
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.crackflix.tv.browse.CategoryRoute
 import app.crackflix.tv.browse.FavoritesRoute
@@ -17,6 +19,7 @@ import app.crackflix.tv.navigation.CrackflixNavigator
 import app.crackflix.tv.navigation.LibraryKind
 import app.crackflix.tv.navigation.NavigationStack
 import app.crackflix.tv.navigation.Route
+import app.crackflix.tv.profile.ProfileRefresh
 import app.crackflix.tv.profile.ProfileRepository
 import app.crackflix.tv.requests.search.SeerrSearchRoute
 import app.crackflix.tv.requests.section.SeerrPersonRoute
@@ -39,6 +42,9 @@ fun CrackflixApp(navigator: CrackflixNavigator) {
 	val images = koinInject<ImageLoader>()
 	val appearance by profiles.appearance.collectAsStateWithLifecycle()
 	val badge by profiles.badge.collectAsStateWithLifecycle()
+	val refresh = koinInject<ProfileRefresh>()
+	val lifecycle = LocalLifecycleOwner.current.lifecycle
+	LaunchedEffect(refresh, lifecycle) { refresh.whileVisible(lifecycle) }
 
 	CrackflixTheme(appearance) {
 		CompositionLocalProvider(LocalArtworkLoader provides images) {

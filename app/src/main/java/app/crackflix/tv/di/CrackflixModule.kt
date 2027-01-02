@@ -28,6 +28,7 @@ import app.crackflix.tv.login.ServerCheck
 import app.crackflix.tv.login.SignInViewModel
 import app.crackflix.tv.playback.PlaybackStarter
 import app.crackflix.tv.profile.HomeScreenRows
+import app.crackflix.tv.profile.ProfileRefresh
 import app.crackflix.tv.profile.ProfileRepository
 import app.crackflix.tv.requests.RequestServer
 import app.crackflix.tv.text.AndroidStrings
@@ -69,6 +70,7 @@ val crackflixModule = module {
 	single { ItemChanges(get(), get()) }
 	single { PlaybackStarter(get(), get(), get(), get(), get()) }
 	single { ProfileRepository(androidContext(), get(), get(), ProcessLifecycleOwner.get().lifecycleScope) }
+	single { ProfileRefresh(get(), get(), get(), get()) }
 
 	single<HomeEnvironment> {
 		val settings = get<UserSettingPreferences>()
