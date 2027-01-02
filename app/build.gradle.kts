@@ -126,6 +126,17 @@ androidComponents.onVariants { variant ->
 	stringResource("app_search_suggest_intent_data") { "content://$it.content/intent" }
 }
 
+// Crackflix: the banner carries the byline of the installation, so the build draws it
+val launcherArtwork = tasks.register<LauncherArtworkTask>("launcherArtwork") {
+	byline = getProperty("crackflix.byline").orEmpty()
+	wordmark = file("$rootDir/crackflix/ui/src/main/res/drawable-nodpi/crackflix_wordmark.png")
+	bylineFont = file("$rootDir/crackflix/ui/src/main/res/font/jetbrains_mono_regular.ttf")
+	nameFont = file("$rootDir/crackflix/ui/src/main/res/font/jetbrains_mono_bold.ttf")
+}
+androidComponents.onVariants { variant ->
+	variant.sources.res?.addGeneratedSourceDirectory(launcherArtwork, LauncherArtworkTask::outputDirectory)
+}
+
 base.archivesName.set("crackflix-tv-v${project.getVersionName()}")
 
 tasks.register("versionTxt") {
