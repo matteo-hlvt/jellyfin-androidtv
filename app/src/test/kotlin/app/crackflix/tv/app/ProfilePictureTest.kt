@@ -1,6 +1,7 @@
 package app.crackflix.tv.app
 
 import app.crackflix.tv.profile.ProfileRepository
+import coil3.ImageLoader
 import org.jellyfin.androidtv.auth.repository.SessionRepository
 import org.jellyfin.androidtv.auth.repository.UserRepository
 import org.jellyfin.androidtv.auth.store.AuthenticationStore
@@ -50,6 +51,12 @@ class ProfilePictureTest : AppTest() {
 		leaveAndReturn()
 		waitFor("the TV to remember it") { remembered == "first" }
 
+		waitFor("the download for the rail") { jellyfin.pictureRequests.any { "first" in it } }
+		// Otherwise it has the picture already.
+		koin<ImageLoader>().run {
+			memoryCache?.clear()
+			diskCache?.clear()
+		}
 		jellyfin.pictureRequests.clear()
 		koin<SessionRepository>().destroyCurrentSession()
 		launch<StartupActivity>()
