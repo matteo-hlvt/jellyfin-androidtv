@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+	<!-- The page of a title on the request server, and the rows about such titles on the pages of the library -->
+
+	<string name="crackflix_request_title_discover">Discover</string>
+	<string name="crackflix_request_title_movies">Movies</string>
+	<string name="crackflix_request_title_shows">TV shows</string>
+	<string name="crackflix_request_title_from_tmdb">From TMDB</string>
+	<string name="crackflix_request_title_recommendations">Recommendations</string>
+	<string name="crackflix_request_title_more_seasons">Request more seasons</string>
+
+	<!-- Whether a movie is out, in TMDB’s words -->
+	<string name="crackflix_request_title_rumored">Rumored</string>
+	<string name="crackflix_request_title_planned">Planned</string>
+	<string name="crackflix_request_title_in_production">In production</string>
+	<string name="crackflix_request_title_post_production">Post-production</string>
+	<string name="crackflix_request_title_released">Released</string>
+	<string name="crackflix_request_title_canceled">Canceled</string>
+	<string name="crackflix_request_title_returning">Returning series</string>
+	<string name="crackflix_request_title_ended">Ended</string>
+	<string name="crackflix_request_title_pilot">Pilot</string>
+
+	<!-- The request menu -->
+	<string name="crackflix_request_title_season">Season %1$d</string>
+	<string name="crackflix_request_title_specials">Specials</string>
+	<string name="crackflix_request_title_account">%1$s · %2$s on Seerr</string>
+	<string name="crackflix_request_title_free_terabytes">%1$s TB free</string>
+	<string name="crackflix_request_title_free">%1$s free</string>
+	<string name="crackflix_request_title_movies_left">%1$d of %2$d movies left</string>
+	<string name="crackflix_request_title_movies_left_today">%1$d of %2$d movies left today</string>
+	<string name="crackflix_request_title_movies_left_week">%1$d of %2$d movies left this week</string>
+	<string name="crackflix_request_title_movies_left_days">%1$d of %2$d movies left in %3$d days</string>
+	<string name="crackflix_request_title_seasons_left">%1$d of %2$d seasons left</string>
+	<string name="crackflix_request_title_seasons_left_today">%1$d of %2$d seasons left today</string>
+	<string name="crackflix_request_title_seasons_left_week">%1$d of %2$d seasons left this week</string>
+	<string name="crackflix_request_title_seasons_left_days">%1$d of %2$d seasons left in %3$d days</string>
+
+	<!-- Why nothing can be requested -->
+	<string name="crackflix_request_title_blocklisted">The server’s blocklist has this title, so it can’t be requested.</string>
+	<string name="crackflix_request_title_no_movies">This profile isn’t allowed to request movies.</string>
+	<string name="crackflix_request_title_no_shows">This profile isn’t allowed to request TV shows.</string>
+	<string name="crackflix_request_title_no_seasons">There’s no season to request yet.</string>
+	<string name="crackflix_request_title_failed_before">The download failed. Ask whoever runs Seerr to look into it.</string>
+	<string name="crackflix_request_title_quota_movies">You’ve used all of your %1$d movie requests.</string>
+	<string name="crackflix_request_title_quota_movies_days">You’ve used your %1$d movie requests for %2$d days.</string>
+	<string name="crackflix_request_title_quota_movies_day">You’ve used your %1$d movie requests for one day.</string>
+	<string name="crackflix_request_title_quota_seasons">You’ve used all of your %1$d season requests.</string>
+	<string name="crackflix_request_title_quota_seasons_days">You’ve used your %1$d season requests for %2$d days.</string>
+	<string name="crackflix_request_title_quota_seasons_day">You’ve used your %1$d season requests for one day.</string>
+	<plurals name="crackflix_request_title_quota_too_many">
+		<item quantity="one">You can only request %1$d more season for now.</item>
+		<item quantity="other">You can only request %1$d more seasons for now.</item>
+	</plurals>
+
+	<!-- How a request went -->
+	<string name="crackflix_request_title_requested">Requested %1$s</string>
+	<string name="crackflix_request_title_approved">Approved: %1$s</string>
+	<string name="crackflix_request_title_profile_changed">The profile or its Seerr account changed, so nothing was requested.</string>
+	<string name="crackflix_request_title_not_connected">Nothing was requested, because this profile isn’t connected to Seerr any more.</string>
+	<string name="crackflix_request_title_gate">Nothing was requested, because Seerr doesn’t let this TV in.</string>
+	<string name="crackflix_request_title_wrong_owner">Seerr recorded this under another account. Tell whoever runs the server.</string>
+	<string name="crackflix_request_title_unknown_title">Seerr doesn’t know this title any more.</string>
+	<string name="crackflix_request_title_earlier">An earlier request for it has arrived. Look at what’s still missing.</string>
+	<string name="crackflix_request_title_incomplete">This server only takes requests for everything that’s missing. Try again to request it all.</string>
+	<string name="crackflix_request_title_not_requested">%1$s wasn’t requested: %2$s</string>
+	<string name="crackflix_request_title_failed_quota">the request limit is reached.</string>
+	<string name="crackflix_request_title_failed_permission">this profile isn’t allowed to.</string>
+	<string name="crackflix_request_title_failed_duplicate">it’s already requested.</string>
+	<string name="crackflix_request_title_failed_offline">Seerr can’t be reached.</string>
+	<string name="crackflix_request_title_failed_signed_out">you were signed out before it was sent.</string>
+	<string name="crackflix_request_title_failed_other">Seerr turned it down.</string>
+	<string name="crackflix_request_title_not_arrived">Your request for %1$s didn’t arrive. You can send it again.</string>
+	<string name="crackflix_request_title_unverified">We couldn’t find out whether your request for %1$s arrived. Open its page to check.</string>
+
+	<!-- What became of a request -->
+	<string name="crackflix_request_title_just_now">Just now</string>
+	<string name="crackflix_request_title_minutes_ago">%1$dm ago</string>
+	<string name="crackflix_request_title_hours_ago">%1$dh ago</string>
+	<string name="crackflix_request_title_yesterday">Yesterday</string>
+	<string name="crackflix_request_title_days_ago">%1$d days ago</string>
+	<string name="crackflix_request_title_cancelled">Request for %1$s cancelled</string>
+	<string name="crackflix_request_title_cancel_offline">Seerr can’t be reached, so the request is still there.</string>
+	<string name="crackflix_request_title_cancel_late">It’s too late to cancel. The request has been answered in the meantime.</string>
+	<string name="crackflix_request_title_cancel_foreign">This request isn’t yours, so you can’t cancel it.</string>
+	<string name="crackflix_request_title_cancel_failed">The request for %1$s couldn’t be cancelled.</string>
+</resources>

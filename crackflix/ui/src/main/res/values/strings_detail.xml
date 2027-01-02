@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+	<string name="crackflix_detail_version">Version</string>
+	<string name="crackflix_detail_collection">Collection</string>
+	<string name="crackflix_detail_read_more">Read more</string>
+	<string name="crackflix_detail_close">Close</string>
+	<string name="crackflix_detail_cancel">Cancel</string>
+
+	<string name="crackflix_detail_episodes">Episodes</string>
+	<plurals name="crackflix_detail_episode_count">
+		<item quantity="one">%1$d episode</item>
+		<item quantity="other">%1$d episodes</item>
+	</plurals>
+	<string name="crackflix_detail_season_empty">No episodes in this season</string>
+	<string name="crackflix_detail_unwatched_count">%1$d unwatched</string>
+	<string name="crackflix_detail_series_progress">%1$d%% of series watched</string>
+	<string name="crackflix_detail_collection_progress">%1$d%% watched</string>
+	<string name="crackflix_detail_person_empty">Nothing with %1$s in your library</string>
+
+	<string name="crackflix_detail_versions_title">Choose a version</string>
+	<string name="crackflix_detail_trailers_title">Trailers</string>
+	<string name="crackflix_detail_more">More</string>
+	<string name="crackflix_detail_playlist_title">Add to playlist</string>
+	<string name="crackflix_detail_playlist_new">New playlist</string>
+	<string name="crackflix_detail_playlist_name">Name</string>
+	<string name="crackflix_detail_playlist_create">Create</string>
+	<string name="crackflix_detail_playlist_loading">Loading playlists</string>
+	<string name="crackflix_detail_playlist_failed">Couldn\'t load your playlists</string>
+
+	<string name="crackflix_detail_loading">Loading</string>
+	<string name="crackflix_detail_failed_title">Couldn\'t load this page</string>
+	<string name="crackflix_detail_failed_message">The server didn\'t answer as expected. Try again in a moment.</string>
+	<string name="crackflix_detail_offline_title">Can\'t reach your server</string>
+	<string name="crackflix_detail_offline_message">Check that the server is running and this TV is connected to your network.</string>
+	<string name="crackflix_detail_signed_out_title">Signed out</string>
+	<string name="crackflix_detail_signed_out_message">The server no longer accepts this sign-in. Sign in again to continue.</string>
+	<string name="crackflix_detail_sign_in">Sign in</string>
+	<string name="crackflix_detail_removed_title">No longer in the library</string>
+	<string name="crackflix_detail_removed_message">It was removed from the server after this list was loaded.</string>
+	<string name="crackflix_detail_retry">Try again</string>
+	<string name="crackflix_detail_go_back">Go back</string>
+</resources>

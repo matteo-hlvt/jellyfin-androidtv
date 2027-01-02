@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+	<!-- Labels shared by several screens. Screen-specific text lives in strings_<area>.xml. -->
+	<string name="crackflix_type_movie">Movie</string>
+	<string name="crackflix_type_series">TV Show</string>
+
+	<string name="crackflix_score_community">Rated %1$s out of 10</string>
+	<string name="crackflix_score_tmdb">%1$s on TMDB</string>
+	<string name="crackflix_score_critics">%1$s from critics</string>
+
+	<string name="crackflix_state_watched">Watched</string>
+	<string name="crackflix_state_favorite">Favorite</string>
+	<string name="crackflix_state_selected">Selected</string>
+	<string name="crackflix_state_unwatched">%1$d unwatched</string>
+
+	<string name="crackflix_status_unknown">STATUS UNKNOWN</string>
+	<string name="crackflix_status_missing">NOT IN LIBRARY</string>
+	<string name="crackflix_status_requested">REQUESTED</string>
+	<string name="crackflix_status_approved">APPROVED</string>
+	<string name="crackflix_status_downloading">DOWNLOADING</string>
+	<string name="crackflix_status_partial">PARTLY AVAILABLE</string>
+	<string name="crackflix_status_available">AVAILABLE</string>
+	<string name="crackflix_status_declined">DECLINED</string>
+	<string name="crackflix_status_failed">FAILED</string>
+
+	<string name="crackflix_nav_search">Search</string>
+	<string name="crackflix_nav_home">Home</string>
+	<string name="crackflix_nav_movies">Movies</string>
+	<string name="crackflix_nav_shows">TV Shows</string>
+	<string name="crackflix_nav_seerr">Requests</string>
+	<string name="crackflix_nav_calendar">Calendar</string>
+	<string name="crackflix_nav_favorites">Favorites</string>
+	<string name="crackflix_nav_settings">Settings</string>
+	<string name="crackflix_nav_profile">Switch profile, signed in as %1$s</string>
+	<string name="crackflix_nav_letter">Jump to %1$s</string>
+</resources>

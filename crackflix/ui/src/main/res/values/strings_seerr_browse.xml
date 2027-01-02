@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+	<string name="crackflix_seerr_browse_search">Search Seerr</string>
+	<string name="crackflix_seerr_browse_discover">Discover</string>
+	<string name="crackflix_seerr_browse_movies">Movies</string>
+	<string name="crackflix_seerr_browse_shows">TV Shows</string>
+	<string name="crackflix_seerr_browse_requests">Requests</string>
+	<string name="crackflix_seerr_browse_my_requests">My requests</string>
+
+	<string name="crackflix_seerr_browse_retry">Try again</string>
+	<string name="crackflix_seerr_browse_refresh">Refresh</string>
+	<string name="crackflix_seerr_browse_offline_title">Can\'t reach Seerr</string>
+	<string name="crackflix_seerr_browse_offline_message">Your library keeps working. Check that Seerr is running, then try again.</string>
+	<string name="crackflix_seerr_browse_empty_title">Nothing to show right now</string>
+	<string name="crackflix_seerr_browse_empty_message">Seerr didn\'t return any titles for this page.</string>
+
+	<string name="crackflix_seerr_browse_filter_title">Show requests</string>
+	<string name="crackflix_seerr_browse_filter_description">Requests shown: %1$s</string>
+	<string name="crackflix_seerr_browse_filter_all">All</string>
+	<string name="crackflix_seerr_browse_filter_pending">Pending</string>
+	<string name="crackflix_seerr_browse_filter_approved">Approved</string>
+	<string name="crackflix_seerr_browse_filter_downloading">Downloading</string>
+	<string name="crackflix_seerr_browse_filter_available">Available</string>
+	<string name="crackflix_seerr_browse_filter_declined">Declined</string>
+
+	<string name="crackflix_seerr_browse_no_requests_title">Nothing requested yet</string>
+	<string name="crackflix_seerr_browse_no_requests_message">Ask for a movie or TV show and you can follow it here until it is ready to watch.</string>
+	<string name="crackflix_seerr_browse_open_discover">Discover titles</string>
+	<string name="crackflix_seerr_browse_no_pending">No pending requests</string>
+	<string name="crackflix_seerr_browse_no_approved">No approved requests</string>
+	<string name="crackflix_seerr_browse_no_downloading">Nothing is downloading</string>
+	<string name="crackflix_seerr_browse_no_available">Nothing is available yet</string>
+	<string name="crackflix_seerr_browse_no_declined">No declined requests</string>
+	<string name="crackflix_seerr_browse_filtered_message">Your other requests may be at a different stage.</string>
+	<string name="crackflix_seerr_browse_show_all">Show all requests</string>
+
+	<string name="crackflix_seerr_browse_requested_on">Requested %1$s</string>
+	<string name="crackflix_seerr_browse_seasons_short">S%1$s</string>
+	<plurals name="crackflix_seerr_browse_seasons">
+		<item quantity="one">Season %1$s</item>
+		<item quantity="other">Seasons %1$s</item>
+	</plurals>
+	<string name="crackflix_seerr_browse_specials">Specials</string>
+	<!-- Abbreviation of Specials, for the narrow line below a poster: "S1–3, SP" -->
+	<string name="crackflix_seerr_browse_specials_short">SP</string>
+
+	<plurals name="crackflix_seerr_browse_quota_movies">
+		<item quantity="one">%1$d of %2$d movie request left %3$s</item>
+		<item quantity="other">%1$d of %2$d movie requests left %3$s</item>
+	</plurals>
+	<plurals name="crackflix_seerr_browse_quota_seasons">
+		<item quantity="one">%1$d of %2$d season request left %3$s</item>
+		<item quantity="other">%1$d of %2$d season requests left %3$s</item>
+	</plurals>
+	<string name="crackflix_seerr_browse_quota_day">today</string>
+	<string name="crackflix_seerr_browse_quota_week">this week</string>
+	<plurals name="crackflix_seerr_browse_quota_days">
+		<item quantity="one">(limit per day)</item>
+		<item quantity="other">(limit per %1$d days)</item>
+	</plurals>
+
+	<string name="crackflix_seerr_browse_credits">CREDITS %1$d / %2$d</string>
+	<string name="crackflix_seerr_browse_no_credits">No titles with %1$s yet</string>
+
+	<string name="crackflix_seerr_link_check_again">Check again</string>
+	<string name="crackflix_seerr_link_home">Back to Home</string>
+	<string name="crackflix_seerr_link_library_works">Your library keeps working.</string>
+
+	<string name="crackflix_seerr_link_checking_title">Checking your access to Requests</string>
+	<string name="crackflix_seerr_link_checking_message">This only takes a moment.</string>
+	<string name="crackflix_seerr_link_not_set_up_title">Requests aren’t set up yet</string>
+	<string name="crackflix_seerr_link_not_set_up_message">This app was installed without a request server, so it can’t ask for new titles. Whoever set it up can add one.</string>
+	<string name="crackflix_seerr_link_away_title">Can’t reach Seerr</string>
+	<string name="crackflix_seerr_link_away_message">Check that this TV is online and that Seerr is running. Away from home, requests may not work.</string>
+	<string name="crackflix_seerr_link_expired_title">This TV was signed out of Requests</string>
+	<string name="crackflix_seerr_link_expired_message">The sign-in that protects Requests has expired, and it can’t be renewed on a TV yet. Until then, use a browser on a phone or computer, or tell whoever runs the server.</string>
+	<string name="crackflix_seerr_link_not_signed_in_title">Requests don’t let this TV in yet</string>
+	<string name="crackflix_seerr_link_not_signed_in_message">They are protected by a sign-in that isn’t possible on a TV yet. Until then, use a browser on a phone or computer, or tell whoever runs the server.</string>
+	<string name="crackflix_seerr_link_down_title">Seerr isn’t answering</string>
+	<string name="crackflix_seerr_link_down_message">The connection is fine, but Seerr itself isn’t running right now. It may just be restarting.</string>
+	<string name="crackflix_seerr_link_wrong_server_title">Requests belong to another server</string>
+	<string name="crackflix_seerr_link_wrong_server_message">Titles you ask for wouldn’t end up on %1$s, so this profile can’t request anything. Profiles of the other server can.</string>
+	<string name="crackflix_seerr_link_wrong_server_unnamed">Titles you ask for wouldn’t reach the library on this TV, so this profile can’t request anything. Profiles of the other server can.</string>
+	<string name="crackflix_seerr_link_unusable_title">Requests aren’t ready for this TV</string>
+	<string name="crackflix_seerr_link_unusable_message">There is an answer, but not one this TV can work with. The request server may not be fully set up. Tell whoever runs it, then check again.</string>
+
+	<string name="crackflix_seerr_link_kicker">Requests</string>
+	<string name="crackflix_seerr_link_link_title">Link this profile</string>
+	<string name="crackflix_seerr_link_link_message">Requests you make on this TV will be in %1$s’s name.</string>
+	<string name="crackflix_seerr_link_profile_changed">The profile changed, so nothing was connected.</string>
+	<string name="crackflix_seerr_link_ended">The last connection has ended. Please reconnect.</string>
+	<string name="crackflix_seerr_link_connect">Connect</string>
+	<string name="crackflix_seerr_link_not_now">Not now</string>
+	<string name="crackflix_seerr_link_linking_title">Connecting %1$s</string>
+	<string name="crackflix_seerr_link_step_starting">Starting</string>
+	<string name="crackflix_seerr_link_step_approving">Approving with Jellyfin</string>
+	<string name="crackflix_seerr_link_step_checking">Checking the account</string>
+	<string name="crackflix_seerr_link_step_done">Done</string>
+	<string name="crackflix_seerr_link_step_current">In progress</string>
+	<string name="crackflix_seerr_link_step_waiting">Waiting</string>
+	<string name="crackflix_seerr_link_cancel">Cancel</string>
+	<string name="crackflix_seerr_link_linked_title">%1$s is connected</string>
+	<string name="crackflix_seerr_link_linked_message">Find something new and ask for it. You can follow every request under Requests.</string>
+	<string name="crackflix_seerr_link_continue">Start browsing</string>
+	<string name="crackflix_seerr_link_failed_title">Couldn’t connect %1$s</string>
+	<string name="crackflix_seerr_link_failed_message">Something went wrong along the way. Nothing was changed.</string>
+	<string name="crackflix_seerr_link_try_again">Try again</string>
+	<string name="crackflix_seerr_link_mismatch_title">Requests answered for a different account</string>
+	<string name="crackflix_seerr_link_mismatch_message">Nothing was requested. Connect again so your requests are in %1$s’s name.</string>
+	<string name="crackflix_seerr_link_reconnect">Connect again</string>
+</resources>

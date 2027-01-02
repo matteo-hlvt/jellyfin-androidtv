@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+	<string name="crackflix_settings_title">Settings</string>
+	<string name="crackflix_settings_hint_section">Section</string>
+	<string name="crackflix_settings_hint_enter">Enter</string>
+	<string name="crackflix_settings_loading">Loading settings</string>
+
+	<!-- Sections -->
+	<string name="crackflix_settings_appearance">Appearance</string>
+	<string name="crackflix_settings_home">Home screen</string>
+	<string name="crackflix_settings_playback">Playback</string>
+	<string name="crackflix_settings_subtitles">Subtitles</string>
+	<string name="crackflix_settings_requests">Requests</string>
+	<string name="crackflix_settings_server">Server</string>
+	<string name="crackflix_settings_advanced">Advanced</string>
+	<string name="crackflix_settings_update">Updates &amp; About</string>
+
+	<!-- Footer -->
+	<string name="crackflix_settings_key_ok">OK</string>
+	<string name="crackflix_settings_key_back">BACK</string>
+	<string name="crackflix_settings_key_menu">MENU</string>
+	<string name="crackflix_settings_legend_move">Move</string>
+	<string name="crackflix_settings_legend_change">Change value</string>
+	<string name="crackflix_settings_legend_select">Select</string>
+	<string name="crackflix_settings_legend_choose">Choose from a list</string>
+	<string name="crackflix_settings_legend_turn_on">Turn on</string>
+	<string name="crackflix_settings_legend_turn_off">Turn off</string>
+	<string name="crackflix_settings_legend_back">Section list</string>
+	<string name="crackflix_settings_legend_reset">Reset to default</string>
+	<string name="crackflix_settings_saved">Saved automatically</string>
+
+	<!-- Rows -->
+	<string name="crackflix_settings_value_unknown">–</string>
+	<string name="crackflix_settings_cancel">Cancel</string>
+	<string name="crackflix_settings_theme_dark">Dark</string>
+	<string name="crackflix_settings_theme_light">Light</string>
+	<string name="crackflix_settings_accent_note">Accent tints focus glow, progress and active nav only.</string>
+	<string name="crackflix_settings_accent_aurora">Aurora</string>
+	<string name="crackflix_settings_accent_cyan">Cyan</string>
+	<string name="crackflix_settings_accent_green">Green</string>
+	<string name="crackflix_settings_accent_amber">Amber</string>
+	<string name="crackflix_settings_accent_pink">Pink</string>
+	<string name="crackflix_settings_accent_white">White</string>
+	<string name="crackflix_settings_subtitle_sample">This is how subtitles look\nwhile a film is playing.</string>
+	<string name="crackflix_settings_change_new">New</string>
+	<string name="crackflix_settings_change_performance">Perf</string>
+	<string name="crackflix_settings_change_fix">Fix</string>
+
+	<!-- Update -->
+	<string name="crackflix_settings_update_version">CRACKFLIX %1$s</string>
+	<string name="crackflix_settings_update_available">Update available</string>
+	<string name="crackflix_settings_update_checking">Checking</string>
+	<string name="crackflix_settings_update_checking_title">Looking for updates</string>
+	<string name="crackflix_settings_update_current">Up to date</string>
+	<string name="crackflix_settings_update_downloading">Downloading</string>
+	<string name="crackflix_settings_update_percent">%1$d %%</string>
+	<string name="crackflix_settings_update_ready">Ready to install</string>
+	<string name="crackflix_settings_update_ready_detail">The update has downloaded. Installing it will close the app.</string>
+	<string name="crackflix_settings_update_available_detail">See what’s new and choose when to download the update.</string>
+	<string name="crackflix_settings_update_later">Later</string>
+	<string name="crackflix_settings_update_view">View update</string>
+	<string name="crackflix_settings_update_installing">Installing</string>
+	<string name="crackflix_settings_update_failed">Update failed</string>
+	<string name="crackflix_settings_update_failed_title">The update didn\'t finish</string>
+	<string name="crackflix_settings_update_unavailable">Updated by hand</string>
+	<string name="crackflix_settings_update_unavailable_message">This build can\'t update itself. Install a newer version over this one, the same way you installed the app. Your sign-in and settings are kept.</string>
+	<string name="crackflix_settings_update_skip">Skip this version</string>
+	<string name="crackflix_settings_update_download">Download &amp; install</string>
+	<string name="crackflix_settings_update_cancel">Cancel download</string>
+	<string name="crackflix_settings_update_install">Install now</string>
+	<string name="crackflix_settings_update_check">Check again</string>
+	<string name="crackflix_settings_update_retry">Try again</string>
+</resources>

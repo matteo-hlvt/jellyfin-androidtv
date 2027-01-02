@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+	<!-- The strip with the current server -->
+	<string name="crackflix_login_server_kicker">Jellyfin · Server</string>
+	<string name="crackflix_login_server_online">Online</string>
+	<string name="crackflix_login_server_online_latency">Online · %1$d ms</string>
+	<string name="crackflix_login_server_offline">Offline</string>
+	<string name="crackflix_login_server_change">Change</string>
+	<string name="crackflix_login_server_change_description">Change server</string>
+
+	<!-- Quick Connect -->
+	<string name="crackflix_login_quick_connect">Quick Connect</string>
+	<string name="crackflix_login_code_title">Add this TV to your account</string>
+	<string name="crackflix_login_code_body">Open %1$s on your phone and enter this code.</string>
+	<string name="crackflix_login_code_body_qr">Scan the code, or open %1$s on your phone and enter these characters.</string>
+	<string name="crackflix_login_code_path">Settings › Quick Connect</string>
+	<string name="crackflix_login_code_expires">Expires in %1$s</string>
+	<string name="crackflix_login_code_renewing">Getting a new code</string>
+	<string name="crackflix_login_code_loading">Getting a code</string>
+	<string name="crackflix_login_code_description">Your code is %1$s</string>
+	<string name="crackflix_login_qr_scan">Scan with phone</string>
+	<string name="crackflix_login_qr_description">QR code that opens %1$s</string>
+	<string name="crackflix_login_approved_title">Signing you in</string>
+	<string name="crackflix_login_approved_title_name">Welcome, %1$s</string>
+	<string name="crackflix_login_approved_body">This TV was approved. One moment, your library is being opened.</string>
+	<string name="crackflix_login_unavailable_title">Quick Connect is turned off</string>
+	<string name="crackflix_login_unavailable_body">This server does not accept codes. The person who runs it can turn Quick Connect on.</string>
+	<string name="crackflix_login_unavailable_body_password">This server does not accept codes. Sign in with your user name and password instead.</string>
+	<string name="crackflix_login_failed_title">Couldn\'t get a code</string>
+	<string name="crackflix_login_failed_body">The server did not answer as expected.</string>
+	<string name="crackflix_login_retry">Press OK to try again</string>
+	<string name="crackflix_login_action_retry">Try again</string>
+	<string name="crackflix_login_use_password">Press OK to use a password</string>
+	<string name="crackflix_login_existing_profile">Use an existing profile</string>
+	<string name="crackflix_login_with_password">Sign in with a password</string>
+
+	<!-- Profiles -->
+	<string name="crackflix_login_profiles_title">Who\'s watching?</string>
+	<string name="crackflix_login_profiles_body">Pick a profile to continue</string>
+	<string name="crackflix_login_profiles_empty_title">No profiles on this TV</string>
+	<string name="crackflix_login_profiles_empty_body">Add your account with Quick Connect to start watching.</string>
+	<string name="crackflix_login_profiles_loading">Loading profiles</string>
+	<string name="crackflix_login_add_account">Add another account</string>
+	<string name="crackflix_login_add_first_account">Add your account</string>
+	<string name="crackflix_login_profile_options">Profile</string>
+	<string name="crackflix_login_profile_remove">Remove from this TV</string>
+	<string name="crackflix_login_profile_remove_title">Remove %1$s from this TV?</string>
+	<string name="crackflix_login_profile_remove_body">The account and everything watched stay on the server. To use it here again, sign in again.</string>
+
+	<!-- Servers -->
+	<string name="crackflix_login_servers_kicker">Server</string>
+	<string name="crackflix_login_servers_title">Choose your server</string>
+	<string name="crackflix_login_servers_title_first">Connect to your server</string>
+	<string name="crackflix_login_servers_body">Pick the Jellyfin server you want to watch from.</string>
+	<string name="crackflix_login_servers_saved">Saved on this TV</string>
+	<string name="crackflix_login_servers_found">On your network</string>
+	<string name="crackflix_login_servers_searching">Searching</string>
+	<string name="crackflix_login_servers_looking">Looking for servers on your network</string>
+	<string name="crackflix_login_servers_none">No servers found on your network</string>
+	<string name="crackflix_login_servers_none_hint">Check that the server is on, or enter its address.</string>
+	<string name="crackflix_login_servers_offline">This TV is not connected to a network</string>
+	<string name="crackflix_login_servers_offline_hint">Check the network settings of your TV, then search again.</string>
+	<string name="crackflix_login_servers_enter">Enter an address</string>
+	<string name="crackflix_login_servers_search">Search again</string>
+	<string name="crackflix_login_servers_current">In use</string>
+	<string name="crackflix_login_servers_connecting">Connecting</string>
+	<string name="crackflix_login_servers_hold">Hold OK to remove a saved server</string>
+	<string name="crackflix_login_server_remove">Remove from this TV</string>
+	<string name="crackflix_login_server_remove_title">Remove %1$s from this TV?</string>
+	<string name="crackflix_login_server_remove_body">Its profiles are removed from this TV as well. Nothing changes on the server.</string>
+
+	<!-- Forms -->
+	<string name="crackflix_login_address_title">Enter an address</string>
+	<string name="crackflix_login_address_body">Type the address you use to open Jellyfin in a browser.</string>
+	<string name="crackflix_login_address_label">Server address</string>
+	<string name="crackflix_login_address_example">tv.example.com or 192.168.1.20:8096</string>
+	<string name="crackflix_login_address_checking">Looking for the server</string>
+	<string name="crackflix_login_connect">Connect</string>
+	<string name="crackflix_login_password_title">Sign in with a password</string>
+	<string name="crackflix_login_password_title_again">Sign in again</string>
+	<string name="crackflix_login_password_body_again">The sign-in of %1$s on this TV has expired. Enter the password to continue.</string>
+	<string name="crackflix_login_user_label">User name</string>
+	<string name="crackflix_login_password_label">Password</string>
+	<string name="crackflix_login_password_show">Show password</string>
+	<string name="crackflix_login_password_checking">Signing in</string>
+	<string name="crackflix_login_sign_in">Sign in</string>
+	<string name="crackflix_login_cancel">Cancel</string>
+	<string name="crackflix_login_remove">Remove</string>
+</resources>

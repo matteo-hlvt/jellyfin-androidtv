@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+	<!-- The field -->
+	<string name="crackflix_search_hint">Search your library</string>
+	<string name="crackflix_search_seerr_hint">Search movies and TV shows</string>
+	<string name="crackflix_search_field_empty">Search field, empty</string>
+	<string name="crackflix_search_field_description">Search field: %1$s</string>
+	<string name="crackflix_search_searching">Searching</string>
+	<string name="crackflix_search_voice">Speak</string>
+	<string name="crackflix_search_voice_description">Search by voice</string>
+	<string name="crackflix_search_voice_listening">Listening</string>
+	<string name="crackflix_search_voice_stop_description">Listening. Select to stop.</string>
+
+	<!-- Recent searches -->
+	<string name="crackflix_search_recent">Recent searches</string>
+	<string name="crackflix_search_recent_description">Search again for %1$s</string>
+	<string name="crackflix_search_recent_clear">Clear all</string>
+	<string name="crackflix_search_recent_clear_description">Clear all recent searches</string>
+
+	<!-- The on-screen keyboard and what the remote does on it -->
+	<string name="crackflix_search_key_left">Left</string>
+	<string name="crackflix_search_key_left_description">Move cursor left</string>
+	<string name="crackflix_search_key_right">Right</string>
+	<string name="crackflix_search_key_right_description">Move cursor right</string>
+	<string name="crackflix_search_key_space">Space</string>
+	<string name="crackflix_search_key_delete">Backspace</string>
+	<string name="crackflix_search_key_clear">Clear</string>
+	<string name="crackflix_search_key_clear_description">Clear search text</string>
+	<string name="crackflix_search_legend_move">Move</string>
+	<string name="crackflix_search_legend_type">Type</string>
+	<string name="crackflix_search_legend_back">Go back</string>
+
+	<!-- Results -->
+	<string name="crackflix_search_top_result">Top result</string>
+	<string name="crackflix_search_idle">Results appear here as you type.</string>
+	<string name="crackflix_search_no_results_title">No results for “%1$s”</string>
+	<string name="crackflix_search_no_results_message">Check the spelling, or try a shorter part of the title.</string>
+	<string name="crackflix_search_seerr_offline_title">Can\'t reach Seerr</string>
+	<string name="crackflix_search_seerr_offline_message">Check that Seerr is running and this TV is connected to the network.</string>
+	<string name="crackflix_search_error_title">Couldn\'t search</string>
+	<string name="crackflix_search_error_message">Something went wrong while searching. Trying again usually helps.</string>
+</resources>

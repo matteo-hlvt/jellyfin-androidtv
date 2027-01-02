@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+	<string name="crackflix_request_search_title">Search</string>
+	<string name="crackflix_request_search_source">Seerr</string>
+	<string name="crackflix_request_search_online">Online</string>
+	<string name="crackflix_request_search_online_time">Online · %1$d ms</string>
+	<string name="crackflix_request_search_demo">Demo</string>
+	<!-- Results on the search page of the request server -->
+	<string name="crackflix_request_search_others">Other results</string>
+	<string name="crackflix_request_search_from_tmdb">From TMDB</string>
+	<string name="crackflix_request_search_known_for">Known for %1$s</string>
+	<plurals name="crackflix_request_search_titles">
+		<item quantity="one">%1$d title</item>
+		<item quantity="other">%1$d titles</item>
+	</plurals>
+	<!-- Counts titles and people together -->
+	<plurals name="crackflix_request_search_results">
+		<item quantity="one">%1$d result</item>
+		<item quantity="other">%1$d results</item>
+	</plurals>
+	<!-- The row on the search page of the library -->
+	<string name="crackflix_request_search_not_in_library">Not in the library</string>
+	<string name="crackflix_request_search_from_seerr">From Seerr</string>
+	<!-- Buttons of the best match -->
+	<string name="crackflix_request_search_request">Request</string>
+	<string name="crackflix_request_search_more">Request more</string>
+	<string name="crackflix_request_search_requested">Requested</string>
+	<string name="crackflix_request_search_approved">Approved</string>
+	<string name="crackflix_request_search_downloading">Downloading</string>
+</resources>

@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+	<string name="crackflix_player_back">Leave the player</string>
+	<string name="crackflix_player_play">Play</string>
+	<string name="crackflix_player_pause">Pause</string>
+	<string name="crackflix_player_paused">Paused</string>
+	<string name="crackflix_player_previous">Previous</string>
+	<string name="crackflix_player_next">Next</string>
+	<plurals name="crackflix_player_seek_back">
+		<item quantity="one">Back %1$d second</item>
+		<item quantity="other">Back %1$d seconds</item>
+	</plurals>
+	<plurals name="crackflix_player_seek_forward">
+		<item quantity="one">Forward %1$d second</item>
+		<item quantity="other">Forward %1$d seconds</item>
+	</plurals>
+	<string name="crackflix_player_position">Position</string>
+	<string name="crackflix_player_position_of">%1$s of %2$s</string>
+	<string name="crackflix_player_playing">Playing %1$s</string>
+	<string name="crackflix_player_loading">Loading</string>
+	<string name="crackflix_player_buffering">Buffering</string>
+
+	<string name="crackflix_player_settings">Playback settings</string>
+	<string name="crackflix_player_subtitles">Subtitles</string>
+	<string name="crackflix_player_audio">Audio</string>
+	<string name="crackflix_player_quality">Quality</string>
+	<string name="crackflix_player_speed">Speed</string>
+	<string name="crackflix_player_zoom">Zoom</string>
+	<string name="crackflix_player_subtitle_delay">Subtitle delay</string>
+	<string name="crackflix_player_audio_delay">Audio delay</string>
+	<string name="crackflix_player_download">Download subtitles</string>
+	<string name="crackflix_player_download_detail">Search OpenSubtitles for this file</string>
+	<string name="crackflix_player_stats">Show playback stats</string>
+	<string name="crackflix_player_stats_detail">Decoder, bitrate and track overlay</string>
+	<string name="crackflix_player_chapters">Chapters</string>
+	<string name="crackflix_player_choices_loading">Loading %1$s</string>
+	<string name="crackflix_player_choices_empty">Nothing to choose from</string>
+
+	<string name="crackflix_player_stats_title">Playback stats</string>
+	<string name="crackflix_player_stats_live">Live</string>
+	<string name="crackflix_player_stats_tracks">Selected tracks</string>
+	<string name="crackflix_player_stats_type">Type</string>
+	<string name="crackflix_player_stats_codec">Codec</string>
+	<string name="crackflix_player_stats_labels">Labels</string>
+
+	<string name="crackflix_player_skip_intro">Skip intro</string>
+	<string name="crackflix_player_skip_recap">Skip recap</string>
+	<string name="crackflix_player_skip_credits">Skip credits</string>
+	<string name="crackflix_player_skip_preview">Skip preview</string>
+	<string name="crackflix_player_skip_commercial">Skip commercial</string>
+	<string name="crackflix_player_up_next">Up next</string>
+	<string name="crackflix_player_up_next_in">In %1$d sec</string>
+	<string name="crackflix_player_play_next">Play next episode</string>
+
+	<string name="crackflix_player_ended">You\'ve reached the end</string>
+	<string name="crackflix_player_play_again">Play again</string>
+	<string name="crackflix_player_leave">Back</string>
+	<string name="crackflix_player_still_watching">Are you still watching?</string>
+	<string name="crackflix_player_keep_watching">Keep watching</string>
+	<string name="crackflix_player_stop">Stop</string>
+</resources>

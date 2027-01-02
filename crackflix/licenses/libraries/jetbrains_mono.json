@@ -1,0 +1,15 @@
+{
+	"uniqueId": "jetbrains-mono",
+	"artifactVersion": "2.211",
+	"name": "JetBrains Mono",
+	"description": "Typeface of numbers and labels",
+	"website": "https://github.com/JetBrains/JetBrainsMono",
+	"developers": [
+		{
+			"name": "The JetBrains Mono Project Authors"
+		}
+	],
+	"licenses": [
+		"OFL-1.1"
+	]
+}

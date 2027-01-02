@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+	<string name="crackflix_calendar_shows">TV shows</string>
+	<string name="crackflix_calendar_movies">Movies</string>
+
+	<!-- Age of what is on the calendar -->
+	<string name="crackflix_calendar_updated_now">Updated just now</string>
+	<string name="crackflix_calendar_updated_minutes">Updated %1$d min ago</string>
+	<string name="crackflix_calendar_updated_hours">Updated %1$d h ago</string>
+
+	<!-- Shown in place of the age when only one of the two could be loaded -->
+	<string name="crackflix_calendar_no_requests">Requests unavailable</string>
+	<string name="crackflix_calendar_no_library">Library unavailable</string>
+</resources>
